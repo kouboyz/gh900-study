@@ -8,6 +8,15 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: 'questions', test: /\/src\/data\/.*\.json$/ }],
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     globals: true,

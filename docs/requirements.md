@@ -1,5 +1,8 @@
 # GH-900 GitHub Foundations 対策アプリ 要件定義書
 
+> **初期設計の記録**（2026年5月）
+> 現在の機能や出題数とは異なる箇所があります。現行版の仕様は[アプリの紹介](../README.md)と[開発・公開ガイド](development.md)をご覧ください。
+
 **対象システム:** GH-900 GitHub Foundations Trainer  
 **想定公開先:** GitHub Pages  
 **作成日:** 2026年5月30日  

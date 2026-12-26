@@ -87,17 +87,17 @@
       { "id": "D", "text": "GitHub Actions の実行コストを他ユーザーに負担してもらう機能" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "GitHub Sponsors は OSS 開発者・チーム・プロジェクトを月次または単発の金銭的サポートで支援できる機能です。スポンサーは開発者のプロフィールや README に表示されます。個人アカウントへのスポンサーシップには GitHub の手数料がかからず、組織アカウントへのスポンサーシップには別途手数料が適用される場合があります。",
+    "explanation": "GitHub Sponsorsは、OSS開発者や組織を月次または単発の金銭的な支援でサポートする機能です。個人アカウントからのスポンサーシップには手数料がかかりません。Organizationアカウントからのスポンサーシップには、支払い方法に応じて最大6%の手数料がかかります。判定対象は支援する側のアカウントです。組織から個人開発者への支援も手数料の対象ですが、個人から組織への支援には手数料がかかりません。",
     "references": [
       {
-        "title": "GitHub スポンサーについて",
-        "url": "https://docs.github.com/ja/sponsors/getting-started-with-github-sponsors/about-github-sponsors",
+        "title": "スポンサーシップと手数料",
+        "url": "https://docs.github.com/en/sponsors/sponsoring-open-source-contributors/about-sponsorships-fees-and-taxes",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-10-29"
       }
     ],
     "tags": ["sponsors", "open-source"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-10-29"
   },
   {
     "id": "D7-006",

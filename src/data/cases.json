@@ -1,0 +1,652 @@
+[
+  {
+    "id": "case-collab-01",
+    "domain": "GitHubでの共同作業",
+    "prompt": "この場合、最初に使う機能はどれですか？",
+    "choices": [
+      "Issue",
+      "Pull request",
+      "Discussion",
+      "GitHub Projects"
+    ],
+    "answer": 0,
+    "explanation": "今回は不具合の登録と追跡が目的なのでIssueが適しています。PRは、変更したコードをレビューして取り込む提案に使います。",
+    "caseStudy": {
+      "topicID": "collaboration",
+      "topicTitle": "Issue・PR・Discussion",
+      "situation": "保存ボタンが反応しません。修正コードはまだなく、再現手順をチームに伝えて対応状況を追いたいです。",
+      "decidingFactor": "修正コードはまだない。具体的な不具合を追跡したい。",
+      "contrastWith": 1,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "具体的な不具合や作業を登録し、対応状況を追う。"
+        },
+        {
+          "choice": 1,
+          "condition": "用意したコードの差分をレビューし、取り込みを提案する。"
+        },
+        {
+          "choice": 2,
+          "condition": "まだ作業が決まっていない話題で、広く意見を集める。"
+        },
+        {
+          "choice": 3,
+          "condition": "複数のIssueやPRをまとめ、表やボードで管理する。"
+        }
+      ]
+    },
+    "source": {
+      "title": "GitHub Docs · Issue",
+      "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues"
+    }
+  },
+  {
+    "id": "case-collab-02",
+    "domain": "GitHubでの共同作業",
+    "prompt": "この場合、最初に使う機能はどれですか？",
+    "choices": [
+      "Issue",
+      "Pull request",
+      "Discussion",
+      "GitHub Projects"
+    ],
+    "answer": 1,
+    "explanation": "PRはコードの差分を共有し、レビューや議論を経てマージを提案する仕組みです。不具合のIssueがあれば、PRから関連付けることもできます。",
+    "caseStudy": {
+      "topicID": "collaboration",
+      "topicTitle": "Issue・PR・Discussion",
+      "situation": "同じ保存ボタンの不具合をブランチ上で修正しました。mainへ取り込む前に、差分をチームにレビューしてもらいたいです。",
+      "decidingFactor": "修正した差分があり、取り込み前のレビューを求めている。",
+      "contrastWith": 0,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "具体的な不具合や作業を登録し、対応状況を追う。"
+        },
+        {
+          "choice": 1,
+          "condition": "用意したコードの差分をレビューし、取り込みを提案する。"
+        },
+        {
+          "choice": 2,
+          "condition": "まだ作業が決まっていない話題で、広く意見を集める。"
+        },
+        {
+          "choice": 3,
+          "condition": "複数のIssueやPRをまとめ、表やボードで管理する。"
+        }
+      ],
+      "previousCaseID": "case-collab-01",
+      "changeFromPrevious": "今度は修正コードのレビューを依頼します。"
+    },
+    "source": {
+      "title": "GitHub Docs · Pull request",
+      "url": "https://docs.github.com/en/pull-requests/reference/pull-requests"
+    }
+  },
+  {
+    "id": "case-collab-03",
+    "domain": "GitHubでの共同作業",
+    "prompt": "この場合、最初に使う機能はどれですか？",
+    "choices": [
+      "Issue",
+      "Pull request",
+      "Discussion",
+      "GitHub Projects"
+    ],
+    "answer": 2,
+    "explanation": "この場面ではDiscussionが適しています。Issueでも議論はできますが、まだ具体化していない方向性の相談にはDiscussionが向きます。決まった作業はIssueへ整理できます。",
+    "caseStudy": {
+      "topicID": "collaboration",
+      "topicTitle": "Issue・PR・Discussion",
+      "situation": "次の版で、どんな保存機能があるとうれしいでしょう？まだ具体的な実装や作業は決まっていません。Discussionsが有効な場で、利用者の意見を広く集めたいです。",
+      "decidingFactor": "まだ作業が決まっておらず、開かれた意見交換が目的。",
+      "contrastWith": 0,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "具体的な不具合や作業を登録し、対応状況を追う。"
+        },
+        {
+          "choice": 1,
+          "condition": "用意したコードの差分をレビューし、取り込みを提案する。"
+        },
+        {
+          "choice": 2,
+          "condition": "まだ作業が決まっていない話題で、広く意見を集める。"
+        },
+        {
+          "choice": 3,
+          "condition": "複数のIssueやPRをまとめ、表やボードで管理する。"
+        }
+      ],
+      "previousCaseID": "case-collab-02",
+      "changeFromPrevious": "今度はコードのレビューではなく、具体的な作業が決まる前の方針の相談です。"
+    },
+    "source": {
+      "title": "GitHub Docs · GitHub Discussions",
+      "url": "https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions"
+    }
+  },
+  {
+    "id": "case-repo-01",
+    "domain": "GitとGitHubの基礎",
+    "prompt": "この場合、最初に使う機能はどれですか？",
+    "choices": [
+      "Branch",
+      "Fork",
+      "Clone",
+      "Template"
+    ],
+    "answer": 0,
+    "explanation": "同じリポジトリ内で開発の流れを分けるならBranchを使います。Forkは別のリポジトリを作る操作です。",
+    "caseStudy": {
+      "topicID": "repository",
+      "topicTitle": "Branch・Fork・Clone",
+      "situation": "チームのリポジトリに書き込み権限があります。同じリポジトリ内で、mainから分けて新しい検索機能を開発したいです。",
+      "decidingFactor": "同じリポジトリ内で作業を分けたい。",
+      "contrastWith": 1,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "同じリポジトリの中で、開発の流れを分ける。"
+        },
+        {
+          "choice": 1,
+          "condition": "元との関係を保ちつつ、自分の管理下に別のリポジトリを作る。"
+        },
+        {
+          "choice": 2,
+          "condition": "リポジトリをローカル環境へコピーして作業する。"
+        },
+        {
+          "choice": 3,
+          "condition": "用意されたひな型を基に、独立した新しいリポジトリを作る。"
+        }
+      ]
+    },
+    "source": {
+      "title": "GitHub Docs · Gitの基本",
+      "url": "https://docs.github.com/en/get-started/using-git/about-git"
+    }
+  },
+  {
+    "id": "case-repo-02",
+    "domain": "GitとGitHubの基礎",
+    "prompt": "この場合、最初に使う機能はどれですか？",
+    "choices": [
+      "Branch",
+      "Fork",
+      "Clone",
+      "Template"
+    ],
+    "answer": 1,
+    "explanation": "この場合はForkが適しています。自分のFork上にブランチを作って修正し、元のリポジトリへPRを送れます。Branchだけでは元のリポジトリへの書き込み権限は得られません。",
+    "caseStudy": {
+      "topicID": "repository",
+      "topicTitle": "Branch・Fork・Clone",
+      "situation": "公開リポジトリに修正を提案したいのですが、書き込み権限はありません。GitHub上の自分の管理下にコピーを作り、そこへ変更をpushしたいです。",
+      "decidingFactor": "元へ書き込めないので、自分が管理する別のリポジトリが必要。",
+      "contrastWith": 0,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "同じリポジトリの中で、開発の流れを分ける。"
+        },
+        {
+          "choice": 1,
+          "condition": "元との関係を保ちつつ、自分の管理下に別のリポジトリを作る。"
+        },
+        {
+          "choice": 2,
+          "condition": "リポジトリをローカル環境へコピーして作業する。"
+        },
+        {
+          "choice": 3,
+          "condition": "用意されたひな型を基に、独立した新しいリポジトリを作る。"
+        }
+      ],
+      "previousCaseID": "case-repo-01",
+      "changeFromPrevious": "今度は書き込み権限がないため、自分で管理できるコピーが必要です。"
+    },
+    "source": {
+      "title": "GitHub Docs · Fork",
+      "url": "https://docs.github.com/en/pull-requests/reference/forks"
+    }
+  },
+  {
+    "id": "case-repo-03",
+    "domain": "GitとGitHubの基礎",
+    "prompt": "この場合、最初に使う機能はどれですか？",
+    "choices": [
+      "Branch",
+      "Fork",
+      "Clone",
+      "Template"
+    ],
+    "answer": 2,
+    "explanation": "ローカルへリポジトリを取得する操作はCloneです。ForkはGitHub上に別のリポジトリを作るもので、ローカルへの取得とは別の操作です。",
+    "caseStudy": {
+      "topicID": "repository",
+      "topicTitle": "Branch・Fork・Clone",
+      "situation": "GitHub上に自分のForkを作れました。次は、手元のMacでファイルを編集したいので、そのリポジトリをローカルへ取得します。",
+      "decidingFactor": "コピー先はGitHub上ではなく、手元のMac。",
+      "contrastWith": 1,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "同じリポジトリの中で、開発の流れを分ける。"
+        },
+        {
+          "choice": 1,
+          "condition": "元との関係を保ちつつ、自分の管理下に別のリポジトリを作る。"
+        },
+        {
+          "choice": 2,
+          "condition": "リポジトリをローカル環境へコピーして作業する。"
+        },
+        {
+          "choice": 3,
+          "condition": "用意されたひな型を基に、独立した新しいリポジトリを作る。"
+        }
+      ],
+      "previousCaseID": "case-repo-02",
+      "changeFromPrevious": "GitHub上に作ったコピーを、今度は手元のMacに取得します。"
+    },
+    "source": {
+      "title": "GitHub Docs · Gitの基本",
+      "url": "https://docs.github.com/en/get-started/using-git/about-git"
+    }
+  },
+  {
+    "id": "case-dev-01",
+    "domain": "モダンな開発手法",
+    "prompt": "この場合、最初に使う機能はどれですか？",
+    "choices": [
+      "GitHub Actions",
+      "GitHub Codespaces",
+      "github.dev",
+      "GitHub Pages"
+    ],
+    "answer": 0,
+    "explanation": "イベントをきっかけにワークフローを実行するならActionsです。Codespacesは人がコードを書いて実行するための開発環境です。",
+    "caseStudy": {
+      "topicID": "development",
+      "topicTitle": "Actions・Codespaces・github.dev",
+      "situation": "PRが作られるたびに、自動でテストを実行したいです。人が開発用の画面を開かなくても動く仕組みが必要です。",
+      "decidingFactor": "PRをきっかけに、人の操作なしでテストを動かしたい。",
+      "contrastWith": 1,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "pushやPRなどをきっかけに、テストやビルドを自動実行する。"
+        },
+        {
+          "choice": 1,
+          "condition": "クラウドの開発環境で、ターミナルやプログラムを実行する。"
+        },
+        {
+          "choice": 2,
+          "condition": "軽量なブラウザーエディターで編集する。実行環境は持たない。"
+        },
+        {
+          "choice": 3,
+          "condition": "リポジトリから静的なWebサイトを公開する。"
+        }
+      ]
+    },
+    "source": {
+      "title": "GitHub Docs · GitHub Actions",
+      "url": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+    }
+  },
+  {
+    "id": "case-dev-02",
+    "domain": "モダンな開発手法",
+    "prompt": "この場合、最初に使う機能はどれですか？",
+    "choices": [
+      "GitHub Actions",
+      "GitHub Codespaces",
+      "github.dev",
+      "GitHub Pages"
+    ],
+    "answer": 1,
+    "explanation": "Codespacesはクラウドで動く開発環境です。github.devは軽量なブラウザーエディターで、ターミナルやコンピュート環境を提供しません。",
+    "caseStudy": {
+      "topicID": "development",
+      "topicTitle": "Actions・Codespaces・github.dev",
+      "situation": "ブラウザーから開発したいです。ファイルの編集だけでなく、ターミナルで依存関係を入れ、プログラムを動かして確認する必要があります。",
+      "decidingFactor": "ブラウザーでの編集に加え、実行環境とターミナルが必要。",
+      "contrastWith": 2,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "pushやPRなどをきっかけに、テストやビルドを自動実行する。"
+        },
+        {
+          "choice": 1,
+          "condition": "クラウドの開発環境で、ターミナルやプログラムを実行する。"
+        },
+        {
+          "choice": 2,
+          "condition": "軽量なブラウザーエディターで編集する。実行環境は持たない。"
+        },
+        {
+          "choice": 3,
+          "condition": "リポジトリから静的なWebサイトを公開する。"
+        }
+      ],
+      "previousCaseID": "case-dev-01",
+      "changeFromPrevious": "今度は自動テストではなく、自分で編集・実行するための開発環境が必要です。"
+    },
+    "source": {
+      "title": "GitHub Docs · GitHub Codespaces",
+      "url": "https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces"
+    }
+  },
+  {
+    "id": "case-dev-03",
+    "domain": "モダンな開発手法",
+    "prompt": "この場合、最初に使う機能はどれですか？",
+    "choices": [
+      "GitHub Actions",
+      "GitHub Codespaces",
+      "github.dev",
+      "GitHub Pages"
+    ],
+    "answer": 2,
+    "explanation": "この条件ならgithub.devが適しています。Codespacesでも編集できますが、実行環境が不要な軽い修正にはgithub.devを選べます。",
+    "caseStudy": {
+      "topicID": "development",
+      "topicTitle": "Actions・Codespaces・github.dev",
+      "situation": "今度はREADMEの誤字だけをブラウザーのVS Code風エディターで直します。ターミナルやコードの実行は不要で、軽量な編集環境を使いたいです。",
+      "decidingFactor": "必要なのは編集だけ。ターミナルや実行環境は要らない。",
+      "contrastWith": 1,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "pushやPRなどをきっかけに、テストやビルドを自動実行する。"
+        },
+        {
+          "choice": 1,
+          "condition": "クラウドの開発環境で、ターミナルやプログラムを実行する。"
+        },
+        {
+          "choice": 2,
+          "condition": "軽量なブラウザーエディターで編集する。実行環境は持たない。"
+        },
+        {
+          "choice": 3,
+          "condition": "リポジトリから静的なWebサイトを公開する。"
+        }
+      ],
+      "previousCaseID": "case-dev-02",
+      "changeFromPrevious": "今度は編集だけなので、プログラムを実行する環境は不要です。"
+    },
+    "source": {
+      "title": "GitHub Docs · github.dev",
+      "url": "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor"
+    }
+  },
+  {
+    "id": "case-plan-01",
+    "domain": "プロジェクト管理",
+    "prompt": "この目的に最も合う機能はどれですか？",
+    "choices": [
+      "Label",
+      "Milestone",
+      "GitHub Projects",
+      "Assignee"
+    ],
+    "answer": 0,
+    "explanation": "Labelを付けるとIssueやPull requestを種類ごとに分類・絞り込みできます。担当者はAssignee、目標ごとの進捗はMilestoneが担います。",
+    "caseStudy": {
+      "topicID": "planning",
+      "topicTitle": "Label・Milestone・Projects",
+      "situation": "不具合のIssueが増えてきました。まず「不具合」「機能追加」のような種類を付けて、同じ種類だけを絞り込みたいです。",
+      "decidingFactor": "種類の分類と絞り込みが目的。担当者やリリース目標を決める話ではない。",
+      "contrastWith": 1,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "IssueやPull requestを種類・優先度などで分類する。"
+        },
+        {
+          "choice": 1,
+          "condition": "同じリポジトリのIssueやPull requestを、目標や期限ごとにまとめて進捗を追う。"
+        },
+        {
+          "choice": 2,
+          "condition": "複数のIssueやPull requestを、表・ボード・ロードマップなどのビューで計画する。"
+        },
+        {
+          "choice": 3,
+          "condition": "特定のIssueやPull requestを担当する人を示す。"
+        }
+      ]
+    },
+    "source": {
+      "title": "GitHub Docs · Label",
+      "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels"
+    }
+  },
+  {
+    "id": "case-plan-02",
+    "domain": "プロジェクト管理",
+    "prompt": "この目的に最も合う機能はどれですか？",
+    "choices": [
+      "Label",
+      "Milestone",
+      "GitHub Projects",
+      "Assignee"
+    ],
+    "answer": 1,
+    "explanation": "Milestoneは、リポジトリ内の関連するIssueやPull requestをまとめ、期限や完了状況を追うために使えます。Projectsでも作業を計画できますが、今回は1つの目標に関連付けた項目の進捗をまとめるMilestoneが適しています。",
+    "caseStudy": {
+      "topicID": "planning",
+      "topicTitle": "Label・Milestone・Projects",
+      "situation": "同じリポジトリで「v1.0」という目標にIssueとPull requestを関連付け、期限と未完了の件数をまとめて確認したいです。",
+      "decidingFactor": "1つのリポジトリで、期限のある目標と関連項目の進捗をまとめたい。",
+      "contrastWith": 2,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "IssueやPull requestを種類・優先度などで分類する。"
+        },
+        {
+          "choice": 1,
+          "condition": "同じリポジトリのIssueやPull requestを、目標や期限ごとにまとめて進捗を追う。"
+        },
+        {
+          "choice": 2,
+          "condition": "複数のIssueやPull requestを、表・ボード・ロードマップなどのビューで計画する。"
+        },
+        {
+          "choice": 3,
+          "condition": "特定のIssueやPull requestを担当する人を示す。"
+        }
+      ],
+      "previousCaseID": "case-plan-01",
+      "changeFromPrevious": "分類ではなく、期限のある目標と進捗を追います。"
+    },
+    "source": {
+      "title": "GitHub Docs · Milestone",
+      "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones"
+    }
+  },
+  {
+    "id": "case-plan-03",
+    "domain": "プロジェクト管理",
+    "prompt": "この目的に最も合う機能はどれですか？",
+    "choices": [
+      "Label",
+      "Milestone",
+      "GitHub Projects",
+      "Assignee"
+    ],
+    "answer": 2,
+    "explanation": "ProjectsはIssueやPull requestを表・ボード・ロードマップで整理でき、独自のフィールドも追加できます。複数リポジトリの作業を1つの計画で扱う今回の目的に合います。",
+    "caseStudy": {
+      "topicID": "planning",
+      "topicTitle": "Label・Milestone・Projects",
+      "situation": "今度は、複数リポジトリのIssueとPull requestを一緒に管理します。表やボードを切り替え、独自の優先度フィールドも使いたいです。",
+      "decidingFactor": "複数リポジトリの作業を、カスタム項目と複数のビューで管理したい。",
+      "contrastWith": 0,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "IssueやPull requestを種類・優先度などで分類する。"
+        },
+        {
+          "choice": 1,
+          "condition": "同じリポジトリのIssueやPull requestを、目標や期限ごとにまとめて進捗を追う。"
+        },
+        {
+          "choice": 2,
+          "condition": "複数のIssueやPull requestを、表・ボード・ロードマップなどのビューで計画する。"
+        },
+        {
+          "choice": 3,
+          "condition": "特定のIssueやPull requestを担当する人を示す。"
+        }
+      ],
+      "previousCaseID": "case-plan-02",
+      "changeFromPrevious": "対象が複数リポジトリになり、ビューと独自の項目が必要になります。"
+    },
+    "source": {
+      "title": "GitHub Docs · GitHub Projects",
+      "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects"
+    }
+  },
+  {
+    "id": "case-security-01",
+    "domain": "プライバシー・セキュリティ・管理",
+    "prompt": "この目的に最も合う機能はどれですか？",
+    "choices": [
+      "Dependabot alerts",
+      "Secret scanning",
+      "Code scanning",
+      "2要素認証"
+    ],
+    "answer": 0,
+    "explanation": "Dependabot alertsは、対応する依存パッケージに既知の脆弱性がある場合に通知します。コード自体を解析するCode scanningや、認証情報を探すSecret scanningとは対象が違います。",
+    "caseStudy": {
+      "topicID": "security-tools",
+      "topicTitle": "Dependabot・Secret scanning・Code scanning",
+      "situation": "必要なセキュリティ機能が有効なリポジトリです。利用中の対応パッケージに既知の脆弱性が見つかったら通知を受け、影響を確認したいです。",
+      "decidingFactor": "対象は自作コードではなく、依存パッケージに公表された脆弱性。",
+      "contrastWith": 1,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "対応する依存パッケージに既知の脆弱性があることを通知する。"
+        },
+        {
+          "choice": 1,
+          "condition": "対応するトークンやAPIキーなど、露出した認証情報を検出する。"
+        },
+        {
+          "choice": 2,
+          "condition": "コードを解析し、潜在的な脆弱性やコーディング上の問題を見つける。"
+        },
+        {
+          "choice": 3,
+          "condition": "アカウントへのログインに追加の認証を求める。"
+        }
+      ]
+    },
+    "source": {
+      "title": "GitHub Docs · Dependabot alerts",
+      "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts"
+    }
+  },
+  {
+    "id": "case-security-02",
+    "domain": "プライバシー・セキュリティ・管理",
+    "prompt": "この目的に最も合う機能はどれですか？",
+    "choices": [
+      "Dependabot alerts",
+      "Secret scanning",
+      "Code scanning",
+      "2要素認証"
+    ],
+    "answer": 1,
+    "explanation": "Secret scanningは、トークンやAPIキーなどの認証情報の露出を検出します。キーが漏れた場合は、検出後に失効・ローテーションする対応も必要です。",
+    "caseStudy": {
+      "topicID": "security-tools",
+      "topicTitle": "Dependabot・Secret scanning・Code scanning",
+      "situation": "次は、自分たちのコードの履歴に、対応するサービスのAPIキーなどの認証情報が誤って含まれていないかを検出したいです。依存パッケージのバージョンを調べる話ではありません。",
+      "decidingFactor": "対象は履歴に含まれたAPIキーなどの認証情報。",
+      "contrastWith": 2,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "対応する依存パッケージに既知の脆弱性があることを通知する。"
+        },
+        {
+          "choice": 1,
+          "condition": "対応するトークンやAPIキーなど、露出した認証情報を検出する。"
+        },
+        {
+          "choice": 2,
+          "condition": "コードを解析し、潜在的な脆弱性やコーディング上の問題を見つける。"
+        },
+        {
+          "choice": 3,
+          "condition": "アカウントへのログインに追加の認証を求める。"
+        }
+      ],
+      "previousCaseID": "case-security-01",
+      "changeFromPrevious": "依存パッケージから、履歴中の認証情報へ対象が変わります。"
+    },
+    "source": {
+      "title": "GitHub Docs · Secret scanning",
+      "url": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning"
+    }
+  },
+  {
+    "id": "case-security-03",
+    "domain": "プライバシー・セキュリティ・管理",
+    "prompt": "この目的に最も合う機能はどれですか？",
+    "choices": [
+      "Dependabot alerts",
+      "Secret scanning",
+      "Code scanning",
+      "2要素認証"
+    ],
+    "answer": 2,
+    "explanation": "Code scanningは、CodeQLなどの解析ツールでコードの潜在的な脆弱性や問題を調べます。利用できる機能はリポジトリやプラン・設定によります。すべての問題を検出できる保証ではありません。",
+    "caseStudy": {
+      "topicID": "security-tools",
+      "topicTitle": "Dependabot・Secret scanning・Code scanning",
+      "situation": "今度は、対応する解析ツールで自分たちのコードを調べ、脆弱性の可能性やコーディング上の問題を見つけたいです。認証情報の文字列だけを探すのではありません。",
+      "decidingFactor": "対象は自作コードの潜在的な脆弱性や実装上の問題。",
+      "contrastWith": 0,
+      "comparisons": [
+        {
+          "choice": 0,
+          "condition": "対応する依存パッケージに既知の脆弱性があることを通知する。"
+        },
+        {
+          "choice": 1,
+          "condition": "対応するトークンやAPIキーなど、露出した認証情報を検出する。"
+        },
+        {
+          "choice": 2,
+          "condition": "コードを解析し、潜在的な脆弱性やコーディング上の問題を見つける。"
+        },
+        {
+          "choice": 3,
+          "condition": "アカウントへのログインに追加の認証を求める。"
+        }
+      ],
+      "previousCaseID": "case-security-02",
+      "changeFromPrevious": "認証情報の検出から、自作コードの解析へ対象が変わります。"
+    },
+    "source": {
+      "title": "GitHub Docs · Code scanning",
+      "url": "https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning"
+    }
+  }
+]

@@ -35,20 +35,3 @@ export interface Domain {
   name: string
   ratio: number
 }
-
-export interface AnswerRecord {
-  attempts: number
-  correctCount: number
-  lastAnsweredAt: string
-  lastCorrect: boolean
-  bookmarked?: boolean
-}
-
-export type AnswerHistory = Record<string, AnswerRecord>
-
-export interface QuizAnswer {
-  questionId: string
-  domainId: string
-  selectedIds: string[]
-  isCorrect: boolean
-}

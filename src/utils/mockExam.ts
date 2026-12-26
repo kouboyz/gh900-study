@@ -5,7 +5,7 @@ import { shuffle } from './shuffle'
 // Official GH-900 exam: 75 questions, passing score 700/1000 (≈70%)
 // Study guide ratios: D1 25-30%, D2-D4,D6 10-15%, D5,D7 5-10%
 // domains.ts stores midpoints: D1=28, D2-D4,D6=13, D5,D7=8 (all within official ranges)
-const EXAM_TOTAL = 50
+export const EXAM_TOTAL = 50
 
 export function buildMockExam(questions: Question[]): Question[] {
   const totalRatio = DOMAINS.reduce((sum, d) => sum + d.ratio, 0)

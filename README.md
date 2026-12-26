@@ -1,122 +1,52 @@
-# GH-900 GitHub Foundations Trainer
+# GH-900 Study
 
-GH-900（GitHub Foundations）認定試験の学習Webアプリです。
+GitHub Foundations（GH-900）を日本語で学べる、登録不要の非公式Webアプリです。スマホやPCで、基礎250問と15のケースに取り組めます。
 
-**公開URL**: https://kouboyz.github.io/gh900-study/
+**正解しても「迷った」問題を復習できます。** 7分野から出題される50問の模擬試験で、今の実力を確かめてみましょう。
 
-## 機能
+**[GH-900 Study を開く](https://kouboyz.github.io/gh900-study/)**
 
-- **7ドメイン別演習** — 試験範囲に沿ったドメインごとの問題選択
-- **4択クイズ** — 回答後に即時採点・解説・公式ドキュメントリンクを表示
-- **復習モード** — 間違えた問題だけを再出題
-- **進捗管理** — ドメイン別正答率・回答済み数をブラウザに保存（LocalStorage）
+| ホーム | ケースで学ぶ | 学習結果 |
+| --- | --- | --- |
+| ![定着の目安と模擬試験の開始ボタン](docs/screenshots/home.png) | ![相談に対する選択肢と回答への自信](docs/screenshots/case.png) | ![正誤と自信の内訳、復習する問題](docs/screenshots/result.png) |
 
-## 試験ドメイン構成（2026年1月改定版）
+## 今日は何を練習する？
 
-スタディガイド最終更新: 2026-02-19  
-参照: https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/gh-900
+- **今の実力を知りたい**　ホームの「模擬試験を始める」を選びます。分野別の演習を挟んでも、模擬試験は中断したところから再開できます。
+- **苦手な分野を練習したい**　[分野別](docs/screenshots/domains.png)で、リポジトリの操作やセキュリティなど、重点的に学びたい分野を選べます。
+- **似た機能の使い分けを知りたい**　「ケースで学ぶ」では、5つのテーマから1つ選び、状況が少しずつ変わる3つの相談に答えます。
 
-| ID | ドメイン | 比率 |
-|---|---|---:|
-| D1 | Git と GitHub の基本を理解する | 25–30% |
-| D2 | GitHub リポジトリを操作する | 10–15% |
-| D3 | GitHub を使用した共同作業 | 10–15% |
-| D4 | 最新の開発プラクティスを適用する | 10–15% |
-| D5 | GitHub を使用してプロジェクトを管理する | 5–10% |
-| D6 | プライバシー、セキュリティ、管理について理解する | 10–15% |
-| D7 | GitHub コミュニティを探索する | 5–10% |
+### たとえば、Issue と Pull request はどう使い分ける？
 
-> **注意**: 2026年1月の改定で、D7は「Benefits of the GitHub Community」から「GitHub コミュニティを探索する」に名称変更・スリム化されました。また GitHub Copilot（Agent Mode・マルチモデル対応）と EMU（Enterprise Managed Users）が出題範囲として強化されました。
+> 保存ボタンが反応しない。再現手順をチームに伝えて、対応状況を追いたい。
+>
+> その後、修正ができた。今度は取り込む前に、変更点をレビューしてもらいたい。
 
-## 技術スタック
+<details>
+<summary>答えと判断の決め手を見る</summary>
 
-| 領域 | 採用技術 |
-|---|---|
-| フロントエンド | React 19 + TypeScript 6 |
-| ビルド | Vite 8 |
-| スタイリング | Tailwind CSS 4 |
-| データ保存 | LocalStorage |
-| ホスティング | GitHub Pages |
-| CI/CD | GitHub Actions |
+最初は **Issue** で不具合を登録し、対応状況を追います。修正後は **Pull request** を作って、変更したコードのレビューを依頼します。
 
-## ローカル開発
+決め手は「レビューしてほしい変更がすでにあるか」です。ケース学習では、ほかの選択肢がどんなときに役立つかも確認できます。
 
-```bash
-npm install
-npm run dev
-```
+</details>
 
-`http://localhost:5173/gh900-study/` でアクセスできます。
+## 復習して、定着を確かめる
 
-## ビルド・バリデーション
+1. 回答と一緒に「自信がある」か「迷った」を選びます。自信は点数に影響しません。
+2. 間違えた問題や迷った問題は、ホームの「○問を復習する」から解き直せます。
+3. 自信を持って正解したら、24時間以上空けて再挑戦。もう一度自信を持って正解すると「定着を確認」に変わります。
 
-```bash
-npm run build     # 型チェック + Vite ビルド
-npm run validate  # 問題 JSON のスキーマ・ID重複チェック
-```
+[記録](docs/screenshots/history.png)では、直近7日間の学習量や分野ごとの正答率がわかります。回答履歴から気になる1問だけを解き直すこともできます。
 
-`dist/` ディレクトリに静的ファイルが生成されます。
+## スマホでもPCでも
 
-## デプロイ
+[PCでの表示](docs/screenshots/desktop.png)や[ダークモード](docs/screenshots/review-dark.png)に対応しています。スマホのホーム画面にも追加できます。初回の読み込みと保存が完了すると、オフラインでも学習できます。外部の参考資料を開くときや結果を共有するときは通信が必要です。
 
-`main` ブランチへの push で GitHub Actions が自動的にビルド → GitHub Pages へデプロイします。
+学習記録は使っているブラウザに保存されます。ほかの端末やiOS版との同期はありません。ブラウザのサイトデータを削除すると記録も消えるのでご注意ください。
 
-初回利用時は GitHub リポジトリの **Settings > Pages** で Source を `GitHub Actions` に設定してください。
+---
 
-## ファイル構成
+収録した問題は、[GitHub Docs](https://docs.github.com/ja) や [GH-900 の公式学習ガイド](https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/gh-900)をもとに独自に作成しています。実際の試験問題の転載はありません。
 
-```
-src/
-├── types/quiz.ts          # 型定義（Question, Domain, AnswerHistory など）
-├── data/
-│   ├── questions/         # 問題データ（ドメインごとの JSON ファイル）
-│   │   ├── d1.json
-│   │   ├── d2.json
-│   │   └── ...
-│   ├── loader.ts          # import.meta.glob で全 JSON をマージして QUESTIONS[] を提供
-│   ├── domains.ts         # ドメインマスタ（7ドメイン・2026年改定版）
-│   └── officialLinks.ts   # ホーム画面の公式リソースリンク
-├── utils/shuffle.ts
-├── hooks/
-│   ├── useHistory.ts      # LocalStorage の読み書き
-│   ├── useQuiz.ts         # クイズ進行ロジック
-│   └── useQuizSessions.ts # クイズセッションの中断・再開
-├── components/
-└── screens/
-```
-
-## 問題データの追加・修正
-
-`src/data/questions/d{1-7}.json` の該当ファイルに追記します。スキーマは `docs/schema/question.schema.json` で定義されており、追加後は `npm run validate` で検証できます。
-
-```json
-{
-  "id": "D3-004",
-  "domainId": "D3",
-  "questionType": "single-choice",
-  "difficulty": "basic",
-  "question": "問題文",
-  "choices": [
-    { "id": "A", "text": "選択肢A" },
-    { "id": "B", "text": "選択肢B" },
-    { "id": "C", "text": "選択肢C" },
-    { "id": "D", "text": "選択肢D" }
-  ],
-  "correctChoiceIds": ["A"],
-  "explanation": "解説文",
-  "references": [
-    {
-      "title": "ページタイトル",
-      "url": "https://docs.github.com/ja/...",
-      "source": "GitHub Docs",
-      "checkedAt": "2026-05-31"
-    }
-  ],
-  "tags": ["タグ"],
-  "updatedAt": "2026-05-31"
-}
-```
-
-## ライセンス
-
-問題コンテンツは GitHub 公式ドキュメントおよび Microsoft Learn Study Guide に基づくオリジナル問題です。実際の試験問題の転載ではありません。
+[問題の報告・改善に参加する](CONTRIBUTING.md) · [開発・公開ガイド](docs/development.md) · [MITライセンス](LICENSE)

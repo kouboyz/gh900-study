@@ -304,7 +304,7 @@
     "domainId": "D5",
     "questionType": "single-choice",
     "difficulty": "advanced",
-    "question": "Projectsの状態更新をより細かく自動化し、スクリプトやGitHub Actionsからプロジェクト項目を読み書きしたい場合に使うAPIとして最も適切なものはどれですか？",
+    "question": "GitHubのAPIのうち、クエリ言語を使って取得するフィールドや関連データの階層を指定し、1回のリクエストでまとめて取得できるAPIはどれですか？",
     "choices": [
       { "id": "A", "text": "GitHub GraphQL API" },
       { "id": "B", "text": "GitHub REST API" },
@@ -312,17 +312,17 @@
       { "id": "D", "text": "GitHub Actions の workflow_dispatch イベント" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "Projects のカスタム自動化には GitHub GraphQL API が必要です。REST API（B）は Projects の読み書きに対応していない部分があります。組み込みワークフロー（C）はノーコードで設定できる反面、細かい制御には限界があります。workflow_dispatch（D）はワークフローの手動トリガーであり Projects の項目操作とは別です。",
+    "explanation": "GitHub GraphQL APIでは、スキーマで定義されたフィールドや関連データをクエリで指定し、必要なデータをまとめて取得できます。データの取得にはquery、変更にはmutationを使います。Projectsの項目の取得・追加・更新にはREST APIも利用できるため、Projectsの操作全般にGraphQLが必須というわけではありません。組み込みワークフローやworkflow_dispatchは、このクエリ言語を提供するAPIではありません。",
     "references": [
       {
-        "title": "API を使用して管理する Projects",
-        "url": "https://docs.github.com/ja/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects",
+        "title": "GraphQL APIについて",
+        "url": "https://docs.github.com/en/graphql/overview/about-the-graphql-api",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-10-29"
       }
     ],
     "tags": ["projects", "graphql", "automation"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-10-29"
   },
   {
     "id": "D5-015",
@@ -516,25 +516,25 @@
     "domainId": "D5",
     "questionType": "single-choice",
     "difficulty": "standard",
-    "question": "プロジェクトをチーム外へ見せるか制限するかを判断するとき、GitHub Projectsの可視性とアクセス管理について最も適切な説明はどれですか？",
+    "question": "PublicのGitHub ProjectにPrivateリポジトリのIssueやPull Requestを追加しました。その内容を閲覧できるユーザーについて、正しい説明はどれですか？",
     "choices": [
-      { "id": "A", "text": "ProjectsをPublicにしても、Privateリポジトリ由来のIssueやPull Requestの詳細は、当該リポジトリへのアクセス権がないユーザーには表示されない" },
-      { "id": "B", "text": "ProjectsはOrganizationかリポジトリに紐づき、可視性（Public/Private）と誰がアクセスできるかをオーナーが管理できる" },
-      { "id": "C", "text": "ProjectsはPublicかPrivateの可視性を設定でき、Privateプロジェクトのアクセスはユーザー／チームへの個別付与とロールで管理される" },
-      { "id": "D", "text": "Projectsの可視性はリポジトリの可視性に自動的に同期されるため、個別に設定する必要はない" }
+      { "id": "A", "text": "プロジェクトがPublicなら、誰でも内容を閲覧できる" },
+      { "id": "B", "text": "プロジェクトへのWrite権限があれば、元リポジトリの閲覧権限は不要である" },
+      { "id": "C", "text": "プロジェクトを閲覧できることに加え、元のPrivateリポジトリへの閲覧権限が必要である" },
+      { "id": "D", "text": "元リポジトリの閲覧権限があっても、Organizationのオーナー以外は内容を閲覧できない" }
     ],
     "correctChoiceIds": ["C"],
-    "explanation": "Projectsの可視性はPublicとPrivateの2択です。ユーザープロジェクト・組織プロジェクトともにPublic／Privateを選択でき、リポジトリプロジェクトはリポジトリの権限に従います。Privateプロジェクトでは、ユーザーやチームを個別に追加してロールでアクセスを制御します。さらに、プロジェクトに追加されたIssueやPull Requestの閲覧は元のリポジトリの権限に従って制限され、公開プロジェクトであってもPrivateリポジトリ由来のアイテムは権限のないユーザーには表示されません。",
+    "explanation": "プロジェクトの可視性と、追加されたIssueやPull Requestの閲覧権限は別です。Publicプロジェクト自体は誰でも閲覧できますが、Privateリポジトリ由来の項目の内容を閲覧するには、そのリポジトリへの閲覧権限も必要です。プロジェクトへの権限を付与しても、元リポジトリの閲覧権限が自動的に付与されるわけではありません。",
     "references": [
       {
-        "title": "Projects について",
-        "url": "https://docs.github.com/ja/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects",
+        "title": "Projectsの可視性の管理",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-your-project/managing-visibility-of-your-projects",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-10-28"
       }
     ],
     "tags": ["projects", "visibility", "access-management"],
-    "updatedAt": "2026-06-02"
+    "updatedAt": "2026-10-28"
   },
   {
     "id": "D5-023",

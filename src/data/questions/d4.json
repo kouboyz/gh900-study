@@ -816,50 +816,50 @@
     "domainId": "D4",
     "questionType": "single-choice",
     "difficulty": "basic",
-    "question": "リポジトリまたはブランチごとに作成できる Codespace の最大数はいくつですか？",
+    "question": "同じリポジトリやブランチに複数のCodespaceを作成するとき、個数の制限について正しい説明はどれですか？",
     "choices": [
-      { "id": "A", "text": "作成できる Codespace は 2 個だけです" },
-      { "id": "B", "text": "合計 10 個まで作成できます" },
-      { "id": "C", "text": "合計 30 個まで作成できます" },
-      { "id": "D", "text": "作成できる Codespace の数に上限はありません" }
+      { "id": "A", "text": "同じリポジトリにはCodespaceを1個しか作成できない" },
+      { "id": "B", "text": "停止したCodespaceは作成数の上限に数えられない" },
+      { "id": "C", "text": "利用可能なストレージがあれば、作成数にも同時実行数にも上限はない" },
+      { "id": "D", "text": "複数作成できるが、作成数と同時実行数には上限がある" }
     ],
     "correctChoiceIds": ["D"],
-    "explanation": "利用可能なストレージがある限り、リポジトリやブランチごとに無制限の数の Codespace を作成できます。ただしアカウントプランによってストレージや実行時間の上限があります。",
+    "explanation": "同じリポジトリやブランチに複数のCodespaceを作成できます。ただし、作成できる個数と同時に実行できる個数には上限があります。作成数の上限に達した場合、新しく作成するには既存のCodespaceを削除する必要があります。ストレージに余裕があるだけで、無制限に作成できるわけではありません。",
     "references": [
       {
-        "title": "GitHub Codespaces について",
-        "url": "https://docs.github.com/ja/codespaces/overview",
+        "title": "GitHub Codespacesの詳細",
+        "url": "https://docs.github.com/en/codespaces/about-codespaces/deep-dive",
         "source": "GitHub Docs",
-        "checkedAt": "2026-07-13"
+        "checkedAt": "2026-10-28"
       }
     ],
     "tags": ["codespaces"],
-    "updatedAt": "2026-07-13"
+    "updatedAt": "2026-10-28"
   },
   {
     "id": "D4-038",
     "domainId": "D4",
     "questionType": "single-choice",
     "difficulty": "standard",
-    "question": "GitHub Codespace のライフサイクルはどのように決まりますか？",
+    "question": "停止したGitHub Codespaceの保持と削除について、正しい説明はどれですか？",
     "choices": [
-      { "id": "A", "text": "完全に手動で管理します。Codespace は作成したときに開始し、削除したときに終了します" },
-      { "id": "B", "text": "自動で管理され、Codespace 設定ファイルが存在する限りリポジトリと同じ期間維持されます" },
-      { "id": "C", "text": "すべての新しいリポジトリにはデフォルトの Codespace が付属しており、30 日間使用しなければ自動的に削除されます" },
-      { "id": "D", "text": "Codespace のライフサイクルはプルリクエストの作成・クローズに連動しています" }
+      { "id": "A", "text": "停止後に保持期間を超えると自動削除される。既定の保持期間は30日である" },
+      { "id": "B", "text": "リポジトリに設定ファイルがある限り、停止したCodespaceは永久に保持される" },
+      { "id": "C", "text": "未pushの変更があれば、保持期間を超えても自動削除されない" },
+      { "id": "D", "text": "関連するPRをクローズすると、Codespaceは必ず即時削除される" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "Codespace の設定はリポジトリの .devcontainer フォルダー内で定義しますが、Codespace の起動はユーザーが手動で行います。ユーザーまたはポリシー設定によって明示的に削除されるまで維持されます（非アクティブ時は自動停止しますが削除はされません）。",
+    "explanation": "Codespaceは既定では停止したまま30日間非アクティブだと自動削除されます。保持期間は個人設定やOrganizationのポリシーによって短くなる場合があります。未pushの変更があっても自動削除されるため、残したい変更はコミットしてリモートへpushしてください。Codespaceに再接続すると保持期間がリセットされ、停止後に再び数え始めます。",
     "references": [
       {
-        "title": "Codespace のライフサイクルについて",
-        "url": "https://docs.github.com/ja/codespaces/getting-started/the-codespace-lifecycle",
+        "title": "Codespacesの自動削除",
+        "url": "https://docs.github.com/en/codespaces/setting-your-user-preferences/configuring-automatic-deletion-of-your-codespaces",
         "source": "GitHub Docs",
-        "checkedAt": "2026-07-13"
+        "checkedAt": "2026-10-28"
       }
     ],
     "tags": ["codespaces", "lifecycle"],
-    "updatedAt": "2026-07-13"
+    "updatedAt": "2026-10-28"
   },
   {
     "id": "D4-039",
