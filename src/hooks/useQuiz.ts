@@ -1,49 +1,76 @@
-import { useState, useCallback } from 'react'
-import type { Question, QuizAnswer } from '../types/quiz'
-import { shuffle } from '../utils/shuffle'
+import { useState } from 'react'
+import { addAnswer, completeSession, emptyProgress, loadProgress, makeAnswer, reviewQuestions, saveProgress,
+  type Confidence, type Progress, type Question, type Session } from '../study'
+import { readSession, saveSession, type QuizSession } from './useQuizSession'
 
-interface QuizState {
-  questions: Question[]
-  index: number
-  answers: QuizAnswer[]
+function init() {
+  try {
+    return { progress: loadProgress(), warning: '' }
+  } catch {
+    return { progress: emptyProgress(), warning: '学習履歴を読み込めません。今回の記録はこの画面でのみ保持されます。' }
+  }
 }
 
-const INITIAL: QuizState = { questions: [], index: 0, answers: [] }
+export function useQuiz(practicingFromHistory = false) {
+  const [initial] = useState(init)
+  const [warning, setWarning] = useState(initial.warning)
+  const [progress, setProgress] = useState(initial.progress)
+  const [saved, setSaved] = useState(() => {
+    try { return readSession() } catch { return null }
+  })
+  const [quiz, setQuiz] = useState<QuizSession | null>(null)
+  const [result, setResult] = useState<Session | null>(null)
 
-export function useQuiz() {
-  const [quiz, setQuiz] = useState<QuizState>(INITIAL)
+  // Save at the interaction boundary, never inside a React state updater.
+  // Single-question drills from history leave an interrupted exercise intact.
+  function persist(next: Progress, active: QuizSession | null) {
+    setProgress(next)
+    if (!practicingFromHistory) setSaved(active)
+    if (initial.warning) return
+    try {
+      saveProgress(next)
+      if (!practicingFromHistory) saveSession(active)
+      setWarning('')
+    } catch {
+      setWarning('ブラウザに記録を保存できませんでした。空き容量や設定を確認してください。')
+    }
+  }
 
-  const start = useCallback((questions: Question[]) => {
-    setQuiz({ questions: shuffle(questions), index: 0, answers: [] })
-  }, [])
+  function start(title: string, questions: Question[], isMockExam = false) {
+    if (!questions.length) return
+    setResult(null)
+    setQuiz({ title, questions, answers: [], index: 0, isMockExam })
+  }
 
-  const resume = useCallback((questions: Question[], index: number, answers: QuizAnswer[]) => {
-    setQuiz({ questions, index, answers })
-  }, [])
+  function answer(choices: number[], confidence: Confidence) {
+    if (!quiz || quiz.answers[quiz.index]) return
+    const response = makeAnswer(quiz.questions[quiz.index], choices, confidence, Date.now())
+    const active = { ...quiz, answers: [...quiz.answers, response] }
+    setQuiz(active)
+    persist(addAnswer(progress, response), active)
+  }
 
-  const answer = useCallback((selectedIds: string[], saveAnswer: (id: string, correct: boolean) => void) => {
-    setQuiz(prev => {
-      const q = prev.questions[prev.index]
-      if (!q) return prev
-      const correct = q.correctChoiceIds
-      const isCorrect =
-        selectedIds.length === correct.length &&
-        selectedIds.every(id => correct.includes(id))
-      saveAnswer(q.id, isCorrect)
-      return {
-        ...prev,
-        answers: [...prev.answers, { questionId: q.id, domainId: q.domainId, selectedIds, isCorrect }],
-      }
-    })
-  }, [])
+  function next() {
+    if (!quiz || !quiz.answers[quiz.index] || result) return
+    if (quiz.index + 1 === quiz.questions.length) {
+      const session = { title: quiz.title, date: Date.now(), answers: quiz.answers }
+      setResult(session)
+      persist(completeSession(progress, session), null)
+    } else {
+      const active = { ...quiz, index: quiz.index + 1 }
+      setQuiz(active)
+      persist(progress, active)
+    }
+  }
 
-  const next = useCallback(() => {
-    setQuiz(prev => ({ ...prev, index: prev.index + 1 }))
-  }, [])
+  function review() {
+    if (quiz && result) start('復習', reviewQuestions(progress, result.date, quiz.questions))
+  }
 
-  const currentQuestion = quiz.questions[quiz.index] ?? null
-  const isFinished = quiz.questions.length > 0 && quiz.index >= quiz.questions.length
-  const hasAnsweredCurrent = quiz.answers.length > quiz.index
+  function exit() {
+    setQuiz(null)
+    setResult(null)
+  }
 
-  return { quiz, currentQuestion, isFinished, hasAnsweredCurrent, start, resume, answer, next }
+  return { quiz, progress, saved, warning, result, start, answer, next, review, exit, resume: () => setQuiz(saved) }
 }

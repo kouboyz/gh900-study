@@ -393,17 +393,17 @@
       { "id": "D", "text": "Shared・Personal・Enterprise" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "GitHub のリポジトリ可視性は Public（誰でも閲覧可能）・Private（招待されたユーザーのみ）・Internal（同じ Enterprise 内のメンバーのみ）の3種類です。Internal は GitHub Enterprise Cloud でのみ利用できます。",
+    "explanation": "GitHubのリポジトリ可視性にはPublic・Private・Internalがあり、利用できる可視性はプランや環境によって異なります。Internalは、同じEnterprise内のメンバーにリポジトリを共有する可視性で、GitHub Enterprise CloudとGitHub Enterprise Serverで利用できます。外部コラボレーターには、Internalであることによる閲覧権限は付与されません。",
     "references": [
       {
-        "title": "リポジトリの可視性を設定する",
-        "url": "https://docs.github.com/ja/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility",
+        "title": "Enterprise Serverのリポジトリ可視性",
+        "url": "https://docs.github.com/en/enterprise-server@3.19/repositories/creating-and-managing-repositories/about-repositories",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-10-29"
       }
     ],
     "tags": ["repository", "visibility"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-10-29"
   },
   {
     "id": "D1-017",

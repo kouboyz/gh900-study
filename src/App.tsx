@@ -1,165 +1,102 @@
-import { useState, useCallback, useEffect } from 'react'
-import { Nav } from './components/Nav'
+import { useEffect, useState } from 'react'
 import { HomeScreen } from './screens/HomeScreen'
 import { QuizScreen } from './screens/QuizScreen'
 import { SummaryScreen } from './screens/SummaryScreen'
-import { useHistory } from './hooks/useHistory'
+import { RecordDetail, type Detail } from './screens/Records'
 import { useQuiz } from './hooks/useQuiz'
-import { readSession, saveSession, clearSession } from './hooks/useQuizSession'
-import type { QuizSession } from './hooks/useQuizSession'
 import { QUESTIONS } from './data/loader'
-import { shuffle } from './utils/shuffle'
 import { buildMockExam } from './utils/mockExam'
-import type { Question } from './types/quiz'
-
-type Screen = 'home' | 'quiz' | 'summary'
+import { byId, type Question } from './study'
 
 export function App() {
-  const [screen, setScreen] = useState<Screen>('home')
-  const { history, saveAnswer } = useHistory()
-  const { quiz, currentQuestion, isFinished, start, resume, answer, next } = useQuiz()
+  const [detail, setDetail] = useState<Detail | null>(null)
+  const { progress, quiz, result, saved, warning, start, answer, next, exit, review, resume } = useQuiz(!!detail)
+  const [now, setNow] = useState(Date.now)
+  const [tab, setTab] = useState(0)
 
-  const [lastPool, setLastPool] = useState<Question[]>([])
-  const [lastDomainId, setLastDomainId] = useState<string | null>(null)
-  const [lastIsMockExam, setLastIsMockExam] = useState(false)
-  const [savedSession, setSavedSession] = useState<QuizSession | null>(() => readSession())
-
-  const startQuiz = useCallback((domainId: string) => {
-    clearSession()
-    const pool = QUESTIONS.filter(q => q.domainId === domainId)
-    setLastPool(pool)
-    setLastDomainId(domainId)
-    setLastIsMockExam(false)
-    start(pool)
-    setScreen('quiz')
-    window.scrollTo({ top: 0 })
-  }, [start])
-
-  const startMockExam = useCallback(() => {
-    clearSession()
-    const pool = buildMockExam(QUESTIONS)
-    setLastPool(pool)
-    setLastDomainId(null)
-    setLastIsMockExam(true)
-    start(pool)
-    setScreen('quiz')
-    window.scrollTo({ top: 0 })
-  }, [start])
-
-  const handleResumeSession = useCallback(() => {
-    if (!savedSession) return
-    const orderedQs = savedSession.questionIds
-      .map(id => QUESTIONS.find(q => q.id === id))
-      .filter((q): q is Question => q !== undefined)
-    if (orderedQs.length === 0) return
-    setLastPool(orderedQs)
-    setLastDomainId(savedSession.domainId)
-    setLastIsMockExam(savedSession.isMockExam ?? false)
-    resume(orderedQs, savedSession.index, savedSession.answers)
-    setScreen('quiz')
-    window.scrollTo({ top: 0 })
-  }, [savedSession, resume])
-
-  const handleAnswer = useCallback((selectedIds: string[]) => {
-    answer(selectedIds, saveAnswer)
-  }, [answer, saveAnswer])
-
-  const handleNext = useCallback(() => {
-    next()
-    window.scrollTo({ top: 0 })
-  }, [next])
-
-  const handleFinish = useCallback(() => {
-    clearSession()
-    setScreen('summary')
-    window.scrollTo({ top: 0 })
-  }, [])
-
-  const handleHome = useCallback(() => {
-    setSavedSession(readSession())
-    setScreen('home')
-    window.scrollTo({ top: 0 })
-  }, [])
-
-  const handleRetry = useCallback(() => {
-    clearSession()
-    const pool = lastIsMockExam ? buildMockExam(QUESTIONS) : shuffle([...lastPool])
-    setLastPool(pool)
-    start(pool)
-    setScreen('quiz')
-    window.scrollTo({ top: 0 })
-  }, [start, lastPool, lastIsMockExam])
-
-  const handleReviewWrong = useCallback(() => {
-    clearSession()
-    const wrongIds = quiz.answers.filter(a => !a.isCorrect).map(a => a.questionId)
-    const wrongQs = QUESTIONS.filter(q => wrongIds.includes(q.id))
-    setLastPool(wrongQs)
-    setLastDomainId(null)
-    setLastIsMockExam(false)
-    start(shuffle(wrongQs))
-    setScreen('quiz')
-    window.scrollTo({ top: 0 })
-  }, [quiz.answers, start])
-
-  // クイズ進行中にセッションを保存する
   useEffect(() => {
-    if (screen !== 'quiz' || quiz.questions.length === 0) return
-    saveSession({
-      questionIds: quiz.questions.map(q => q.id),
-      index: quiz.index,
-      answers: quiz.answers,
-      domainId: lastDomainId,
-      isMockExam: lastIsMockExam,
-      savedAt: new Date().toISOString(),
-    })
-  }, [screen, quiz, lastDomainId, lastIsMockExam])
+    const refresh = () => setNow(Date.now())
+    const timer = window.setInterval(refresh, 60000)
+    window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('focus', refresh)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [])
 
-  const quizInfo = screen === 'quiz' && currentQuestion
-    ? `${quiz.index + 1} / ${quiz.questions.length}`
-    : undefined
+  function select(i: number) {
+    if (i !== tab) window.scrollTo(0, 0)
+    setTab(i)
+    setNow(Date.now())
+  }
+
+  function open(target: Detail) {
+    history.pushState({ detail: target, depth: detail ? 2 : 1 }, '')
+    setDetail(target)
+  }
+
+  function begin(title: string, pool: Question[], mock = false) {
+    if (!quiz) history.pushState({ exercise: true }, '')
+    start(title, pool, mock)
+  }
+
+  function mockExam() {
+    const pool = buildMockExam(QUESTIONS).map(q => byId.get('gh900-study-' + q.id)!)
+    begin('模擬試験', pool, true)
+  }
+
+  // A sheet or an entire exercise occupies one history entry, so going back
+  // from feedback cannot resubmit a question. No URL routing is needed on Pages.
+  useEffect(() => {
+    function pop(event: PopStateEvent) {
+      if (quiz) {
+        exit()
+        setNow(Date.now())
+        if (!detail) select(0)
+      }
+      setDetail(event.state?.detail ?? null)
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
+      event.preventDefault()
+      if (quiz && !result) document.querySelector<HTMLDialogElement>('#quiz-exit')?.showModal()
+      else if (detail || result) history.back()
+    }
+    window.addEventListener('popstate', pop)
+    window.addEventListener('keydown', escape)
+    return () => {
+      window.removeEventListener('popstate', pop)
+      window.removeEventListener('keydown', escape)
+    }
+  })
 
   return (
     <>
-      <Nav
-        onHome={handleHome}
-        showBack={screen !== 'home'}
-        quizInfo={quizInfo}
-      />
-      <footer className="fixed bottom-0 left-0 right-0 text-center text-xs text-gray-400 py-2 bg-white/80">
-        © 2026 kouboyz
-      </footer>
-      <main className="max-w-2xl mx-auto px-6 pt-24 pb-24">
-        {screen === 'home' && (
-          <HomeScreen
-            history={history}
-            onStartDomain={startQuiz}
-            onStartMockExam={startMockExam}
-            savedSession={savedSession}
-            onResumeSession={handleResumeSession}
-          />
-        )}
-        {screen === 'quiz' && currentQuestion && !isFinished && (
-          <QuizScreen
-            key={`${quiz.index}-${currentQuestion.id}`}
-            questions={quiz.questions}
-            index={quiz.index}
-            answers={quiz.answers}
-            onAnswer={handleAnswer}
-            onNext={handleNext}
-            onFinish={handleFinish}
-          />
-        )}
-        {screen === 'summary' && (
-          <SummaryScreen
-            answers={quiz.answers}
-            isMockExam={lastIsMockExam}
-            onRetry={handleRetry}
-            onReviewWrong={handleReviewWrong}
-            onHome={handleHome}
-          />
-        )}
-      </main>
+      <div hidden={!!quiz} inert={!!detail}>
+        {warning && <p role="alert" className="storage-warning">{warning}</p>}
+        <HomeScreen progress={progress} now={now} tab={tab} select={select} start={begin} mockExam={mockExam}
+          open={open} resume={saved ? {
+            title: saved.title, count: saved.index + 1, total: saved.questions.length,
+            action: () => { history.pushState({ exercise: true }, ''); resume() },
+          } : undefined} />
+      </div>
+      {detail && (
+        <div hidden={!!quiz}>
+          <RecordDetail detail={detail} progress={progress} now={now} open={open}
+            back={() => history.back()} close={() => history.go(-history.state.depth)}
+            practice={q => begin(q.caseStudy?.topicTitle ?? q.domain, [q])} />
+        </div>
+      )}
+      {quiz && (result ? (
+        <SummaryScreen session={result} questions={quiz.questions} progress={progress} isMockExam={quiz.isMockExam}
+          onReview={review} onRetry={() => begin(quiz.title, quiz.questions, quiz.isMockExam)}
+          onHome={() => history.back()} returnTitle={detail ? '回答履歴に戻る' : undefined} />
+      ) : (
+        <QuizScreen key={quiz.index} {...quiz} progress={progress} onAnswer={answer}
+          onNext={next} onExit={() => history.back()} />
+      ))}
     </>
   )
 }

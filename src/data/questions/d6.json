@@ -212,42 +212,42 @@
       { "id": "D", "text": "Organization のオーナーのみ" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "Internal リポジトリは GitHub Enterprise Cloud 限定の可視性設定で、同じ Enterprise に属するすべての認証済みメンバーがアクセスできます。Public（誰でも）と Private（招待者のみ）の中間にあたり、社内 InnerSource の実践に適しています。",
+    "explanation": "Internalは、同じEnterprise内のメンバーにリポジトリを共有する可視性です。GitHub Enterprise CloudとGitHub Enterprise Serverで利用できます。外部コラボレーターには、Internalであることによる閲覧権限は付与されません。企業の情報を一般公開せず、Enterprise内で共同開発するInnerSourceに適しています。",
     "references": [
       {
-        "title": "リポジトリの可視性を設定する",
-        "url": "https://docs.github.com/ja/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility",
+        "title": "Enterprise ServerのInternalリポジトリ",
+        "url": "https://docs.github.com/en/enterprise-server@3.19/repositories/creating-and-managing-repositories/about-repositories",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-10-29"
       }
     ],
     "tags": ["repository", "visibility", "enterprise", "security"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-10-29"
   },
   {
     "id": "D6-011",
     "domainId": "D6",
     "questionType": "single-choice",
     "difficulty": "standard",
-    "question": "Organization のオーナーが 2 要素認証（2FA）をメンバーに必須化しました。この設定が適用されないユーザーはどれですか？",
+    "question": "Organizationが2要素認証（2FA）を必須化した場合、その要件の対象として正しいものはどれですか？",
     "choices": [
-      { "id": "A", "text": "Organization のメンバー" },
-      { "id": "B", "text": "Organization のオーナー" },
-      { "id": "C", "text": "外部コラボレーター（Outside Collaborators）" },
-      { "id": "D", "text": "Billing Manager" }
+      { "id": "A", "text": "Organizationのメンバーだけで、オーナーには適用されない" },
+      { "id": "B", "text": "Organizationのオーナーとメンバーだけで、外部コラボレーターには適用されない" },
+      { "id": "C", "text": "メンバー（オーナーを含む）・外部コラボレーター・Billing Manager" },
+      { "id": "D", "text": "Admin権限でリポジトリを管理するユーザーだけ" }
     ],
     "correctChoiceIds": ["C"],
-    "explanation": "2FA 必須化ポリシーは Organization のメンバーとオーナーに適用されますが、外部コラボレーターには適用されません。外部コラボレーターの 2FA 状況は各自のアカウント設定に委ねられ、Organization は強制できません。そのため、機密リポジトリへの外部コラボレーターのアクセスには別途注意が必要です。",
+    "explanation": "Organizationの2FA必須化は、メンバー（オーナーを含む）、外部コラボレーター、Billing Managerに適用されます。2FAを有効にしていない外部コラボレーターはOrganizationから削除され、リポジトリへのアクセスを失います。外部コラボレーターを対象外と考えてアクセスを委任しないようにしてください。",
     "references": [
       {
-        "title": "Organization で 2 要素認証を要求する",
-        "url": "https://docs.github.com/ja/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
+        "title": "Organizationの2FA必須化",
+        "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization",
         "source": "GitHub Docs",
-        "checkedAt": "2026-06-02"
+        "checkedAt": "2026-10-28"
       }
     ],
     "tags": ["2fa", "organization", "outside-collaborators"],
-    "updatedAt": "2026-06-02"
+    "updatedAt": "2026-10-28"
   },
   {
     "id": "D6-012",
@@ -554,25 +554,25 @@
     "domainId": "D6",
     "questionType": "single-choice",
     "difficulty": "exam",
-    "question": "Dependabot はどのような方法で脆弱性を通知しますか？",
+    "question": "Dependabot alertsが有効で、Dependabot security updatesが無効なリポジトリです。検出された脆弱な依存関係はどのように確認できますか？",
     "choices": [
-      { "id": "A", "text": "メールのみで通知する" },
-      { "id": "B", "text": "Pull Request を作成して通知する" },
-      { "id": "C", "text": "GitHub Actions のログに警告を出力する" },
-      { "id": "D", "text": "Issues を自動作成して通知する" }
+      { "id": "A", "text": "修正PRが必ず作成され、そのPRだけで確認できる" },
+      { "id": "B", "text": "Securityタブなどにアラートが表示され、通知設定に応じてメールなどでも通知される" },
+      { "id": "C", "text": "GitHub Actionsの実行ログだけに表示される" },
+      { "id": "D", "text": "Issueが必ず自動作成され、そのIssueだけで確認できる" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "Dependabot は脆弱性のある依存関係を検出すると、修正バージョンへのアップデートを含む Pull Request を自動作成して通知します。Dependabot アラートとしてセキュリティタブでも確認でき、メール通知も送られますが、通知の主な方法は Pull Request（PR）の作成です。",
+    "explanation": "Dependabot alertsは脆弱な依存関係を検出し、リポジトリのSecurityタブや依存関係グラフにアラートを表示します。メールなどの通知は利用者の権限や通知設定によって異なります。Dependabot security updatesは別の機能で、有効化され、修正可能な更新がある場合に修正PRの作成を試みます。アラートの通知に修正PRは必須ではありません。",
     "references": [
       {
-        "title": "Dependabot アラートについて",
-        "url": "https://docs.github.com/ja/code-security/dependabot/dependabot-alerts/about-dependabot-alerts",
+        "title": "Dependabot alerts",
+        "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts",
         "source": "GitHub Docs",
-        "checkedAt": "2026-06-02"
+        "checkedAt": "2026-10-28"
       }
     ],
     "tags": ["dependabot", "supply-chain", "security"],
-    "updatedAt": "2026-07-13"
+    "updatedAt": "2026-10-28"
   },
   {
     "id": "D6-025",
@@ -799,48 +799,48 @@
     "difficulty": "standard",
     "question": "リポジトリロールの Maintain と Admin の違いとして正しいものはどれですか？",
     "choices": [
-      { "id": "A", "text": "Maintain は Issue のクローズもできない。Admin はすべての操作が可能" },
-      { "id": "B", "text": "Maintain は Issue/PR の管理やリリースの作成・編集など日常的な運用作業を行えるが、アクセス管理や機密性の高い設定（例: ブランチ保護ルール、シークレット、Webhook、可視性の変更、移譲・削除）の変更はできない。Admin はそれらを含めた完全な管理が可能" },
-      { "id": "C", "text": "Maintain と Admin は同じ権限で、名前が違うだけ" },
-      { "id": "D", "text": "Admin は読み取り専用、Maintain は書き込み可能" }
+      { "id": "A", "text": "MaintainはIssueをクローズできないが、Adminはクローズできる" },
+      { "id": "B", "text": "MaintainはIssue・PR・リリースやリポジトリのActionsシークレットを管理できるが、アクセス権やブランチ保護ルール、可視性の変更などの管理にはAdminが必要である" },
+      { "id": "C", "text": "MaintainとAdminは同じ権限で、名前が異なるだけである" },
+      { "id": "D", "text": "Adminは読み取り専用で、Maintainは書き込みができる" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "Maintain は、機密性の高い／破壊的な操作にアクセスさせずにリポジトリの運用を委任するためのロールです。Issue や Pull Request の管理、リリースの作成・編集などは可能ですが、コラボレーターやチームのアクセス管理、ブランチ保護ルールやシークレット／Webhook の設定、リポジトリの可視性変更、移譲・削除といった機密性の高い設定変更はできません。Admin はこれらを含むリポジトリの完全な管理権限を持ちます。なお、保護されたブランチへのプッシュやマージの可否はブランチ保護ルールによって制御され、ロールだけで常に許可されるわけではありません。",
+    "explanation": "MaintainはIssue・PRの管理やリリースの作成・編集に加え、リポジトリのGitHub Actionsシークレットの作成・更新・削除も行えます。リポジトリのActionsシークレットの管理はWriteでも可能です。一方、アクセス権の管理、ブランチ保護ルール、可視性の変更、リポジトリの移譲・削除などはAdminの権限です。シークレット全般をAdmin専用の操作と考えるのは誤りです。",
     "references": [
       {
-        "title": "Organization のリポジトリロール",
-        "url": "https://docs.github.com/ja/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization",
+        "title": "Organizationのリポジトリロール",
+        "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization",
         "source": "GitHub Docs",
-        "checkedAt": "2026-06-02"
+        "checkedAt": "2026-10-28"
       }
     ],
     "tags": ["repository-roles", "maintain", "admin", "permissions"],
-    "updatedAt": "2026-06-02"
+    "updatedAt": "2026-10-28"
   },
   {
     "id": "D6-034",
     "domainId": "D6",
     "questionType": "single-choice",
     "difficulty": "standard",
-    "question": "あなたは組織の管理者です。GitHub のプラン（Free・Team・Enterprise）による機能の違いを確認しています。次の記述のうち正しいものはどれですか？",
+    "question": "GitHub.comのOrganization向けプラン（Free・Team・Enterprise Cloud）の機能を比較しています。正しい説明はどれですか？",
     "choices": [
-      { "id": "A", "text": "GitHub Free でもパブリック・プライベートを問わずブランチ保護ルールを設定でき、SAML SSO も含めてすべての機能が無料で使える" },
-      { "id": "B", "text": "GitHub Free ではプライベートリポジトリにブランチ保護ルールを設定できず Team 以上が必要で、SAML SSO は Enterprise Cloud のみで利用できる" },
-      { "id": "C", "text": "プライベートリポジトリの作成は Team プラン以上でのみ可能で、Free ではパブリックリポジトリしか作成できない" },
-      { "id": "D", "text": "GitHub Actions は Team プラン以上で利用可能で、Free プランでは GitHub Pages など静的なホスティング機能のみ使える" }
+      { "id": "A", "text": "FreeでもPrivateリポジトリのブランチ保護とOrganizationのSAML SSOを利用できる" },
+      { "id": "B", "text": "Privateリポジトリのブランチ保護にはTeam以上が必要で、OrganizationのSAML SSOにはEnterprise Cloudが必要である" },
+      { "id": "C", "text": "PrivateリポジトリはTeam以上でのみ作成でき、Freeでは作成できない" },
+      { "id": "D", "text": "GitHub ActionsはTeam以上でのみ利用でき、Freeでは利用できない" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "正解は B です。GitHub Free ではパブリックリポジトリにのみブランチ保護ルールを設定でき、プライベートリポジトリにブランチ保護を適用するには Team プラン以上が必要です。SAML シングルサインオン（SAML SSO）は GitHub Enterprise Cloud で提供される機能です。なお、GitHub Actions はすべてのプランで利用可能で、無料の利用枠や分単価などはプランにより異なります。選択肢 A は Free プランでプライベートリポジトリへのブランチ保護や SAML SSO までも無料で利用できると誤って主張しており、D は GitHub Actions が Team 以上でのみ利用可能であると機能範囲を誤って限定しています。C はプライベートリポジトリが Free でも作成可能である点で誤りです。",
+    "explanation": "GitHub.comのOrganizationでは、FreeでもPrivateリポジトリの作成やGitHub Actionsを利用できますが、Privateリポジトリのブランチ保護にはTeam以上が必要です。OrganizationのSAML SSOにはEnterprise Cloudが必要です。この問題はGitHub.comのプラン比較です。セルフホスト型のGitHub Enterprise ServerもSAML SSOに対応しており、SAML SSO全般がCloud限定という意味ではありません。",
     "references": [
       {
-        "title": "GitHub のプランの製品",
-        "url": "https://docs.github.com/ja/get-started/learning-about-github/githubs-plans",
+        "title": "GitHubのプラン",
+        "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
         "source": "GitHub Docs",
-        "checkedAt": "2026-06-02"
+        "checkedAt": "2026-10-28"
       }
     ],
     "tags": ["plans", "free", "team", "enterprise", "branch-protection", "saml-sso"],
-    "updatedAt": "2026-06-02"
+    "updatedAt": "2026-10-28"
   },
   {
     "id": "D6-035",
@@ -947,7 +947,7 @@
     "domainId": "D6",
     "questionType": "single-choice",
     "difficulty": "exam",
-    "question": "リポジトリへの貢献（コントリビューション）を行うために必要な権限はどれですか？",
+    "question": "Organization所有のリポジトリ内の通常のブランチへ直接pushするために必要な最小の標準ロールはどれですか？ブランチ保護など追加の制限はないものとします。",
     "choices": [
       { "id": "A", "text": "Maintain 権限が必要である" },
       { "id": "B", "text": "Write（書き込み）権限が必要である" },
@@ -955,16 +955,16 @@
       { "id": "D", "text": "Triage 権限が必要である" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "リポジトリに直接コードを貢献（ブランチへのプッシュや PR 作成）するには Write 権限が必要です。Read はコードの閲覧のみ、Triage は Issue/PR の管理のみ、Maintain はリリース作成などの運用作業に使います。なお、パブリックリポジトリはフォークして PR を送ることで権限なしでも貢献できます。",
+    "explanation": "直接pushするにはWrite以上の標準ロールが必要です。ReadやTriageには直接pushする権限はありません。ただし、ReadでもIssueの作成やPRのレビュー、許可されたForkからのPR送信などで貢献できます。Writeが必要なのは同じリポジトリのブランチへの直接pushであり、貢献全般にWriteが必要なわけではありません。",
     "references": [
       {
-        "title": "プロジェクトに貢献する",
-        "url": "https://docs.github.com/ja/get-started/exploring-projects-on-github/contributing-to-a-project",
+        "title": "Organizationのリポジトリロール",
+        "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization",
         "source": "GitHub Docs",
-        "checkedAt": "2026-07-15"
+        "checkedAt": "2026-10-28"
       }
     ],
     "tags": ["permissions", "fork", "contribution"],
-    "updatedAt": "2026-07-15"
+    "updatedAt": "2026-10-28"
   }
 ]

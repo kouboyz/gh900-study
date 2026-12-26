@@ -1,140 +1,219 @@
-import type { AnswerHistory } from '../types/quiz'
-import type { QuizSession } from '../hooks/useQuizSession'
-import { DOMAINS } from '../data/domains'
-import { QUESTIONS } from '../data/loader'
-import { APP_CONFIG, buildShareText } from '../config/app'
-import { DomainCard } from '../components/DomainCard'
-import { ProgressBar } from '../components/ProgressBar'
-import { ShareButtons } from '../components/ShareButtons'
+import { useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
+import { countsFor, domains, questions, reviewQuestions, stateFor, type Progress, type Question } from '../study'
+import { Chevron, displayOrder, domainTitle, labels, RetentionBar } from '../components/Shared'
+import { byDomain, DomainConnections, KnowledgeBranch } from '../components/Branches'
+import { Records, type Detail } from './Records'
+import { About, TopicMenu } from './Sheets'
+import './home.css'
 
-type Props = {
-  history: AnswerHistory
-  onStartDomain: (domainId: string) => void
-  onStartMockExam: () => void
-  savedSession: QuizSession | null
-  onResumeSession: () => void
+type Study = {
+  progress: Progress
+  now: number
+  start: (title: string, pool: Question[]) => void
+  open: (detail: Detail) => void
+}
+type HomeProps = Study & {
+  tab: number
+  select: (tab: number) => void
+  mockExam: () => void
+  resume?: { title: string, count: number, total: number, action: () => void }
 }
 
-export function HomeScreen({ history, onStartDomain, onStartMockExam, savedSession, onResumeSession }: Props) {
-  const totalQ = QUESTIONS.length
-  const answered = Object.keys(history).length
-  const correct = Object.values(history).filter(h => h.lastCorrect).length
-  const overallPct = answered > 0 ? Math.round((correct / answered) * 100) : null
-  const progressPct = totalQ > 0 ? Math.round((answered / totalQ) * 100) : 0
+const cases = questions.filter(q => q.caseStudy)
+const topicIDs = [...new Set(cases.map(q => q.caseStudy!.topicID))]
+const topics = topicIDs.map(id => {
+  const items = cases.filter(q => q.caseStudy!.topicID === id)
+  return { title: items[0].caseStudy!.topicTitle, items }
+})
+const tabs = ['ホーム', '分野別', '記録']
 
-  const shareText = overallPct !== null ? buildShareText(answered, totalQ, overallPct) : ''
+export function recommendation(progress: Progress, now: number) {
+  const review = reviewQuestions(progress, now)
+  if (review.length) {
+    const needs = review.filter(q => stateFor(progress, q.id) === 'needsReview')
+    const unsure = needs.filter(q => {
+      const attempts = progress.attempts[q.id]
+      return attempts?.[attempts.length - 1]?.isCorrect
+    }).length
+    const due = review.length - needs.length
+    const extra = due ? `正解した問題の再確認${due}問も出題します。` : '解説で判断の決め手を確かめましょう。'
+    const legacy = review.some(q => !progress.attempts[q.id]?.length)
+    return {
+      title: needs.length ? '間違いや迷いのある問題を確認'
+        : `${legacy ? '前に正解した' : '時間を空けた'}${review.length}問を確認`,
+      reason: needs.length ? `不正解${needs.length - unsure}問・迷って正解${unsure}問を優先。${extra}`
+        : '前に正解した問題を、もう一度確かめましょう。',
+      action: `${review.length}問を${needs.length ? '復習' : '確認'}する`,
+      menu: '新しいテーマを学ぶ',
+      session: '復習',
+      items: review,
+    }
+  }
+  const unseen = (q: Question) => stateFor(progress, q.id) === 'unseen'
+  const nextTopic = topics.find(topic => topic.items.some(unseen))
+  const { title, items } = nextTopic ?? topics[0]
+  const n = items.length
+  return {
+    title: questions.every(unseen) ? `まずは${n}ケース、使い分けを学ぼう`
+      : nextTopic ? `次の${n}ケースで使い分けを学ぶ` : `${n}ケースでもう一度、使い分けを確認`,
+    reason: `${title}。条件の違う相談から、使い分けを考えます。`,
+    action: `${n}ケースを始める`,
+    menu: '別のテーマを学ぶ',
+    session: title,
+    items,
+  }
+}
 
+function Dashboard({ progress, now, start, open, select, resume }: HomeProps) {
+  const [choosing, setChoosing] = useState(false)
+  const counts = countsFor(progress, questions)
+  const first = counts.unseen === questions.length
+  const recent = progress.history[0]
+  const next = recommendation(progress, now)
   return (
-    <div className="animate-[fadeIn_0.25s_ease]">
-      <div className="mb-12">
-        <p className="text-xs tracking-widest uppercase text-gray-400 mb-2">{APP_CONFIG.examLabel}</p>
-        <h1 className="text-2xl font-light tracking-tight mb-3">
-          {APP_CONFIG.appName}
-        </h1>
-        <p className="text-sm text-gray-500 leading-relaxed">
-          {APP_CONFIG.description}
-        </p>
-        <p className="text-xs text-gray-400 mt-2">
-          {APP_CONFIG.studyGuideVersion}対応 / 最終更新: {APP_CONFIG.lastUpdated}
-        </p>
-      </div>
-
-      {/* Resume banner */}
-      {savedSession && (
-        <div className="mb-8 flex items-center justify-between gap-4 rounded border border-gray-200 px-4 py-3">
-          <div className="min-w-0">
-            <p className="text-xs text-gray-400 mb-0.5">前回の続きがあります</p>
-            <p className="text-sm text-gray-700">
-              {savedSession.index + 1} / {savedSession.questionIds.length} 問目
-              {savedSession.isMockExam ? '（模擬試験）' : savedSession.domainId ? `（${savedSession.domainId}）` : '（全ドメイン）'}
-            </p>
+    <div className="dashboard">
+      <button className="retention-overview" onClick={() => open({ kind: 'retention' })}>
+        <span className="overview-metric">
+          <span className="overview-value">
+            <span className="secondary">定着の目安</span>
+            <span className="overview-figure"><strong>{counts.confirmedLater}</strong> / {questions.length}問</span>
+            <span>定着を確認</span>
+          </span>
+          <KnowledgeBranch progress={progress} />
+        </span>
+        <RetentionBar counts={counts} />
+        <span className="overview-details">
+          <span className="overview-legend">
+            {displayOrder.map(state => (
+              <span key={state}>
+                <span className="state-dot" style={{ background: `var(--${state})` }} />
+                {labels[state]} <span>{counts[state]}問</span>
+              </span>
+            ))}
+          </span>
+          <span className="action-label">回答履歴<Chevron /></span>
+        </span>
+      </button>
+      <section className="recommendation">
+        <h2 className="secondary">次のおすすめ</h2>
+        <h3>{next.title}</h3>
+        <p className="secondary">{next.reason}</p>
+        <button className="primary" onClick={() => start(next.session, next.items)}>{next.action}</button>
+        <button className="action-label more-topics" onClick={() => setChoosing(true)} aria-haspopup="dialog">
+          {next.menu}<Chevron />
+        </button>
+      </section>
+      <div className="recent-study">
+        {resume && (
+          <button className="resume-study" onClick={resume.action}>
+            <span>前回の続き<span className="secondary">{resume.title} · {resume.count} / {resume.total}問</span></span>
+            <span className="action-label">再開<Chevron /></span>
+          </button>
+        )}
+        {recent ? (
+          <button className="last-result" onClick={() => select(2)}>
+            <span>
+              <strong>前回の結果を見る</strong>
+              <time>{new Date(recent.date).toLocaleDateString('ja-JP', { month: 'long', day: 'numeric' })}</time>
+              <span className="secondary">{recent.answers.length}問中{recent.answers.filter(a => a.isCorrect).length}問正解</span>
+            </span>
+            <Chevron />
+          </button>
+        ) : !resume && (
+          <div className="recent-note">
+            <strong>{first ? '学習の進め方' : '完了した演習はありません'}</strong>
+            <p className="secondary">{first ? '正解した問題は、時間を空けてもう一度確認します。' : '途中で終了しても、確定した回答は保存されています。'}</p>
           </div>
-          <button
-            onClick={onResumeSession}
-            className="shrink-0 text-sm px-4 py-2 bg-gray-900 text-white rounded hover:bg-gray-700 transition-colors cursor-pointer"
-          >
-            再開
+        )}
+      </div>
+      {choosing && <TopicMenu topics={topics} close={() => setChoosing(false)} start={start} />}
+    </div>
+  )
+}
+
+function Domains({ progress, start, mockExam }: HomeProps) {
+  return (
+    <div className="domain-screen">
+      <div className="domain-summary">
+        <DomainConnections progress={progress} />
+        <div className="domain-total">
+          <span>定着を確認</span>
+          <strong>{countsFor(progress, questions).confirmedLater} / {questions.length}問</strong>
+          <button className="action-label" onClick={() => start('すべての問題', questions)}>全問演習<Chevron /></button>
+        </div>
+      </div>
+      <div className="domain-list">
+        <p className="secondary">定着を確認</p>
+        {domains.map((domain, i) => {
+          const group = byDomain[i]
+          const counts = countsFor(progress, group)
+          return (
+            <button key={domain} onClick={() => start(domain, group)}
+              aria-label={`${domain}、${group.length}問、定着を確認${counts.confirmedLater}問、要復習${counts.needsReview}問`}>
+              <span>{domainTitle(domain)}{counts.needsReview > 0 && <small>復習 {counts.needsReview}</small>}</span>
+              <span className="secondary">{counts.confirmedLater} / {group.length}</span><Chevron />
+            </button>
+          )
+        })}
+        <button className="mock-exam" onClick={mockExam}>模擬試験を受ける<span className="secondary">50問</span><Chevron /></button>
+      </div>
+    </div>
+  )
+}
+
+export function HomeScreen(props: HomeProps) {
+  const { tab, select, progress, now, open } = props
+  const [about, setAbout] = useState(false)
+  const start = useRef<{x: number, y: number} | null>(null)
+  function touchStart(e: TouchEvent) {
+    const t = e.touches[0]
+    // Leave browser edge gestures and pinch-to-zoom alone.
+    start.current = e.touches.length === 1 && t.clientX > 24 && t.clientX < window.innerWidth - 24
+      ? { x: t.clientX, y: t.clientY } : null
+  }
+  function touchEnd(e: TouchEvent) {
+    const from = start.current
+    start.current = null
+    if (!from || e.touches.length || document.querySelector('dialog[open]')) return
+    const dx = e.changedTouches[0].clientX - from.x
+    const dy = e.changedTouches[0].clientY - from.y
+    if (Math.abs(dx) > Math.max(56, Math.abs(dy) * 1.6)) {
+      select(Math.min(2, Math.max(0, tab + (dx < 0 ? 1 : -1))))
+    }
+  }
+  function keyDown(e: KeyboardEvent) {
+    const next = { ArrowLeft: (tab + 2) % 3, ArrowRight: (tab + 1) % 3, Home: 0, End: 2 }[e.key]
+    if (next === undefined) return
+    e.preventDefault()
+    select(next)
+    document.getElementById(`study-tab-${next}`)?.focus()
+  }
+  return (
+    <div className="study" onTouchStart={touchStart} onTouchEnd={touchEnd} onTouchCancel={() => { start.current = null }}>
+      <header className="study-header">
+        <div className="study-heading">
+          <h1>学習</h1>
+          <button onClick={() => setAbout(true)} aria-label="このアプリについて" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.6" stroke="currentColor" strokeWidth="1.8" />
+              <circle cx="12" cy="7.8" r="1.25" fill="currentColor" />
+              <path d="M10.6 11.6h1.6v5M10.5 16.6h3.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
           </button>
         </div>
-      )}
-
-      {/* Overall Progress */}
-      <div className="mb-10">
-        <div className="flex items-center justify-between mb-2">
-          <p className="text-xs tracking-widest uppercase text-gray-400">Overall Progress</p>
-          <p className="text-xs text-gray-400">
-            {overallPct !== null ? `${overallPct}% 正解` : '未回答'}
-          </p>
-        </div>
-        <ProgressBar value={progressPct} />
-        <div className="flex items-center justify-between mt-1.5">
-          <p className="text-xs text-gray-400">{answered} / {totalQ} 問回答済み</p>
-          {overallPct !== null && (
-            <ShareButtons text={shareText} layout="icon" />
-          )}
-        </div>
-      </div>
-
-      {/* Domain list */}
-      <div className="mb-8">
-        <p className="text-xs tracking-widest uppercase text-gray-400 mb-6">Domains</p>
-        <div>
-          {DOMAINS.map(d => (
-            <DomainCard
-              key={d.id}
-              domain={d}
-              questions={QUESTIONS.filter(q => q.domainId === d.id)}
-              history={history}
-              onClick={onStartDomain}
-            />
+        <div className="study-tabs" role="tablist" aria-label="画面の切り替え" onKeyDown={keyDown}>
+          {tabs.map((label, i) => (
+            <button role="tab" id={`study-tab-${i}`} aria-controls="study-panel" aria-selected={i === tab}
+              tabIndex={tab === i ? 0 : -1} key={label} onClick={() => select(i)}>{label}</button>
           ))}
+          <span style={{ transform: `translateX(${tab * 100}%)` }} />
         </div>
-      </div>
-
-      <div className="pt-6 mb-12">
-        <button
-          onClick={onStartMockExam}
-          className="w-full py-3 text-sm bg-gray-900 text-white rounded hover:bg-gray-700 transition-colors cursor-pointer"
-        >
-          模擬試験を受ける（50問・本番比率）
-        </button>
-      </div>
-
-      {/* Disclaimer */}
-      <div className="mb-12 text-xs text-gray-400 leading-relaxed border-t border-gray-100 pt-6">
-        このコンテンツは一般公開されている GitHub Foundations の公式ドキュメントに基づいています。サポートされるすべての構成で検&#35388;されたわけではありません。最新のドキュメントとの整合を維持するよう努めていますが、意思決定を行う前に、公式の GitHub ドキュメントで詳細を確認することをお勧めします。
-      </div>
-
-      {/* Official Resources */}
-      {APP_CONFIG.officialLinks.length > 0 && (
-      <div>
-        <p className="text-xs tracking-widest uppercase text-gray-400 mb-6">Official Resources</p>
-        <div className="divide-y divide-gray-100">
-          {APP_CONFIG.officialLinks.map(link => (
-            <a
-              key={link.url}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block group -mx-3 px-3 py-4 rounded hover:bg-gray-50 transition-colors"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <p className="text-xs text-gray-400 mb-0.5">{link.category}</p>
-                  <p className="text-sm group-hover:text-gray-600 transition-colors">{link.title}</p>
-                  {link.note && (
-                    <p className="text-xs text-gray-400 mt-0.5">{link.note}</p>
-                  )}
-                </div>
-                <svg className="w-3.5 h-3.5 text-gray-300 group-hover:text-gray-500 transition-colors mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-      )}
+      </header>
+      <main key={tab} role="tabpanel" id="study-panel" aria-labelledby={`study-tab-${tab}`} tabIndex={0}>
+        {tab === 0 ? <Dashboard {...props} /> : tab === 1 ? <Domains {...props} /> :
+          <div className="record-tab"><Records progress={progress} now={now} open={open} /></div>}
+      </main>
+      {about && <About progress={progress} close={() => setAbout(false)} />}
     </div>
   )
 }

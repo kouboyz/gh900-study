@@ -854,25 +854,25 @@
     "domainId": "D3",
     "questionType": "single-choice",
     "difficulty": "basic",
-    "question": "プルリクエスト（PR）を GitHub イシューにリンクするにはどうすればよいですか？",
+    "question": "必要な権限がある場合、PRをIssueに関連付けたり、参照リンクを作ったりする方法として正しいものはどれですか？",
     "choices": [
-      { "id": "A", "text": "イシューの説明に PR 番号を記載します" },
-      { "id": "B", "text": "イシューの会話スレッドに PR のリンクを含むコメントを追加します" },
-      { "id": "C", "text": "[Development] セクションで関連する PR を選択します" },
+      { "id": "A", "text": "Issueの説明でPR番号を #123 のように参照する" },
+      { "id": "B", "text": "IssueのコメントでPRのURLを共有する" },
+      { "id": "C", "text": "IssueのDevelopment欄から関連するPRを選択する" },
       { "id": "D", "text": "上記のすべて" }
     ],
-    "correctChoiceIds": ["A"],
-    "explanation": "イシューとプルリクエストの番号は、説明やコメントに「#番号」の形式で記載することでリンクできます。また PR の説明に「Closes #番号」などのキーワードを含めると PR マージ時にイシューを自動クローズすることもできます。",
+    "correctChoiceIds": ["D"],
+    "explanation": "番号やURLをIssueの説明・コメントに記載すると参照リンクを作れます。必要な権限があれば、Development欄からPRを手動で関連付けることもできます。参照リンクを貼るだけでIssueが自動クローズするわけではありません。PRの説明に Closes #123 などの対応キーワードを記載して関連付けた場合は、デフォルトブランチへのマージ時にIssueが自動クローズします。",
     "references": [
       {
-        "title": "プルリクエストをイシューにリンクする",
-        "url": "https://docs.github.com/ja/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue",
+        "title": "PRとIssueの関連付け",
+        "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue",
         "source": "GitHub Docs",
-        "checkedAt": "2026-07-13"
+        "checkedAt": "2026-10-28"
       }
     ],
     "tags": ["pull-request", "issue", "link"],
-    "updatedAt": "2026-07-13"
+    "updatedAt": "2026-10-28"
   },
   {
     "id": "D3-040",
