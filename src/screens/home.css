@@ -100,9 +100,11 @@
 .state-dot { border-radius: 50%; width: 7px; height: 7px; flex: none; }
 .action-label { display: inline-flex; align-items: center; gap: 5px; color: var(--blue); }
 .action-label svg, .domain-list svg { flex-shrink: 0; }
-.recommendation { display: grid; gap: 12px; padding-bottom: 26px; align-content: start; }
-.recommendation h3 { font-size: 1.25rem; letter-spacing: -.025em; font-weight: 600; line-height: 1.25; }
-.more-topics { justify-content: center; min-height: var(--row-height); }
+.exam-section { display: grid; gap: 12px; padding-bottom: 26px; align-content: start; }
+.exam-section h2 { font-size: 1.25rem; letter-spacing: -.025em; font-weight: 600; line-height: 1.25; }
+.exam-section p span { display: inline-block; }
+.study-links { display: grid; gap: 2px; }
+.study-links .action-label { justify-content: center; min-height: var(--row-height); }
 .recent-study { margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; }
 .last-result, .resume-study, .recent-note { min-height: 64px; align-items: center; text-align: left; }
 .recent-note { display: flex; flex-direction: column; align-items: start; justify-content: center; gap: 8px; }
@@ -127,7 +129,6 @@
 .domain-list button { min-height: 50px; padding: 3px 0; }
 .domain-list button .secondary { margin-left: auto; white-space: nowrap; }
 .domain-list button small { display: block; font-size: .6875rem; color: var(--orange); margin-top: 3px; }
-.domain-list .mock-exam { color: var(--blue); margin-top: 8px; border: 0; }
 @media (hover: hover) {
   .study-heading button:hover, .study-tabs button:hover { color: var(--text); }
   .study .action-label:hover, .retention-overview:hover .action-label { text-decoration: underline; }
@@ -136,7 +137,7 @@
 }
 @media (max-height: 745px) {
   .retention-overview { margin-bottom: 18px; padding-bottom: 18px; }
-  .recommendation { padding-bottom: 22px; }
+  .exam-section { padding-bottom: 22px; }
 }
 @media (max-width: 359px) {
   .study { --inset: 18px; }
@@ -163,10 +164,10 @@
   .knowledge-branch { width: 42%; height: auto; }
   .overview-legend { gap: 14px; width: 65%; }
   .overview-details, .domain-total { font-size: .875rem; }
-  .recommendation { padding-bottom: 30px; gap: 16px; }
-  .recommendation h3 { font-size: 1.375rem; }
-  .recommendation .secondary { line-height: 1.55; }
-  .recommendation .primary { margin-top: 4px; }
+  .exam-section { padding-bottom: 30px; gap: 16px; }
+  .exam-section h2 { font-size: 1.375rem; }
+  .exam-section .secondary { line-height: 1.55; }
+  .exam-section .primary { margin-top: 4px; }
   .recent-study { align-self: start; margin-top: 0; }
   .domain-connections { height: auto; }
   .domain-total { border: 0; margin-top: 24px; }

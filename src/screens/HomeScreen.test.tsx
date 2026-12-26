@@ -1,68 +1,77 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { addAnswer, emptyProgress, makeAnswer, questions } from '../study'
-import { HomeScreen, recommendation } from './HomeScreen'
+import { HomeScreen } from './HomeScreen'
 
 const day = 24 * 60 * 60 * 1000
 const cases = questions.filter(q => q.caseStudy)
 const collab = cases.slice(0, 3)
-
-describe('次のおすすめ', () => {
-  it('最初の3ケースから未回答のテーマに進み、すべて回答済みなら再挑戦できる', () => {
-    let progress = emptyProgress()
-    expect(recommendation(progress, 1).items).toEqual(collab)
-    for (const q of cases) {
-      progress = addAnswer(progress, makeAnswer(q, [q.answer], 'sure', 1))
-      if (q === collab[2]) expect(recommendation(progress, 1).items).toEqual(cases.slice(3, 6))
-    }
-    expect(recommendation(progress, 1).title).toContain('もう一度')
-    expect(recommendation(progress, 1).items).toEqual(collab)
-    expect(recommendation(progress, day + 1).action).toBe('15問を確認する')
-  })
-
-  it('復習と再確認が混在したとき、表示件数と出題内容を合わせる', () => {
-    let progress = emptyProgress()
-    const [a,b,c] = collab
-    progress = addAnswer(progress, makeAnswer(a, [a.answer], 'sure', 0))
-    progress = addAnswer(progress, makeAnswer(b, [b.answer], 'unsure', day))
-    progress = addAnswer(progress, makeAnswer(c, [(c.answer + 1) % 4], 'sure', day))
-    const next = recommendation(progress, day)
-    expect(next.items).toEqual([c,b,a])
-    expect(next.reason).toContain('不正解1問・迷って正解1問')
-    expect(next.reason).toContain('再確認1問')
-    expect(next.action).toBe('3問を復習する')
-  })
-
-  it('日時を特定できない旧版の正解には時間経過を表示しない', () => {
-    const progress = emptyProgress()
-    progress.legacy[questions[0].id] = true
-    expect(recommendation(progress, day).title).toBe('前に正解した1問を確認')
-  })
-})
 
 describe('タブと演習の開始', () => {
   const props = () => ({
     tab: 0, progress: emptyProgress(), now: 0, start: vi.fn(), open: vi.fn(), mockExam: vi.fn(), select: vi.fn(),
   })
 
-  it('ホームからケースと回答履歴を開く', () => {
+  it('ホームでは模擬試験を開始でき、対象のない復習と旧おすすめは表示しない', () => {
     const p = props()
     render(<HomeScreen {...p} />)
-    fireEvent.click(screen.getByRole('button', { name: '3ケースを始める' }))
-    expect(p.start).toHaveBeenCalledWith('Issue・PR・Discussion', collab)
+    expect(screen.queryByText('次のおすすめ')).not.toBeInTheDocument()
+    expect(screen.getByText(/50問で/)).toBeVisible()
+    expect(screen.queryByRole('button', { name: /問を復習する/ })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '模擬試験を始める' }))
+    expect(p.mockExam).toHaveBeenCalledOnce()
     fireEvent.click(screen.getByRole('button', { name: /定着の目安/ }))
     expect(p.open).toHaveBeenCalledWith({ kind: 'retention' })
   })
 
-  it('分野別から全問・選択分野・模擬試験を開始し、キーとスワイプでタブを切り替える', () => {
+  it('中断中の模擬試験はメインボタンから再開し、通常演習の続きと区別する', () => {
+    const p = props()
+    const resume = { title: 'ケース', count: 2, total: 3, action: vi.fn() }
+    const exam = { current: 12, total: 50, feedback: true }
+    const view = render(<HomeScreen {...p} exam={exam} resume={resume} />)
+    expect(screen.getByText(/12問目の解説から再開/)).toBeVisible()
+    expect(screen.queryByText('模擬試験を始める')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '模擬試験を再開する' }))
+    expect(p.mockExam).toHaveBeenCalledOnce()
+    expect(resume.action).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: /前回の続き/ }))
+    expect(resume.action).toHaveBeenCalledOnce()
+    view.rerender(<HomeScreen {...p} exam={{ ...exam, feedback: false }} />)
+    expect(screen.getByText(/12問目から再開/)).toBeVisible()
+    expect(screen.queryByText('前回の続き')).not.toBeInTheDocument()
+  })
+
+  it('復習があっても模擬試験を主操作に保ち、再確認を含めた件数と順序で復習する', () => {
+    const p = props()
+    const [a,b,c] = collab
+    let progress = addAnswer(p.progress, makeAnswer(a, [a.answer], 'sure', 0))
+    progress = addAnswer(progress, makeAnswer(b, [b.answer], 'unsure', day))
+    progress = addAnswer(progress, makeAnswer(c, [(c.answer + 1) % 4], 'sure', day))
+    render(<HomeScreen {...p} progress={progress} now={day} />)
+    expect(screen.getByRole('button', { name: '模擬試験を始める' })).toHaveClass('primary')
+    fireEvent.click(screen.getByRole('button', { name: '3問を復習する' }))
+    expect(p.start).toHaveBeenCalledWith('復習', [c,b,a])
+  })
+
+  it('ケースで学ぶからテーマを選んで3ケースを開始する', () => {
+    // jsdom has no native modal behavior.
+    HTMLDialogElement.prototype.showModal ??= function () { this.open = true }
+    HTMLDialogElement.prototype.close ??= function () { this.open = false }
+    const p = props()
+    render(<HomeScreen {...p} />)
+    fireEvent.click(screen.getByRole('button', { name: 'ケースで学ぶ' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Issue・PR・Discussion' }))
+    expect(p.start).toHaveBeenCalledWith('Issue・PR・Discussion', collab)
+  })
+
+  it('分野別に模擬試験を重複表示せず、全問・選択分野を開始し、キーとスワイプでタブを切り替える', () => {
     const p = props()
     render(<HomeScreen {...p} tab={1} />)
     fireEvent.click(screen.getByRole('button', { name: '全問演習' }))
     expect(p.start).toHaveBeenCalledWith('すべての問題', questions)
     fireEvent.click(screen.getByRole('button', { name: /GitとGitHubの基礎/ }))
     expect(p.start.mock.calls[1][1]).toHaveLength(65)
-    fireEvent.click(screen.getByRole('button', { name: /模擬試験/ }))
-    expect(p.mockExam).toHaveBeenCalledOnce()
+    expect(screen.queryByRole('button', { name: /模擬試験/ })).not.toBeInTheDocument()
     fireEvent.keyDown(screen.getByRole('tab', { name: '分野別' }), { key: 'ArrowRight' })
     expect(p.select).toHaveBeenCalledWith(2)
     const panel = screen.getByRole('tabpanel')

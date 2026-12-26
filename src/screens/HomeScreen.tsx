@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
-import { countsFor, domains, questions, reviewQuestions, stateFor, type Progress, type Question } from '../study'
+import { countsFor, domains, questions, reviewQuestions, type Progress, type Question } from '../study'
+import { EXAM_TOTAL } from '../utils/mockExam'
 import { Chevron, displayOrder, domainTitle, labels, RetentionBar } from '../components/Shared'
 import { byDomain, DomainConnections, KnowledgeBranch } from '../components/Branches'
 import { Records, type Detail } from './Records'
@@ -16,6 +17,7 @@ type HomeProps = Study & {
   tab: number
   select: (tab: number) => void
   mockExam: () => void
+  exam?: { current: number, total: number, feedback: boolean }
   resume?: { title: string, count: number, total: number, action: () => void }
 }
 
@@ -27,49 +29,12 @@ const topics = topicIDs.map(id => {
 })
 const tabs = ['ホーム', '分野別', '記録']
 
-export function recommendation(progress: Progress, now: number) {
-  const review = reviewQuestions(progress, now)
-  if (review.length) {
-    const needs = review.filter(q => stateFor(progress, q.id) === 'needsReview')
-    const unsure = needs.filter(q => {
-      const attempts = progress.attempts[q.id]
-      return attempts?.[attempts.length - 1]?.isCorrect
-    }).length
-    const due = review.length - needs.length
-    const extra = due ? `正解した問題の再確認${due}問も出題します。` : '解説で判断の決め手を確かめましょう。'
-    const legacy = review.some(q => !progress.attempts[q.id]?.length)
-    return {
-      title: needs.length ? '間違いや迷いのある問題を確認'
-        : `${legacy ? '前に正解した' : '時間を空けた'}${review.length}問を確認`,
-      reason: needs.length ? `不正解${needs.length - unsure}問・迷って正解${unsure}問を優先。${extra}`
-        : '前に正解した問題を、もう一度確かめましょう。',
-      action: `${review.length}問を${needs.length ? '復習' : '確認'}する`,
-      menu: '新しいテーマを学ぶ',
-      session: '復習',
-      items: review,
-    }
-  }
-  const unseen = (q: Question) => stateFor(progress, q.id) === 'unseen'
-  const nextTopic = topics.find(topic => topic.items.some(unseen))
-  const { title, items } = nextTopic ?? topics[0]
-  const n = items.length
-  return {
-    title: questions.every(unseen) ? `まずは${n}ケース、使い分けを学ぼう`
-      : nextTopic ? `次の${n}ケースで使い分けを学ぶ` : `${n}ケースでもう一度、使い分けを確認`,
-    reason: `${title}。条件の違う相談から、使い分けを考えます。`,
-    action: `${n}ケースを始める`,
-    menu: '別のテーマを学ぶ',
-    session: title,
-    items,
-  }
-}
-
-function Dashboard({ progress, now, start, open, select, resume }: HomeProps) {
+function Dashboard({ progress, now, start, open, select, resume, mockExam, exam }: HomeProps) {
   const [choosing, setChoosing] = useState(false)
   const counts = countsFor(progress, questions)
   const first = counts.unseen === questions.length
   const recent = progress.history[0]
-  const next = recommendation(progress, now)
+  const review = reviewQuestions(progress, now)
   return (
     <div className="dashboard">
       <button className="retention-overview" onClick={() => open({ kind: 'retention' })}>
@@ -94,14 +59,26 @@ function Dashboard({ progress, now, start, open, select, resume }: HomeProps) {
           <span className="action-label">回答履歴<Chevron /></span>
         </span>
       </button>
-      <section className="recommendation">
-        <h2 className="secondary">次のおすすめ</h2>
-        <h3>{next.title}</h3>
-        <p className="secondary">{next.reason}</p>
-        <button className="primary" onClick={() => start(next.session, next.items)}>{next.action}</button>
-        <button className="action-label more-topics" onClick={() => setChoosing(true)} aria-haspopup="dialog">
-          {next.menu}<Chevron />
+      <section className="exam-section" aria-labelledby="exam-heading">
+        <h2 id="exam-heading">模擬試験</h2>
+        <p className="secondary">
+          {exam
+            ? `全${exam.total}問中、${exam.current}問目${exam.feedback ? 'の解説' : ''}から再開します。`
+            : <>本番の出題比率を参考にした{EXAM_TOTAL}問で、<span>今の実力を確認しましょう。</span></>}
+        </p>
+        <button className="primary" onClick={mockExam}>
+          {exam ? '模擬試験を再開する' : '模擬試験を始める'}
         </button>
+        <div className="study-links">
+          {review.length > 0 && (
+            <button className="action-label" onClick={() => start('復習', review)}>
+              {review.length}問を復習する<Chevron />
+            </button>
+          )}
+          <button className="action-label" onClick={() => setChoosing(true)} aria-haspopup="dialog">
+            ケースで学ぶ<Chevron />
+          </button>
+        </div>
       </section>
       <div className="recent-study">
         {resume && (
@@ -131,7 +108,7 @@ function Dashboard({ progress, now, start, open, select, resume }: HomeProps) {
   )
 }
 
-function Domains({ progress, start, mockExam }: HomeProps) {
+function Domains({ progress, start }: HomeProps) {
   return (
     <div className="domain-screen">
       <div className="domain-summary">
@@ -155,7 +132,6 @@ function Domains({ progress, start, mockExam }: HomeProps) {
             </button>
           )
         })}
-        <button className="mock-exam" onClick={mockExam}>模擬試験を受ける<span className="secondary">50問</span><Chevron /></button>
       </div>
     </div>
   )

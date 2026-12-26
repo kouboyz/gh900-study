@@ -15,9 +15,8 @@ export function useQuiz(practicingFromHistory = false) {
   const [initial] = useState(init)
   const [warning, setWarning] = useState(initial.warning)
   const [progress, setProgress] = useState(initial.progress)
-  const [saved, setSaved] = useState(() => {
-    try { return readSession() } catch { return null }
-  })
+  const [saved, setSaved] = useState(() => readSession())
+  const [savedExam, setSavedExam] = useState(() => readSession(true))
   const [quiz, setQuiz] = useState<QuizSession | null>(null)
   const [result, setResult] = useState<Session | null>(null)
 
@@ -25,11 +24,15 @@ export function useQuiz(practicingFromHistory = false) {
   // Single-question drills from history leave an interrupted exercise intact.
   function persist(next: Progress, active: QuizSession | null) {
     setProgress(next)
-    if (!practicingFromHistory) setSaved(active)
+    const exam = active?.isMockExam ?? quiz?.isMockExam ?? false
+    if (!practicingFromHistory) {
+      if (exam) setSavedExam(active)
+      else setSaved(active)
+    }
     if (initial.warning) return
     try {
       saveProgress(next)
-      if (!practicingFromHistory) saveSession(active)
+      if (!practicingFromHistory) saveSession(active, exam)
       setWarning('')
     } catch {
       setWarning('ブラウザに記録を保存できませんでした。空き容量や設定を確認してください。')
@@ -39,7 +42,10 @@ export function useQuiz(practicingFromHistory = false) {
   function start(title: string, questions: Question[], isMockExam = false) {
     if (!questions.length) return
     setResult(null)
-    setQuiz({ title, questions, answers: [], index: 0, isMockExam })
+    const active = { title, questions, answers: [], index: 0, isMockExam }
+    setQuiz(active)
+    // A mock exam is randomly drawn; keep its order even before answer one.
+    if (isMockExam) persist(progress, active)
   }
 
   function answer(choices: number[], confidence: Confidence) {
@@ -72,5 +78,8 @@ export function useQuiz(practicingFromHistory = false) {
     setResult(null)
   }
 
-  return { quiz, progress, saved, warning, result, start, answer, next, review, exit, resume: () => setQuiz(saved) }
+  return {
+    quiz, progress, saved, savedExam, warning, result, start, answer, next, review, exit,
+    resume: () => setQuiz(saved), resumeExam: () => setQuiz(savedExam),
+  }
 }

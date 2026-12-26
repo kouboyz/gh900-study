@@ -10,7 +10,8 @@ import { byId, type Question } from './study'
 
 export function App() {
   const [detail, setDetail] = useState<Detail | null>(null)
-  const { progress, quiz, result, saved, warning, start, answer, next, exit, review, resume } = useQuiz(!!detail)
+  const { progress, quiz, result, saved, savedExam, warning, start, answer, next, exit,
+    review, resume, resumeExam } = useQuiz(!!detail)
   const [now, setNow] = useState(Date.now)
   const [tab, setTab] = useState(0)
 
@@ -42,7 +43,13 @@ export function App() {
     start(title, pool, mock)
   }
 
+  function continueQuiz(restore: () => void) {
+    history.pushState({ exercise: true }, '')
+    restore()
+  }
+
   function mockExam() {
+    if (savedExam) return continueQuiz(resumeExam)
     const pool = buildMockExam(QUESTIONS).map(q => byId.get('gh900-study-' + q.id)!)
     begin('模擬試験', pool, true)
   }
@@ -77,9 +84,12 @@ export function App() {
       <div hidden={!!quiz} inert={!!detail}>
         {warning && <p role="alert" className="storage-warning">{warning}</p>}
         <HomeScreen progress={progress} now={now} tab={tab} select={select} start={begin} mockExam={mockExam}
+          exam={savedExam ? {
+            current: savedExam.index + 1, total: savedExam.questions.length, feedback: savedExam.answers.length > savedExam.index,
+          } : undefined}
           open={open} resume={saved ? {
             title: saved.title, count: saved.index + 1, total: saved.questions.length,
-            action: () => { history.pushState({ exercise: true }, ''); resume() },
+            action: () => continueQuiz(resume),
           } : undefined} />
       </div>
       {detail && (
