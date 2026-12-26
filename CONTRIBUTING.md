@@ -1,111 +1,63 @@
-# Contributing Guide
-
-GH-900 GitHub Foundations Trainer への貢献に興味を持っていただきありがとうございます。  
-このガイドでは、**問題データの追加・修正** と **アプリ本体の改善** に関するルールを説明します。
-
-## 問題データの追加・修正
-
-### 基本方針
-
-- 実際の試験問題の転載は行いません。GitHub 公式ドキュメントおよび Microsoft Learn Study Guide に基づくオリジナル問題のみを収録します。
-- 各問題には必ず公式参照 URL を付与します。
-- 参照 URL は GitHub Docs（`docs.github.com/ja`）または Microsoft Learn（`learn.microsoft.com/ja-jp`）の日本語ページを優先します。
-
-### 問題データの形式
-
-`src/data/questions/d{1-7}.json` の該当ドメインのファイルに追記します。スキーマは `docs/schema/question.schema.json` で定義されています。追加後は `npm run validate` でエラーがないことを確認してください。
-
-```json
-{
-  "id": "D3-004",
-  "domainId": "D3",
-  "questionType": "single-choice",
-  "difficulty": "basic",
-  "question": "問題文",
-  "choices": [
-    { "id": "A", "text": "選択肢A" },
-    { "id": "B", "text": "選択肢B" },
-    { "id": "C", "text": "選択肢C" },
-    { "id": "D", "text": "選択肢D" }
-  ],
-  "correctChoiceIds": ["A"],
-  "explanation": "解説文",
-  "references": [
-    {
-      "title": "ページタイトル（日本語版があれば日本語）",
-      "url": "https://docs.github.com/ja/...",
-      "source": "GitHub Docs",
-      "checkedAt": "YYYY-MM-DD"
-    }
-  ],
-  "tags": ["タグ"],
-  "updatedAt": "YYYY-MM-DD"
-}
-```
-
-### 問題品質チェックリスト
-
-PR を出す前に以下を確認してください。
-
-**問題文**
-- [ ] 問いが一つに絞られている（複数のことを同時に問わない）
-- [ ] 「最も適切なものはどれですか？」など、何を選ぶべきかが明確
-- [ ] 試験で問われる概念・機能の理解を測る内容になっている
-
-**選択肢**
-- [ ] 4 つの選択肢がある
-- [ ] 正解は 1 つ（`correctChoiceIds` に 1 件のみ）
-- [ ] 不正解の選択肢が紛らわしすぎず、かつ明確に誤りであることが説明できる
-
-**解説**
-- [ ] 正解の理由を説明している
-- [ ] 公式ドキュメントの内容と矛盾していない
-- [ ] 「D7廃止に伴い〜」など、過去の経緯に言及した記述が含まれていない
-
-**参照 URL**
-- [ ] リンク先が 404 や Whoops になっていない（ブラウザで実際に確認）
-- [ ] 日本語版 URL（`/ja/`）が存在する場合は日本語版を使用している
-- [ ] `checkedAt` に確認した日付が入っている
-
-**バリデーション**
-- [ ] `npm run validate` がエラーなく通ること
-
-### ドメイン構成（2026年1月改定版）
-
-参照: [試験 GH-900 の学習ガイド](https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/gh-900)
-
-| ID | ドメイン | 比率 |
-|---|---|---:|
-| D1 | Git と GitHub の基本を理解する | 25–30% |
-| D2 | GitHub リポジトリを操作する | 10–15% |
-| D3 | GitHub を使用した共同作業 | 10–15% |
-| D4 | 最新の開発プラクティスを適用する | 10–15% |
-| D5 | GitHub を使用してプロジェクトを管理する | 5–10% |
-| D6 | プライバシー、セキュリティ、管理について理解する | 10–15% |
-| D7 | GitHub コミュニティを探索する | 5–10% |
-
-## アプリ本体の改善
-
-### 開発環境のセットアップ
-
-```bash
-npm install
-npm run dev
-```
-
-`http://localhost:5173/gh900-study/` でアクセスできます。
-
-### PR を出す前に
-
-- [ ] `npm run build` がエラーなく通ること
-- [ ] 追加・変更した機能を実際にブラウザで動作確認していること
-- [ ] 既存の画面（ホーム・クイズ・結果）が壊れていないこと
+# GH-900 Study への貢献
 
 ## 問題の誤りを報告する
 
-問題の内容・解説・参照 URL に誤りを見つけた場合は、GitHub Issues でご報告ください。  
-報告の際は以下を含めていただけると対応しやすくなります。
+[Issues](https://github.com/kouboyz/gh900-study/issues) に、該当する問題の冒頭または問題ID、気になった点、根拠となる公式資料のURLをお知らせください。ケースの場合はテーマと相談内容があると特定しやすくなります。
 
-- 問題 ID（例: `D3-001`）
-- 誤りの内容
-- 正しいと思われる内容と根拠（公式ドキュメントの URL など）
+## 問題を追加・修正する
+
+[GH-900 の公式学習ガイド](https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/gh-900)と公式ドキュメントを参考に、オリジナルの問題を作成します。実際の試験問題は転載しないでください。
+
+### 基礎問題
+
+[src/data/questions/](src/data/questions/) の `d1.json` から `d7.json` のうち、分野に対応するファイルを編集します。[JSON Schema](docs/schema/question.schema.json) が定義する配列に、次の形式で1問ずつ追加します。下記は書式例です。IDは未使用のものに、日付は実際の確認日と更新日に置き換えてください。
+
+```json
+{
+  "id": "D3-999",
+  "domainId": "D3",
+  "questionType": "single-choice",
+  "difficulty": "basic",
+  "question": "不具合を修正したブランチがあります。変更の差分をチームにレビューしてもらい、取り込みを提案するには何を作りますか？",
+  "choices": [
+    { "id": "A", "text": "Pull request" },
+    { "id": "B", "text": "Issue" },
+    { "id": "C", "text": "Discussion" },
+    { "id": "D", "text": "Project" }
+  ],
+  "correctChoiceIds": ["A"],
+  "explanation": "Pull request では、ブランチ間の変更を示してレビューを依頼し、取り込みを提案できます。",
+  "references": [
+    {
+      "title": "Pull Request",
+      "url": "https://docs.github.com/ja/pull-requests/reference/pull-requests",
+      "source": "GitHub Docs",
+      "checkedAt": "2026-12-26"
+    }
+  ],
+  "tags": ["pull request"],
+  "updatedAt": "2026-12-26"
+}
+```
+
+- 既存のIDと選択肢の順序は保存済みの回答に使われています。修正する際は、過去の回答が別の選択肢を指さないようにしてください。
+- 選択肢は4〜6個です。`single-choice` は正答IDを1つ、`multiple-choice` は2つ以上、重複なく `correctChoiceIds` に入れます。複数選択の問題文には選ぶ個数を明記します。
+- 参照資料は `references` の先頭が画面に表示されます。`checkedAt` にはリンクを確認した日、`updatedAt` には問題を更新した日を `YYYY-MM-DD` 形式で記載します。
+
+### ケース問題
+
+[src/data/cases.json](src/data/cases.json) の既存テーマを例にします。基礎問題とは形式が異なります。
+
+- IDは `case-` で始めます。`choices` は4つの文字列で、`answer` は正答1つの添字です。先頭を0として数えます。
+- `caseStudy` に状況、判断の決め手、正答と比較する選択肢、4つの選択肢それぞれが適切になる条件を記載します。
+- 同じテーマの2問目以降は `previousCaseID` と `changeFromPrevious` で前のケースとの違いを示します。出典のタイトルとURLは `source` に入れます。
+
+### 内容の確認
+
+- [ ] 問いが1つに絞られ、正答の理由とほかの選択肢が適さない理由を説明できる。
+- [ ] 解説と出典が一致し、実際にリンクを開いて確認できる。日本語版がある場合は優先する。
+- [ ] 参照先は `docs.github.com`、`git-scm.com`、`learn.microsoft.com`、`resources.github.com` のいずれかの HTTPS ページを使う。
+
+## プルリクエストを送る前に
+
+[開発・公開ガイド](docs/development.md) に従って環境を準備し、`npm run validate`、`npm test`、`npm run build` を実行します。画面に影響する変更はスマホとPCで動作を確認し、確認した内容をプルリクエストに記載してください。iOS版のデータが手元にあれば、問題の内容と順序も照合できます。
