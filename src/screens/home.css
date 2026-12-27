@@ -94,6 +94,7 @@
   .trace-art circle:is(.learning,.needsReview) { opacity: .72; }
 }
 .overview-details { font-size: .75rem; align-items: flex-end; flex-wrap: wrap; line-height: 1.25; }
+.retention-hint { font-size: .8125rem; line-height: 1.5; }
 .overview-legend { display: grid; gap: 8px; width: min(200px, 68%); }
 .overview-legend > span { display: flex; align-items: center; gap: 8px; }
 .overview-legend > span > :last-child { margin-inline-start: auto; white-space: nowrap; }

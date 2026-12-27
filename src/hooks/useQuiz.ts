@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { addAnswer, completeSession, emptyProgress, loadProgress, makeAnswer, reviewQuestions, saveProgress,
-  type Confidence, type Progress, type Question, type Session } from '../study'
+import { addAnswer, completeSession, emptyProgress, loadProgress, makeAnswer, saveProgress, sessionReview,
+  type Confidence, type Progress, type Question, type ReviewScope, type Session } from '../study'
 import { readSession, saveSession, type QuizSession } from './useQuizSession'
+
+export type QuizMode = 'practice' | 'exam' | 'review'
 
 function init() {
   try {
@@ -19,28 +21,33 @@ export function useQuiz(practicingFromHistory = false) {
   const [savedExam, setSavedExam] = useState(() => readSession(true))
   const [quiz, setQuiz] = useState<QuizSession | null>(null)
   const [result, setResult] = useState<Session | null>(null)
+  const [preservePractice, setPreservePractice] = useState(false)
 
   // Save at the interaction boundary, never inside a React state updater.
-  // Single-question drills from history leave an interrupted exercise intact.
   function persist(next: Progress, active: QuizSession | null) {
     setProgress(next)
     const exam = active?.isMockExam ?? quiz?.isMockExam ?? false
-    if (!practicingFromHistory) {
+    const savePosition = !practicingFromHistory && (exam || !preservePractice)
+    if (savePosition) {
       if (exam) setSavedExam(active)
       else setSaved(active)
     }
     if (initial.warning) return
     try {
       saveProgress(next)
-      if (!practicingFromHistory) saveSession(active, exam)
+      if (savePosition) saveSession(active, exam)
       setWarning('')
     } catch {
       setWarning('ブラウザに記録を保存できませんでした。空き容量や設定を確認してください。')
     }
   }
 
-  function start(title: string, questions: Question[], isMockExam = false) {
+  function start(title: string, questions: Question[], mode: QuizMode = 'practice') {
     if (!questions.length) return
+    const isMockExam = mode === 'exam'
+    // Home reviews and reviews or retries from results share the practice slot.
+    // Keep any unrelated exercise already saved there.
+    setPreservePractice(!isMockExam && saved !== null && (mode === 'review' || result !== null))
     setResult(null)
     const active = { title, questions, answers: [], index: 0, isMockExam }
     setQuiz(active)
@@ -69,17 +76,20 @@ export function useQuiz(practicingFromHistory = false) {
     }
   }
 
-  function review() {
-    if (quiz && result) start('復習', reviewQuestions(progress, result.date, quiz.questions))
+  function review(scope: ReviewScope = 'all') {
+    if (!quiz || !result) return
+    const pool = sessionReview(result, quiz.questions)
+    start('復習', scope === 'mistakes' ? pool.mistakes : pool.review, 'review')
   }
 
   function exit() {
     setQuiz(null)
     setResult(null)
+    setPreservePractice(false)
   }
 
   return {
-    quiz, progress, saved, savedExam, warning, result, start, answer, next, review, exit,
+    quiz, progress, saved, savedExam, warning, result, start, answer, next, review, exit, preservePractice,
     resume: () => setQuiz(saved), resumeExam: () => setQuiz(savedExam),
   }
 }

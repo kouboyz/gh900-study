@@ -157,22 +157,22 @@
     "question": "リポジトリのテンプレート（Template repository）機能の説明として最も適切なものはどれですか？",
     "choices": [
       { "id": "A", "text": "リポジトリを Fork して別アカウントに複製する機能" },
-      { "id": "B", "text": "リポジトリの構造・ファイル・設定を雛形として新しいリポジトリを素早く作成できる機能" },
+      { "id": "B", "text": "既存のディレクトリ構造とファイルをひな形にして、新しいリポジトリを作成できる機能" },
       { "id": "C", "text": "GitHub Actions のワークフローを他のリポジトリで再利用する機能" },
       { "id": "D", "text": "README のテンプレートを自動生成する AI 機能" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "テンプレートリポジトリとして設定されたリポジトリは「Use this template」ボタンから複製できます。Fork との違いはコミット履歴を引き継がず、新しいリポジトリとして独立したスタートが切れる点です。プロジェクトの標準構成を組織内で共有する際に役立ちます。",
+    "explanation": "テンプレートを使うと、既定ブランチのディレクトリ構造とファイルを基に、独立したリポジトリを作成できます。ほかのブランチを含めることもできます。Fork と異なり、元のコミット履歴は引き継ぎません。",
     "references": [
       {
         "title": "テンプレート リポジトリを作成する",
         "url": "https://docs.github.com/ja/repositories/creating-and-managing-repositories/creating-a-template-repository",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["template", "repository"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D2-008",
@@ -362,17 +362,17 @@
       { "id": "D", "text": "リポジトリ名が必ず変更され、古い URL は無効になる" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "可視性の変更は、フォーク、GitHub Pages、Advanced Security 関連機能などに影響する場合があります。特に public から private への変更では、利用中のプランや公開済み Pages への影響を事前に確認する必要があります。",
+    "explanation": "Public から Private に変えると、既存の公開フォークは元のリポジトリから切り離され、公開されたまま残ります。GitHub Pages の公開やセキュリティ機能の利用を継続できるかは、変更前にプランと設定を確認しましょう。",
     "references": [
       {
         "title": "リポジトリの可視性を設定する",
         "url": "https://docs.github.com/ja/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["visibility", "public", "private"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D2-016",
@@ -481,23 +481,23 @@
     "difficulty": "advanced",
     "question": "GitHub.com でブランチ名を変更した場合の影響として正しいものはどれですか？",
     "choices": [
-      { "id": "A", "text": "古いブランチ名を含む URL は、対応する新しいブランチ名の URL に自動的にリダイレクトされる" },
+      { "id": "A", "text": "GitHub.com のファイル表示ページは、旧ブランチ名の URL から新しい URL にリダイレクトされる" },
       { "id": "B", "text": "すべてのコミット SHA が再生成され、履歴は別物になる" },
       { "id": "C", "text": "ブランチ保護ルールとオープンな Pull Request のベースブランチは必ず削除される" },
       { "id": "D", "text": "GitHub Actions ワークフロー参照は常に自動修正されるため影響を受けない" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "ブランチ名を変更すると、古いブランチ名を含む URL は新しいブランチ名へリダイレクトされます。ブランチ保護ポリシーやオープンな Pull Request のベースブランチなども更新されますが、GitHub Actions の参照などは注意が必要です。",
+    "explanation": "GitHub.com でファイルを表示するページの URL は、新しいブランチ名にリダイレクトされます。一方、ファイルの内容を直接取得する raw URL や、GitHub Actions で古いブランチ名を指定した参照は自動で切り替わりません。",
     "references": [
       {
         "title": "ブランチの名前を変更する",
         "url": "https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/renaming-a-branch",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["branches", "rename", "repository"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D2-021",
@@ -562,17 +562,17 @@
       { "id": "D", "text": "ブラウザーからは任意サイズのファイルを追加できる" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "GitHub では大きなファイルに制限があり、50 MiB 超では警告、100 MiB 超ではブロックされます。大容量バイナリは Git LFS やリリースでの配布など、通常の Git 履歴を肥大化させない方法を検討します。",
+    "explanation": "ブラウザーで追加できるファイルは1つあたり25 MiBまでです。通常の Git プッシュでは50 MiBを超えると警告が出て、100 MiBを超えるファイルはブロックされます。大容量ファイルを履歴に含める必要がある場合は Git LFS を検討します。",
     "references": [
       {
         "title": "GitHub での大きいファイルについて",
         "url": "https://docs.github.com/ja/repositories/working-with-files/managing-large-files/about-large-files-on-github",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["large-files", "git-lfs", "repository-size"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D2-025",

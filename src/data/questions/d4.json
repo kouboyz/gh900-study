@@ -54,25 +54,25 @@
     "domainId": "D4",
     "questionType": "multiple-choice",
     "difficulty": "exam",
-    "question": "GitHub Copilot Individual と GitHub Copilot Business で出来ることの違いは次のうちどれですか（正しいものを2つ選んでください）。",
+    "question": "GitHub Copilot のプランに関する正しい説明を2つ選んでください。",
     "choices": [
-      { "id": "A", "text": "Copilot Free は月間の補完・チャット利用回数に上限があり、無料で使用できる" },
+      { "id": "A", "text": "Copilot Free は無料で使え、コード補完の利用回数に月ごとの上限がある" },
       { "id": "B", "text": "Copilot Business はOrganization管理者がメンバーへの割り当てやポリシーを一元管理できる" },
       { "id": "C", "text": "Copilot Enterpriseは個人ユーザー専用プランで、組織では利用できない" },
       { "id": "D", "text": "すべてのプランで利用できる機能・上限はまったく同じである" }
     ],
     "correctChoiceIds": ["A", "B"],
-    "explanation": "Copilot FreeはGitHubアカウントを持つ個人が無料で使える月間制限付きプランです。Copilot Businessは組織向けで、管理者によるライセンス割り当て・ポリシー管理・IP除外などの機能を提供します。Enterpriseはさらにorganization知識の活用など高度な機能を追加します。",
+    "explanation": "Copilot Free は個人が無料で使えますが、コード補完などに利用上限があります。Copilot Business では組織がライセンスの割り当てとポリシーを管理できます。Copilot Enterprise も組織向けで、プランによって利用できる機能や上限が異なります。",
     "references": [
       {
-        "title": "GitHub Copilot の計画",
-        "url": "https://docs.github.com/ja/copilot/about-github-copilot/subscription-plans-for-github-copilot",
+        "title": "GitHub Copilot のプラン",
+        "url": "https://docs.github.com/ja/copilot/get-started/plans",
         "source": "GitHub Docs",
-        "checkedAt": "2026-06-02"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["copilot", "plans", "business"],
-    "updatedAt": "2026-06-02"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D4-005",
@@ -262,17 +262,17 @@
       { "id": "D", "text": "スケジュール実行に対応したワークフローの呼称" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "再利用可能なワークフローは `on: workflow_call:` を定義したワークフローファイルで、他のワークフローから `uses:` キーワードで呼び出せます。同一リポジトリだけでなく別リポジトリのワークフローからも呼び出せます。共通のCI手順を集約して重複を排除できます。",
+    "explanation": "呼び出される側は、ワークフローの on に workflow_call を指定して呼び出しを受け付けます。呼び出し元はジョブの uses でそのファイルを指定します。アクセスが許可されていれば、別のリポジトリからも呼び出せます。",
     "references": [
       {
         "title": "ワークフローを再利用する",
         "url": "https://docs.github.com/ja/actions/sharing-automations/reusing-workflows",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["actions", "workflow", "reusable"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D4-013",
@@ -312,17 +312,17 @@
       { "id": "D", "text": "on: workflow_dispatch" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "Pull Request が開かれたとき“だけ”実行するには、pull_request イベントでアクティビティタイプを opened に絞り込みます（例: on: pull_request: types: [opened]）。単に on: pull_request のみを指定すると opened のほか synchronize や reopened などでも実行されます。release はリリース時、schedule は定期実行、workflow_dispatch は手動実行用です。",
+    "explanation": "pull_request の types に opened だけを指定すると、Pull Request が新しく開かれたときに実行されます。types を省略すると、既定ではコミットの追加などによる更新（synchronize）や再オープン（reopened）でも実行されます。",
     "references": [
       {
         "title": "ワークフローをトリガーするイベント",
         "url": "https://docs.github.com/ja/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["actions", "trigger", "pull-request"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D4-015",
@@ -719,22 +719,22 @@
     "question": "CI（継続的インテグレーション）と CD（継続的デリバリー）の説明として正しいものはどれですか？",
     "choices": [
       { "id": "A", "text": "CI と CD はまったく同じプロセスの別名であり、区別する必要はない" },
-      { "id": "B", "text": "CI はコードの変更を頻繁に統合して自動テストで問題を早期発見するプロセス、CD はテスト済みのコードをいつでもデプロイできる状態に保ち本番環境への展開を自動化するプロセス" },
+      { "id": "B", "text": "CI は変更を頻繁に統合してテストで問題を早期発見し、継続的デリバリーは検証済みの変更をいつでもリリースできる状態に保つ" },
       { "id": "C", "text": "CI は本番環境へのデプロイを担当し、CD はコードレビューを自動化するプロセス" },
       { "id": "D", "text": "CD はデプロイを意図的に遅らせてコードの品質を担保するプロセス" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "CI（Continuous Integration）は開発者がコードを頻繁にメインブランチに統合し、自動ビルド・テストで問題を早期発見するプラクティスです。CD（Continuous Delivery / Deployment）はCIでテスト済みのコードをステージングや本番環境へ自動的にデプロイできる状態を維持するプラクティスです。GitHub Actionsを使うとpushやPRマージをトリガーにCI/CDパイプラインを構築できます。",
+    "explanation": "CI は変更を頻繁に統合し、自動ビルドやテストで問題を早く検出します。継続的デリバリー（Continuous Delivery）は、検証済みの変更をいつでもリリースできる状態に保ち、本番反映に手動承認を挟むこともできます。テスト通過後に本番反映まで自動で進める方式が継続的デプロイ（Continuous Deployment）です。",
     "references": [
       {
-        "title": "継続的インテグレーションについて",
-        "url": "https://docs.github.com/ja/actions/use-cases-and-examples/building-and-testing/about-continuous-integration",
-        "source": "GitHub Docs",
-        "checkedAt": "2026-06-02"
+        "title": "継続的デリバリーとは",
+        "url": "https://learn.microsoft.com/ja-jp/devops/deliver/what-is-continuous-delivery",
+        "source": "Microsoft Learn",
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["ci", "cd", "continuous-integration", "continuous-delivery", "actions"],
-    "updatedAt": "2026-06-02"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D4-034",
@@ -766,7 +766,7 @@
     "domainId": "D4",
     "questionType": "single-choice",
     "difficulty": "basic",
-    "question": "GitHub Copilot がサポートしている統合開発環境（IDE）の正しい組み合わせはどれですか？",
+    "question": "GitHub Copilot の公式の機能一覧に掲載されたエディターや IDE だけを、最も多く挙げている選択肢はどれですか？",
     "choices": [
       { "id": "A", "text": "Visual Studio Code と Visual Studio のみ" },
       { "id": "B", "text": "Visual Studio Code、Visual Studio、Xcode、JetBrains、Neovim" },
@@ -774,42 +774,42 @@
       { "id": "D", "text": "Visual Studio Code、Visual Studio、Jupyter、NetBeans、Notepad++" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "GitHub Copilot は VS Code・Visual Studio・Xcode・JetBrains IDE（IntelliJ IDEA など）・Neovim をサポートしています。その他のインターフェース向けのビルドサポート SDK も提供されています。なお MS Learn の模擬試験では C（Spyder、Eclipse）が正解とされていますが、公式ドキュメントおよび解説文の記述と矛盾しているため、正しくは B です。",
+    "explanation": "公式の機能一覧には Visual Studio Code、Visual Studio、JetBrains IDE、Xcode、Vim / Neovim、Eclipse が掲載されています。C の Eclipse は対応していますが、Spyder は一覧にありません。対応する機能はエディターやバージョンによって異なります。",
     "references": [
       {
-        "title": "GitHub Copilot について",
-        "url": "https://docs.github.com/ja/copilot/about-github-copilot/what-is-github-copilot",
+        "title": "Copilot 機能マトリックス",
+        "url": "https://docs.github.com/ja/copilot/reference/copilot-feature-matrix",
         "source": "GitHub Docs",
-        "checkedAt": "2026-07-13"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["copilot", "ide"],
-    "updatedAt": "2026-07-13"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D4-036",
     "domainId": "D4",
     "questionType": "single-choice",
     "difficulty": "basic",
-    "question": "IDE で GitHub Copilot にコード提案を求める有効な方法はどれですか？",
+    "question": "VS Code で GitHub Copilot のインライン補完が有効です。入力中に提案を表示し、既定のキー設定で受け入れる方法はどれですか？",
     "choices": [
-      { "id": "A", "text": "コードファイルやマークダウンファイルにコメントやテキストを入力し、提案が表示されるまで待って Tab キーで受け入れます" },
+      { "id": "A", "text": "補完が有効なコードファイルにコードやコメントを入力し、表示された提案を Tab キーで受け入れます" },
       { "id": "B", "text": "github.com にアクセスして [Copilot Chat] ウィンドウを開き、質問を入力します" },
       { "id": "C", "text": "マウスでコードを選択してコマンドパレットを開き、[GitHub Copilot] を選んでチャットにプロンプトを入力します" },
       { "id": "D", "text": "Copilot に提案を求めることはできません。提案は自動的に表示されます" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "Copilot はコードの編集中に自動的に提案を表示します。コメントやテキストを入力して一時停止すると提案が現れ、Tab キーで受け入れることができます。インラインチャットやサイドパネルのチャットも利用できます。",
+    "explanation": "VS Code でコードやコメントを入力すると、その続きが薄い文字で提案されることがあります。既定のキー設定では Tab で提案を受け入れます。チャットに質問する操作と、編集中の行に表示される補完を受け入れる操作を区別しましょう。",
     "references": [
       {
-        "title": "GitHub Copilot でのコード候補について",
-        "url": "https://docs.github.com/ja/copilot/using-github-copilot/using-github-copilot-code-suggestions-in-your-editor",
+        "title": "IDE でコードの提案を取得する",
+        "url": "https://docs.github.com/ja/copilot/how-tos/get-code-suggestions/get-ide-code-suggestions",
         "source": "GitHub Docs",
-        "checkedAt": "2026-07-13"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["copilot", "code-suggestion"],
-    "updatedAt": "2026-07-13"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D4-037",
@@ -891,24 +891,24 @@
     "domainId": "D4",
     "questionType": "multiple-choice",
     "difficulty": "exam",
-    "question": "GitHub Mobile でできることを正しいものすべて選んでください。",
+    "question": "GitHub Mobile でできることを3つ選んでください。",
     "choices": [
       { "id": "A", "text": "通知の管理・Issue や Pull Request へのコメント返信" },
       { "id": "B", "text": "Pull Request のマージ" },
-      { "id": "C", "text": "通知を受け取らない時間帯（Quiet Hours）を時間指定できる" },
-      { "id": "D", "text": "Pull Request のファイル差分を編集してコミットできる" }
+      { "id": "C", "text": "プッシュ通知を受け取る時間帯（Working Hours）を指定できる" },
+      { "id": "D", "text": "書き込み権限のないブランチにも、Pull Request で編集した内容を直接コミットできる" }
     ],
     "correctChoiceIds": ["A", "B", "C"],
-    "explanation": "GitHub Mobile では通知の管理・コメント返信（A）、Pull Request のマージ（B）、通知をまとめて受け取るスケジュール設定 Quiet Hours（C）が可能です。Pull Request のコード差分を直接編集してコミットする（D）はサポートされていません。",
+    "explanation": "GitHub Mobile では通知の管理やコメントへの返信、権限とマージ条件を満たした Pull Request のマージができます。Working Hours ではプッシュ通知を受け取る時間帯を指定できます。Pull Request 内のファイルも編集できますが、対象ブランチへの書き込み権限がなければ直接コミットはできません。",
     "references": [
       {
         "title": "GitHub Mobile について",
         "url": "https://docs.github.com/ja/get-started/using-github/github-mobile",
         "source": "GitHub Docs",
-        "checkedAt": "2026-07-15"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["github-mobile", "notifications"],
-    "updatedAt": "2026-07-15"
+    "updatedAt": "2026-12-27"
   }
 ]

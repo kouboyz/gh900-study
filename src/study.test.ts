@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   addAnswer, byId, completeSession, countsFor, domains, emptyProgress, isAnswer, latestScore, loadProgress,
-  makeAnswer, nextConfirmation, questions, reviewQuestions, saveProgress, stateFor,
+  makeAnswer, nextConfirmation, questions, reviewQuestions, saveProgress, sessionReview, stateFor,
 } from './study'
 
 const day = 24 * 60 * 60 * 1000
@@ -38,7 +38,7 @@ describe('問題と採点', () => {
 })
 
 describe('復習と定着', () => {
-  it('自信のある誤答、迷った正解、その他の誤答、再確認の順に出題する', () => {
+  it('自信のある誤答、その他の誤答、迷った正解、再確認の順に出題する', () => {
     const progress = [
       sure(0),
       makeAnswer(b, [(b.answer + 1) % 4], 'unsure', 1),
@@ -46,12 +46,33 @@ describe('復習と定着', () => {
       makeAnswer(d, [(d.answer + 1) % 4], 'sure', 3),
       makeAnswer(e, [(e.answer + 1) % 4], 'sure', 4),
     ].reduce(addAnswer, emptyProgress())
-    expect(reviewQuestions(progress, day - 1)).toEqual([d, e, c, b])
-    expect(reviewQuestions(progress, day)).toEqual([d, e, c, b, a])
+    expect(reviewQuestions(progress, day - 1)).toEqual([d, e, b, c])
+    expect(reviewQuestions(progress, day)).toEqual([d, e, b, c, a])
     expect(reviewQuestions(progress, day, [b, e, d])).toEqual([e, d, b])
     expect(countsFor(progress, questions)).toEqual({
       learning: 1, confirmedLater: 0, needsReview: 4, unseen: 260,
     })
+  })
+
+  it('模試の復習はその回の誤答と迷った正解に限定し、同じ優先度では出題順を保つ', () => {
+    const answers = [
+      sure(0),
+      makeAnswer(c, [c.answer], 'unsure', 1),
+      makeAnswer(b, [(b.answer + 1) % 4], 'unsure', 2),
+      makeAnswer(e, [(e.answer + 1) % 4], 'sure', 3),
+      makeAnswer(d, [(d.answer + 1) % 4], 'sure', 4),
+    ]
+    const result = sessionReview({ title: '模擬試験', date: day, answers }, [a, c, b, e, d])
+    expect(result.review).toEqual([e, d, b, c])
+    expect(result.mistakes).toEqual([e, d, b])
+  })
+
+  it('旧版の誤答を迷った正解より先に出し、旧版の正解は再確認に含める', () => {
+    const progress = emptyProgress()
+    progress.legacy[a.id] = true
+    progress.legacy[b.id] = false
+    const next = addAnswer(progress, makeAnswer(c, [c.answer], 'unsure', 1))
+    expect(reviewQuestions(next, 1)).toEqual([b, c, a])
   })
 
   it('24時間未満の再回答は起点を更新し、定着後の迷いは状態をリセットする', () => {

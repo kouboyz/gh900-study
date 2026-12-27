@@ -9,6 +9,7 @@
   --line: #e5e5ea;
   --soft: #f2f2f7;
   --blue: #007aff;
+  --link-text: #0064cc;
   --orange: #e87700;
   --red: #e53229;
   --green: #228945;
@@ -33,6 +34,7 @@
     --soft: #1c1c1e;
     --line: #242426;
     --blue: #0a94ff;
+    --link-text: var(--blue);
     --orange: #ff9f0a;
     --needsReview: var(--orange);
     --red: #ff6961;

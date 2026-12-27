@@ -48,6 +48,11 @@ for (const file of files) {
     assert.equal(new Set(q.choices.map(c => c.text)).size, q.choices.length, q.id)
     assert.equal(new Set(q.correctChoiceIds).size, q.correctChoiceIds.length, q.id)
     assert.ok(q.correctChoiceIds.every(id => ids.has(id)), q.id)
+    const quotedAnswer = q.explanation.match(/^正解は「(.+?)」です/u)?.[1]
+    if (quotedAnswer && q.questionType === 'single-choice') {
+      const correct = q.choices.find(c => c.id === q.correctChoiceIds[0])
+      assert.equal(quotedAnswer, correct.text, q.id + ' の解説が正しい選択肢を引用していません')
+    }
     checkSource(q.references[0], q.id)
   }
 

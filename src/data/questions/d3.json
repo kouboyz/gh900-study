@@ -104,7 +104,7 @@
     "domainId": "D3",
     "questionType": "single-choice",
     "difficulty": "standard",
-    "question": "Issue に Pull Request をリンクするキーワードとして正しいものはどれですか？",
+    "question": "同じリポジトリの Issue #123 を、既定のブランチへの Pull Request にリンクし、マージ時に閉じたい場合はどうしますか？",
     "choices": [
       { "id": "A", "text": "PR本文に「link #123」と書く" },
       { "id": "B", "text": "PR本文に「closes #123」や「fixes #123」と書く" },
@@ -112,17 +112,17 @@
       { "id": "D", "text": "PR本文に「resolve: 123」と書く" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "closes・fixes・resolves などのキーワードに続けて Issue 番号（#123）を書くと Pull Request と Issue が自動リンクされます。この Pull Request がマージされると、リンクされた Issue も自動的にクローズされます。",
+    "explanation": "既定のブランチをマージ先にした Pull Request の本文に「closes #123」や「fixes #123」と書くと、同じリポジトリの Issue #123 にリンクされます。既定の設定では、マージ時にその Issue が自動で閉じます。別のブランチをマージ先にすると、これらのキーワードは無視されます。",
     "references": [
       {
         "title": "プルリクエストを課題にリンクする",
         "url": "https://docs.github.com/ja/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["pull-request", "issues"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D3-006",
@@ -204,25 +204,25 @@
     "domainId": "D3",
     "questionType": "single-choice",
     "difficulty": "exam",
-    "question": "ドラフトプルリクエストについて、次のうち正しい組み合わせはどれですか？",
+    "question": "ドラフトの Pull Request で、作業途中の変更について、コメントでチームに意見を求めたいと考えています。ドラフトのまま可能な操作の組み合わせはどれですか？",
     "choices": [
-      { "id": "A", "text": "マージできない・コードレビューのリクエストを送ることができない" },
-      { "id": "B", "text": "マージできる・コードレビューのリクエストを送ることができない" },
-      { "id": "C", "text": "マージできない・コードレビューのリクエストを送ることができる" },
-      { "id": "D", "text": "マージできる・コードレビューのリクエストを送ることができる" }
+      { "id": "A", "text": "マージできない・コメントでレビューを依頼できない" },
+      { "id": "B", "text": "マージできる・コメントでレビューを依頼できない" },
+      { "id": "C", "text": "マージできない・コメントでレビューを依頼できる" },
+      { "id": "D", "text": "マージできる・コメントでレビューを依頼できる" }
     ],
     "correctChoiceIds": ["C"],
-    "explanation": "ドラフト Pull Request はマージできない状態ですが、コメントの追加やレビュー（フィードバック）を受けることは可能です。CODEOWNERS への自動レビューリクエストは送られませんが、レビュアーが任意でコメントや提案を行うことは制限されていません。「Ready for review」に変更するとマージが可能になります。",
+    "explanation": "ドラフトのままではマージできませんが、コメントでチームにレビューを頼み、フィードバックをもらえます。CODEOWNERS によるレビューの自動依頼は、ドラフトから「Ready for review」に切り替えたときに行われます。その後も、マージには必須チェックなどの条件を満たす必要があります。",
     "references": [
       {
         "title": "pull requests について",
         "url": "https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["pull-request", "draft"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D3-012",
@@ -332,22 +332,22 @@
     "question": "チームが受け取るバグレポートの品質が低く、適切な診断ができない状況です。この問題に対処する最善の方法はどれですか？",
     "choices": [
       { "id": "A", "text": "説明が 200 文字未満のイシューをすべて自動的に却下するワークフローを追加する" },
-      { "id": "B", "text": "再現手順・システム情報・重要なログの収集手順などのフィールドを含む ISSUE_TEMPLATE.md ファイルを追加する" },
+      { "id": "B", "text": "再現手順、実行環境、ログの記入例を含む Markdown 形式の Issue テンプレートを用意する" },
       { "id": "C", "text": "バグレポートに必要な内容を説明した CONTRIBUTING.md ファイルを追加する" },
       { "id": "D", "text": "バグレポートに必要な内容を説明した issues.md ファイルを追加する" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "ISSUE_TEMPLATE.md を使うとイシュー作成時に必要なフィールドが自動的に表示され、再現手順・システム情報・ログなど診断に必要な情報を構造化して収集できます。文字数制限（A）は長さは確保できても内容の質を保証しません。",
+    "explanation": "Markdown の Issue テンプレートを用意すると、報告者が Issue を作成するとき、本文に見出しや記入例が表示されます。再現手順や環境をその場で確認でき、記入漏れを減らせます。入力欄を必須にしたい場合は YAML 形式の Issue フォームを使います。",
     "references": [
       {
         "title": "リポジトリの Issue テンプレートを設定する",
         "url": "https://docs.github.com/ja/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["issues", "template"],
-    "updatedAt": "2026-07-13"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D3-017",
@@ -429,25 +429,25 @@
     "domainId": "D3",
     "questionType": "single-choice",
     "difficulty": "advanced",
-    "question": "プルリクエストのレビューを依頼されました。確認すると軽微なコーディングエラーやタイプミスがいくつかあります。どのようにレビューすればよいですか？",
+    "question": "Pull Request のレビュー中に、マージ前に必ず修正すべき不具合と、任意の表記改善を見つけました。作者のブランチに直接コミットせず、修正が必要だと明示するにはどうしますか？",
     "choices": [
-      { "id": "A", "text": "レビューを開始し、明らかなタイプミスはインラインで修正します。さらなる検討や説明が必要な箇所にはコメントを追加します。「変更を要求」でレビューを完了します" },
+      { "id": "A", "text": "不具合のある行に修正案と理由を添え、任意の指摘と区別して「変更を要求」でレビューを完了する" },
       { "id": "B", "text": "見つかった問題ごとに 1 件コメントを残しますが、コードは変更しません。タイプミスには正しいスペルを参考として示し、提案の実装を作者に任せられると判断した場合は承認します" },
       { "id": "C", "text": "プルリクエストを拒否します。バグが重要なブランチに誤ってマージされるリスクを避けるためです" },
       { "id": "D", "text": "レビューを完了せずにプルリクエストを閉じます。後でより良い状態になったら再度オープンします" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "明らかなタイプミスはインラインで修正し、議論が必要な箇所にはコメントを追加して「変更を要求」で完了するのがベストプラクティスです。コントリビューターはレビュアーが積極的に関与してくれることを歓迎します。説明なしに拒否するだけでは今後の貢献意欲を損ないます。",
+    "explanation": "マージ前に修正が必要な箇所があるため、「変更を要求（Request changes）」を選びます。該当行に修正案と理由を書けば、作者が内容を確認して適用できます。任意の改善案だけなら、コメントを残して承認することもできます。",
     "references": [
       {
         "title": "プルリクエストのレビューについて",
         "url": "https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["pull-request", "review"],
-    "updatedAt": "2026-07-13"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D3-021",

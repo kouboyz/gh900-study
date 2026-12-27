@@ -254,7 +254,7 @@
     "domainId": "D5",
     "questionType": "single-choice",
     "difficulty": "standard",
-    "question": "Projectsのビューで`label:bug status:\"In progress\"`のように複数条件を指定した場合の動作として正しいものはどれですか？",
+    "question": "Projects のビューで「label:bug status:\"In progress\"」と指定すると、どの項目が表示されますか？",
     "choices": [
       { "id": "A", "text": "どちらか一方の条件に一致する項目を表示する" },
       { "id": "B", "text": "すべての条件に一致する項目を表示する" },
@@ -262,17 +262,17 @@
       { "id": "D", "text": "Issueではなくリポジトリだけを検索する" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "Projectsで複数のフィルターを組み合わせると論理ANDとして機能し、指定したすべての条件に一致する項目がビューに表示されます。",
+    "explanation": "異なるフィールドの条件をスペースで区切ると、両方の条件を満たす項目に絞り込めます。この例では、bug ラベルが付いていて、ステータスが In progress の項目が表示されます。",
     "references": [
       {
         "title": "projectsのフィルター処理",
         "url": "https://docs.github.com/ja/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["projects", "filter", "triage"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D5-013",
@@ -412,13 +412,13 @@
       { "id": "D", "text": "Issue フォームへの入力内容が自動的に Pull Request の本文になる" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "Issue フォームと Issue の種類を組み合わせると、必要情報の収集と種類による分類が容易になります。ブランチの自動作成（A）は Issue からブランチを手動で作成する機能であり自動ではなく、担当者の自動アサイン（C）は Issue テンプレートの設定で可能ですがフォーム単体の機能ではありません。Issue フォームの内容が PR 本文になる機能（D）はありません。",
+    "explanation": "Issue フォームで再現手順などの情報を集め、Issue の種類でバグやタスクに分類できます。フォームの assignees で既定の担当者も指定できますが、これは任意の設定です。種類を組み合わせるだけで担当者が決まるわけではありません。",
     "references": [
       {
-        "title": "リポジトリ用に Issue テンプレートを設定する",
-        "url": "https://docs.github.com/ja/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository",
+        "title": "Issue フォームの構文",
+        "url": "https://docs.github.com/ja/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       },
       {
         "title": "Issue について",
@@ -428,7 +428,7 @@
       }
     ],
     "tags": ["issues", "issue-templates", "issue-forms"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D5-019",
@@ -545,21 +545,21 @@
     "choices": [
       { "id": "A", "text": "イシューやプルリクエストに加えられた変更の履歴を追跡できる" },
       { "id": "B", "text": "プロジェクトに加えた変更を元に戻せる" },
-      { "id": "C", "text": "プロジェクトの順序立てたフェーズを作成し、そのフェーズごとにイシューやプルリクエストをグループ化できる" },
+      { "id": "C", "text": "スプリントなどの期間を定義し、期間ごとに Issue や Pull Request をグループ化できる" },
       { "id": "D", "text": "イシューやプルリクエストに変更があった際にプロジェクトを自動的に更新できる" }
     ],
     "correctChoiceIds": ["C"],
-    "explanation": "イテレーションフィールドを使うとスプリントのような時間ブロックを定義し、イシューやプルリクエストをそのフェーズ（イテレーション）に割り当ててグループ化できます。これにより各スプリントの作業範囲を管理しやすくなります。",
+    "explanation": "イテレーションは開始日と長さを持つ期間です。たとえば2週間ずつのスプリントを作り、Issue や Pull Request を今期と次期に割り当てると、期間ごとに作業を確認できます。",
     "references": [
       {
         "title": "イテレーションフィールドについて",
         "url": "https://docs.github.com/ja/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields",
         "source": "GitHub Docs",
-        "checkedAt": "2026-07-13"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["projects", "iteration"],
-    "updatedAt": "2026-07-13"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D5-024",

@@ -97,8 +97,8 @@
   justify-self: end;
   box-shadow: 0 3px 9px rgb(0 0 0 / 3%);
 }
-.rec-header button:first-child { justify-self: start; padding: 0; }
-.rec-header button svg { transform: rotate(180deg); width: 13px; height: 20px; }
+.rec-header button:first-child { justify-self: start; display: flex; gap: 5px; padding-inline: 10px; }
+.rec-header button svg { transform: rotate(180deg); width: 9px; height: 14px; }
 .rec-body {
   flex: 1;
   min-height: 0;
@@ -208,3 +208,6 @@
 .rec-domain-scores summary { color: var(--blue); }
 .rec-domain-scores .rec-breakdown { display: grid; grid-template-columns: 1fr auto 4.1em; gap: 10px; }
 .rec-domain-scores .rec-breakdown > :last-child { text-align: right; }
+
+.rec-past-choice summary { min-height: 44px; line-height: 44px; color: var(--link-text); font-size: .875rem; }
+.rec-past-choice p { color: var(--muted); }

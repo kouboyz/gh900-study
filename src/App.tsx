@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { HomeScreen } from './screens/HomeScreen'
 import { QuizScreen } from './screens/QuizScreen'
 import { SummaryScreen } from './screens/SummaryScreen'
 import { RecordDetail, type Detail } from './screens/Records'
-import { useQuiz } from './hooks/useQuiz'
+import { useQuiz, type QuizMode } from './hooks/useQuiz'
 import { QUESTIONS } from './data/loader'
 import { buildMockExam } from './utils/mockExam'
 import { byId, type Question } from './study'
@@ -11,11 +11,14 @@ import { byId, type Question } from './study'
 export function App() {
   const [detail, setDetail] = useState<Detail | null>(null)
   const { progress, quiz, result, saved, savedExam, warning, start, answer, next, exit,
-    review, resume, resumeExam } = useQuiz(!!detail)
+    review, resume, resumeExam, preservePractice } = useQuiz(!!detail)
   const [now, setNow] = useState(Date.now)
   const [tab, setTab] = useState(0)
 
   useEffect(() => {
+    // Reload starts at Home, even if the browser kept a previous sheet's state.
+    // Going back from a resumed exercise must return to that same Home screen.
+    if (history.state?.detail || history.state?.exercise) history.replaceState(null, '')
     const refresh = () => setNow(Date.now())
     const timer = window.setInterval(refresh, 60000)
     window.addEventListener('focus', refresh)
@@ -33,14 +36,23 @@ export function App() {
     setNow(Date.now())
   }
 
+  const detailTrigger = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    if (!detail && !quiz && detailTrigger.current) {
+      detailTrigger.current.focus({ preventScroll: true })
+      detailTrigger.current = null
+    }
+  }, [detail, quiz])
+
   function open(target: Detail) {
+    if (!detail && document.activeElement instanceof HTMLElement) detailTrigger.current = document.activeElement
     history.pushState({ detail: target, depth: detail ? 2 : 1 }, '')
     setDetail(target)
   }
 
-  function begin(title: string, pool: Question[], mock = false) {
+  function begin(title: string, pool: Question[], mode: QuizMode = 'practice') {
     if (!quiz) history.pushState({ exercise: true }, '')
-    start(title, pool, mock)
+    start(title, pool, mode)
   }
 
   function continueQuiz(restore: () => void) {
@@ -51,7 +63,7 @@ export function App() {
   function mockExam() {
     if (savedExam) return continueQuiz(resumeExam)
     const pool = buildMockExam(QUESTIONS).map(q => byId.get('gh900-study-' + q.id)!)
-    begin('模擬試験', pool, true)
+    begin('模擬試験', pool, 'exam')
   }
 
   // A sheet or an entire exercise occupies one history entry, so going back
@@ -82,7 +94,7 @@ export function App() {
   return (
     <>
       <div hidden={!!quiz} inert={!!detail}>
-        {warning && <p role="alert" className="storage-warning">{warning}</p>}
+        {!quiz && warning && <p role="alert" className="storage-warning">{warning}</p>}
         <HomeScreen progress={progress} now={now} tab={tab} select={select} start={begin} mockExam={mockExam}
           exam={savedExam ? {
             current: savedExam.index + 1, total: savedExam.questions.length, feedback: savedExam.answers.length > savedExam.index,
@@ -94,18 +106,18 @@ export function App() {
       </div>
       {detail && (
         <div hidden={!!quiz}>
-          <RecordDetail detail={detail} progress={progress} now={now} open={open}
+          <RecordDetail active={!quiz} detail={detail} progress={progress} now={now} open={open}
             back={() => history.back()} close={() => history.go(-history.state.depth)}
             practice={q => begin(q.caseStudy?.topicTitle ?? q.domain, [q])} />
         </div>
       )}
       {quiz && (result ? (
-        <SummaryScreen session={result} questions={quiz.questions} progress={progress} isMockExam={quiz.isMockExam}
-          onReview={review} onRetry={() => begin(quiz.title, quiz.questions, quiz.isMockExam)}
+        <SummaryScreen session={result} questions={quiz.questions} isMockExam={quiz.isMockExam} warning={warning}
+          onReview={review} onRetry={() => begin(quiz.title, quiz.questions, quiz.isMockExam ? 'exam' : 'practice')}
           onHome={() => history.back()} returnTitle={detail ? '回答履歴に戻る' : undefined} />
       ) : (
-        <QuizScreen key={quiz.index} {...quiz} progress={progress} onAnswer={answer}
-          onNext={next} onExit={() => history.back()} />
+        <QuizScreen key={quiz.index} {...quiz} progress={progress} warning={warning} onAnswer={answer}
+          preservePractice={preservePractice} onNext={next} onExit={() => history.back()} />
       ))}
     </>
   )

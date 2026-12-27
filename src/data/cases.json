@@ -572,11 +572,11 @@
       "2要素認証"
     ],
     "answer": 1,
-    "explanation": "Secret scanningは、トークンやAPIキーなどの認証情報の露出を検出します。キーが漏れた場合は、検出後に失効・ローテーションする対応も必要です。",
+    "explanation": "Secret scanning は過去のコミットも調べ、対応する形式のAPIキーやトークンを検出します。最新のファイルから消しても、過去のコミットには残ることがあります。漏えいしたキーは速やかに失効させ、新しいキーに切り替えます。",
     "caseStudy": {
       "topicID": "security-tools",
       "topicTitle": "Dependabot・Secret scanning・Code scanning",
-      "situation": "次は、自分たちのコードの履歴に、対応するサービスのAPIキーなどの認証情報が誤って含まれていないかを検出したいです。依存パッケージのバージョンを調べる話ではありません。",
+      "situation": "最新のファイルからは削除したはずのAPIキーが、過去のコミットに残っていないか調べたいです。",
       "decidingFactor": "対象は履歴に含まれたAPIキーなどの認証情報。",
       "contrastWith": 2,
       "comparisons": [
