@@ -13,8 +13,8 @@
   --orange: #e87700;
   --red: #e53229;
   --green: #228945;
-  --confirmedLater: var(--text);
-  --learning: var(--blue);
+  --confirmedLater: #102d30;
+  --learning: #08665b;
   --needsReview: #ff9500;
   --unseen: #bcbcc0;
   --safe-top: env(safe-area-inset-top, 0px);
@@ -36,6 +36,8 @@
     --blue: #0a94ff;
     --link-text: var(--blue);
     --orange: #ff9f0a;
+    --confirmedLater: var(--text);
+    --learning: #80e9bc;
     --needsReview: var(--orange);
     --red: #ff6961;
     --green: #32d74b;

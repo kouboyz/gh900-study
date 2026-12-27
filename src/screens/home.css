@@ -94,13 +94,16 @@
   letter-spacing: -.03em;
 }
 .knowledge-branch { width: min(40%, 130px); height: 144px; flex-shrink: 1; }
+.trace-art { color: var(--confirmedLater); }
 .trace-art path:is(.learning,.needsReview) { opacity: .4; }
 .trace-art circle:is(.learning,.needsReview) { opacity: .52; }
-.trace-art path.confirmedLater { opacity: .48; }
-.trace-art circle.confirmedLater { opacity: .62; }
+.trace-art path.confirmedLater { stroke-width: 1.15; opacity: .78; }
+.trace-art circle.confirmedLater { opacity: .88; }
+.trace-art .branch-leaf { fill: #4c6a51; opacity: .92; }
 @media (prefers-color-scheme: dark) {
   .trace-art path:is(.learning,.needsReview) { opacity: .58; }
   .trace-art circle:is(.learning,.needsReview) { opacity: .72; }
+  .trace-art .branch-leaf { fill: #b1d3a5; }
 }
 .overview-details { font-size: .75rem; align-items: flex-end; flex-wrap: wrap; line-height: 1.25; }
 .retention-hint { font-size: .8125rem; line-height: 1.5; }
