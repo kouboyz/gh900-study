@@ -182,7 +182,7 @@ GitHub Pages上で動作するため、システムは静的ファイルとし�
 | NFR-003 | レスポンシブ | スマートフォン、タブレット、PCで利用できる | Must |
 | NFR-004 | アクセシビリティ | キーボード操作、十分なコントラスト、適切なラベルを提供する | Should |
 | NFR-005 | 保守性 | 問題データとアプリロジックを分離する | Must |
-| NFR-006 | セキュリティ | 実行時に外部から任意コードを読み込まない | Must |
+| NFR-006 | セキュリティ | 外部スクリプトは、公開版をオンラインで開いたときの Cloudflare Web Analytics（`https://static.cloudflareinsights.com/beacon.min.js`）に限定する | Must |
 | NFR-007 | プライバシー | 個人の学習履歴を外部送信しない | Must |
 | NFR-008 | オフライン | PWA化により主要画面と問題データをキャッシュできる | Could |
 | NFR-009 | 更新容易性 | 問題データの追加・修正をPull Requestでレビューできる | Should |
