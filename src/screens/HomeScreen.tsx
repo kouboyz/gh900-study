@@ -192,6 +192,13 @@ export function HomeScreen(props: HomeProps) {
         {tab === 0 ? <Dashboard {...props} /> : tab === 1 ? <Domains {...props} /> :
           <div className="record-tab"><Records progress={progress} now={now} open={open} /></div>}
       </main>
+      <footer className="study-footer">
+        © 2026{' '}
+        <a className="action-label" href="https://kouboyz.github.io/" target="_blank" rel="noopener noreferrer"
+          aria-label="kouboyz の個人サイト（新しいタブで開く）">
+          kouboyz <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
       {about && <About progress={progress} close={() => setAbout(false)} />}
     </div>
   )

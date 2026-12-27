@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { addAnswer, emptyProgress, makeAnswer, questions } from '../study'
 import { HomeScreen } from './HomeScreen'
@@ -10,6 +10,15 @@ const collab = cases.slice(0, 3)
 describe('タブと演習の開始', () => {
   const props = () => ({
     tab: 0, progress: emptyProgress(), now: 0, start: vi.fn(), open: vi.fn(), mockExam: vi.fn(), select: vi.fn(),
+  })
+
+  it.each([0, 1, 2])('タブ %i のフッターに著作権を表示し、作者の個人サイトを別タブで開く', tab => {
+    render(<HomeScreen {...props()} tab={tab} />)
+    const footer = screen.getByRole('contentinfo')
+    expect(footer).toHaveTextContent('© 2026 kouboyz')
+    const link = within(footer).getByRole('link', { name: /kouboyz/ })
+    expect(link).toHaveAttribute('href', 'https://kouboyz.github.io/')
+    expect(link).toHaveAttribute('target', '_blank')
   })
 
   it('ホームでは模擬試験を開始でき、対象のない復習と旧おすすめは表示しない', () => {
