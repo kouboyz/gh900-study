@@ -49,6 +49,8 @@ GitHub Foundations（GH-900）を日本語で学べる、登録不要の非公�
 
 学習記録は使っているブラウザに保存されます。ほかの端末やiOS版との同期はありません。ブラウザのサイトデータを削除すると記録も消えるのでご注意ください。
 
+GitHub Pages の公開版では、オンラインで開いたときに [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) で訪問回数とページ表示回数を集計します。回答内容や学習履歴は Cloudflare に送信しません。
+
 ---
 
 収録した問題は、[GitHub Docs](https://docs.github.com/ja) や [GH-900 の公式学習ガイド](https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/gh-900)をもとに独自に作成しています。実際の試験問題の転載はありません。

@@ -71,6 +71,10 @@ export function About({ progress, close }: Dismiss & { progress: Progress }) {
           <p>回答と自信の記録はこのブラウザに保存されます。サイトデータを消去すると記録も削除されます。iOSアプリとは同期しません。</p>
           <p>初回の読み込みと保存が完了すると、オフラインでも学習できます。外部リンクや共有には通信が必要です。</p>
         </section>
+        <section>
+          <h4>アクセス解析</h4>
+          <p>公開版では Cloudflare Web Analytics で訪問回数とページ表示回数を集計します。回答内容や学習履歴は Cloudflare に送信しません。</p>
+        </section>
         <details>
           <summary>公式資料</summary>
           {APP_CONFIG.officialLinks.map(link => (
