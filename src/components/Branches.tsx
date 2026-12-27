@@ -24,18 +24,25 @@ function Branch({ d, counts }: { d: string, counts: Counts }) {
   )
 }
 
-function Dot({ x, y, opacity, counts }: { x: number, y: number, opacity: number, counts?: Counts }) {
+type MarkerProps = { x: number, y: number, opacity: number, counts?: Counts, leafAngle?: number }
+
+function Marker({ x, y, opacity, counts, leafAngle }: MarkerProps) {
+  // Ties favor learning or review, so only a clear lead earns a leaf.
   const state = counts && colors.reduce((a, b) => counts[b] > counts[a] ? b : a)
+  if (state === 'confirmedLater' && leafAngle !== undefined) {
+    return <path className="branch-leaf" transform={`translate(${x} ${y}) rotate(${leafAngle})`}
+      d="M-4 0 C-2.35 -3.1 2.45 -3 4 0 C2.25 3 -2.2 3.05 -4 0 Z" />
+  }
   return state && counts[state]
-    ? <circle cx={x} cy={y} r="1.7" fill={`var(--${state})`} className={state} />
+    ? <circle cx={x} cy={y} r={state === 'confirmedLater' ? 2 : 1.7} fill={`var(--${state})`} className={state} />
     : <circle cx={x} cy={y} r="1.7" fill="currentColor" opacity={opacity} />
 }
 
-// x, y (percent of illustration), index of parent
-const tree: [number, number, number][] = [
-  [52,96,-1],[49,72,0],[43,51,1],[34,30,2],[28,14,3],[38,8,3],[44,25,2],[47,16,6],
-  [62,48,1],[71,29,8],[77,15,9],[89,8,10],[94,26,9],[81,40,8],[97,38,13],
-  [32,68,1],[16,60,15],[7,49,16],[5,64,16],[21,77,15],[12,82,19],[60,64,1],[76,56,21],
+// Coordinates are percentages. Only terminal nodes have a leaf angle (degrees).
+const tree: [x: number, y: number, parent: number, leafAngle?: number][] = [
+  [52,96,-1],[49,72,0],[43,51,1],[34,30,2],[28,14,3,58],[38,8,3,-65],[44,25,2],[47,16,6,-52],
+  [62,48,1],[71,29,8],[77,15,9],[89,8,10,-30],[94,26,9,20],[81,40,8],[97,38,13,-19],
+  [32,68,1],[16,60,15],[7,49,16,35],[5,64,16,-16],[21,77,15],[12,82,19,-30],[60,64,1],[76,56,21,-22],
 ]
 const sorted = [...questions].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
 const groups = tree.slice(1).map((_, i) => sorted.filter((_, j) => j % (tree.length - 1) === i))
@@ -43,7 +50,7 @@ const groups = tree.slice(1).map((_, i) => sorted.filter((_, j) => j % (tree.len
 export function KnowledgeBranch({ progress }: { progress: Progress }) {
   return (
     <svg className="trace-art knowledge-branch" viewBox="0 0 130 144" aria-hidden="true">
-      {tree.map(([px, py, parent], i) => {
+      {tree.map(([px, py, parent, leafAngle], i) => {
         if (parent < 0) return null
         const x = px * 1.3, y = py * 1.44
         const sx = tree[parent][0] * 1.3, sy = tree[parent][1] * 1.44
@@ -51,7 +58,7 @@ export function KnowledgeBranch({ progress }: { progress: Progress }) {
         return (
           <g key={i}>
             <Branch d={`M${sx} ${sy} Q${sx} ${y} ${x} ${y}`} counts={counts} />
-            {i > 3 && <Dot x={x} y={y} opacity={i % 3 ? .25 : .55} counts={counts} />}
+            {i > 3 && <Marker x={x} y={y} opacity={i % 3 ? .25 : .55} counts={counts} leafAngle={leafAngle} />}
           </g>
         )
       })}
@@ -59,11 +66,11 @@ export function KnowledgeBranch({ progress }: { progress: Progress }) {
   )
 }
 
-// x, y, optional domain index of a terminal dot
-const nodes: [number, number, number?][] = [
-  [3,47],[13,52],[17,34],[16,16,1],[28,9,1],[27,29,1],[20,61],[32,42],
-  [39,31,2],[38,44],[50,61],[25,83],[37,86],[59,55],[68,34],[72,15,4],
-  [76,37],[87,7,4],[84,48],[98,30,5],[96,55,5],[70,77],[83,73,6],[84,91,6],
+type DomainNode = [x: number, y: number] | [x: number, y: number, domain: number, leafAngle: number]
+const nodes: DomainNode[] = [
+  [3,47],[13,52],[17,34],[16,16,1,64],[28,9,1,-40],[27,29,1,17],[20,61],[32,42],
+  [39,31,2,-32],[38,44],[50,61],[25,83],[37,86],[59,55],[68,34],[72,15,4,-65],
+  [76,37],[87,7,4,-40],[84,48],[98,30,5,-31],[96,55,5,20],[70,77],[83,73,6,-19],[84,91,6,28],
 ]
 // Each domain can have several paths meeting at the same node.
 const paths = [
@@ -89,9 +96,9 @@ export function DomainConnections({ progress }: { progress: Progress }) {
       {paths.map((group, i) => group.map(path => (
         <Branch key={path.join('-')} d={curve(path)} counts={counts[i]} />
       )))}
-      {nodes.map(([x,y,tip], i) => (
-        <Dot key={i} x={x * 3.54} y={y * 1.4} opacity={[6,10,13].includes(i) ? .44 : .25}
-          counts={tip === undefined ? undefined : counts[tip]} />
+      {nodes.map(([x,y,domain,leafAngle], i) => (
+        <Marker key={i} x={x * 3.54} y={y * 1.4} opacity={[6,10,13].includes(i) ? .44 : .25}
+          counts={domain === undefined ? undefined : counts[domain]} leafAngle={leafAngle} />
       ))}
     </svg>
   )
