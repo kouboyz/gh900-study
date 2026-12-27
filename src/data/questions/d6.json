@@ -58,21 +58,21 @@
     "choices": [
       { "id": "A", "text": "GitHub Enterprise サーバーの管理を担当するユーザー" },
       { "id": "B", "text": "GitHub のパブリックリポジトリにアクセスできる個人" },
-      { "id": "C", "text": "SSO（シングルサインオン）によって管理され、アクセスが制限されているユーザー" },
+      { "id": "C", "text": "企業がアカウントを管理し、SSO でサインインする、企業外での活動に制限があるユーザー" },
       { "id": "D", "text": "個人プロジェクトにのみ GitHub を使用する開発者" }
     ],
     "correctChoiceIds": ["C"],
-    "explanation": "GitHub Enterprise Managed Users は GitHub Enterprise でホストされている内部リポジトリにアクセスでき、パブリックアクセスが制限されています。IdP（ID プロバイダー）を通じた SSO で一元管理され、管理者がコラボレーションと権限を制御します。",
+    "explanation": "Enterprise Managed Users（EMU）では、企業の ID プロバイダー（IdP）がアカウントを管理します。SSO はサインイン時の本人確認を担い、SCIM はアカウントの作成・更新・無効化を担います。マネージドユーザーは企業外のリポジトリでの共同作業に制限があります。",
     "references": [
       {
         "title": "Enterprise Managed Users について",
         "url": "https://docs.github.com/ja/enterprise-cloud@latest/admin/identity-and-access-management/understanding-iam-for-enterprises/about-enterprise-managed-users",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["emu", "enterprise", "security"],
-    "updatedAt": "2026-07-13"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D6-004",
@@ -582,22 +582,22 @@
     "question": "secret scanning の push protection が有効な場合の動作として正しいものはどれですか？",
     "choices": [
       { "id": "A", "text": "シークレットが検出されてもpushはブロックされず、後からアラートで通知される" },
-      { "id": "B", "text": "シークレットが含まれるコミットのpushをブロックし、開発者に警告し修正または正当な理由によるバイパスを選択させる" },
+      { "id": "B", "text": "対象のシークレットを含む push をブロックし、修正を促す。例外の扱いはリポジトリの設定に従う" },
       { "id": "C", "text": "push protectionはパブリックリポジトリにのみ適用され、プライベートリポジトリでは動作しない" },
       { "id": "D", "text": "push protectionが有効なリポジトリへのpushにはOrganizationオーナーの承認が必要になる" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "Secret scanning の push protection は、サポート対象のシークレットが検出された場合に、リポジトリへ取り込まれる前の push をブロックし、開発者に検出内容を警告します。開発者はシークレットを削除して再度 push するか、必要に応じて理由を入力してバイパス（Push anyway）を選択できます。したがってBが正解です。Aはブロックしないとするため誤り、Cはパブリックのみとする誤り（プライベート/内部リポジトリでもGitHub Advanced Securityで有効化可能）、Dのような承認フローはありません。",
+    "explanation": "プッシュ保護は、対象のシークレットを検出するとリポジトリに取り込む前に push を止めます。まず該当するコミットからシークレットを取り除きます。誤検知などで例外が必要な場合、設定によっては指定された担当者の承認が必要です。すべての push に Organization オーナーの承認が必要なわけではありません。",
     "references": [
       {
         "title": "プッシュ保護について",
         "url": "https://docs.github.com/ja/code-security/secret-scanning/introduction/about-push-protection",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["secret-scanning", "push-protection", "secrets"],
-    "updatedAt": "2026-06-02"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D6-026",
@@ -724,17 +724,17 @@
       { "id": "D", "text": "特定のユーザーがどのファイルを閲覧できるかをパスで制御する" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "Ruleset や branch protection は重要なブランチ・タグへの PR レビュー必須・ステータスチェック必須・強制プッシュ禁止などのルールを適用します。レビューの自動リクエストは CODEOWNERS が担い（B）、ファイルレベルのアクセス制御は GitHub では直接サポートされていません（D）。",
+    "explanation": "たとえば main へのマージにレビューやステータスチェックを必須にするには、ブランチ保護やブランチのルールセットを使います。リリース用のタグを削除できないようにするには、タグを対象にしたルールセットを使います。CODEOWNERS によるレビュー依頼と、承認を必須にする設定は別です。",
     "references": [
       {
         "title": "ルールセットについて",
         "url": "https://docs.github.com/ja/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["rulesets", "branch-protection", "repository-security"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D6-031",
@@ -749,13 +749,13 @@
       { "id": "D", "text": "GitHub のプライバシーステートメントは個人データの取り扱いとは無関係である" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "リポジトリ可視性は誰がリポジトリを閲覧できるかを決めます。また、GitHub のプライバシーステートメントはサービス利用時の個人データの取り扱いを説明しています。公開範囲とデータ保護の基本を区別して理解します。",
+    "explanation": "Public は誰でも閲覧できます。Private の閲覧にはアクセス権が必要です。Internal は同じ Enterprise のメンバーなら、リポジトリを所有する Organization に所属していなくても読み取れます。Enterprise 外のコラボレーターには、この読み取り権限は付与されません。",
     "references": [
       {
-        "title": "リポジトリの可視性を設定する",
-        "url": "https://docs.github.com/ja/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility",
+        "title": "リポジトリについて",
+        "url": "https://docs.github.com/ja/enterprise-cloud@latest/repositories/creating-and-managing-repositories/about-repositories",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       },
       {
         "title": "GitHub の一般プライバシー ステートメント",
@@ -765,7 +765,7 @@
       }
     ],
     "tags": ["repository-visibility", "privacy", "data-protection"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D6-032",

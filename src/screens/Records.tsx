@@ -20,6 +20,7 @@ interface RecordsProps {
 }
 
 interface DetailProps extends RecordsProps {
+  active?: boolean
   detail: Detail
   back: () => void
   close: () => void
@@ -149,10 +150,10 @@ export function Records({ progress, now, open }: RecordsProps) {
   </section>
 }
 
-function QuestionRow({ q, open, before, after }: {
-  q: Question; open: RecordsProps['open']; before?: ReactNode; after?: ReactNode
+function QuestionRow({ q, open, before, after, rowKey = q.id }: {
+  q: Question; rowKey?: string; open: (detail: Detail, rowKey: string) => void; before?: ReactNode; after?: ReactNode
 }) {
-  return <button className="rec-row rec-question" onClick={() => open({ kind: 'question', id: q.id })}>
+  return <button className="rec-row rec-question" data-row={rowKey} onClick={() => open({ kind: 'question', id: q.id }, rowKey)}>
     <span className="rec-row-text">
       {before}
       <span className="rec-preview">{q.caseStudy?.situation ?? q.prompt}</span>
@@ -203,7 +204,7 @@ function AnswerList({ progress, open }: Pick<RecordsProps, 'progress' | 'open'>)
   }))).sort((a, b) => b.answer.date - a.answer.date || a.key.localeCompare(b.key))
   return <div className="rec-entries">
     {!entries.length && <p className="rec-muted rec-empty">日時のある回答記録はまだありません。</p>}
-    {entries.map(({ key, q, answer }) => <QuestionRow key={key} q={q} open={open}
+    {entries.map(({ key, q, answer }) => <QuestionRow key={key} rowKey={key} q={q} open={open}
       before={<span className="rec-caption">{dateTime(answer.date, false)}</span>}
       after={<span className={answer.isCorrect ? 'rec-answer' : 'rec-answer rec-review'}>{insightLabel(answer)}</span>} />)}
   </div>
@@ -252,7 +253,10 @@ function Attempt({ q, answer }: { q: Question; answer: Answer }) {
     <p className={'rec-state' + (answer.isCorrect && answer.confidence === 'sure' ? '' : ' rec-review')}>
       <Mark type={answer.isCorrect ? 'correct' : 'incorrect'} />{insightLabel(answer)}
     </p>
-    <p className="rec-muted">{answer.choices.map(i => q.choices[i]).join('、')}</p>
+    <details className="rec-past-choice">
+      <summary>選んだ回答</summary>
+      <p>{answer.choices.map(i => q.choices[i]).join('、')}</p>
+    </details>
   </div>
 }
 
@@ -282,23 +286,33 @@ function QuestionHistory({ q, progress, now }: Pick<RecordsProps, 'progress' | '
     {!attempts.length && <p className="rec-muted">
       {state === 'unseen' ? 'まだ回答していません。' : '以前の回答には詳しい履歴がありません。'}
     </p>}
-    {attempts.slice().reverse().map((answer, i) => <Attempt key={i} q={q} answer={answer} />)}
+    {attempts.slice().reverse().map((answer, i) => <Attempt key={attempts.length - 1 - i} q={q} answer={answer} />)}
   </div>
 }
 
-export function RecordDetail({ detail, progress, now, open, back, close, practice }: DetailProps) {
+export function RecordDetail({ active = true, detail, progress, now, open, back, close, practice }: DetailProps) {
   const [filter, setFilter] = useState<State | null>(null)
   const question = detail.kind === 'question' ? byId.get(detail.id) : null
   const title = useRef<HTMLHeadingElement>(null)
   const body = useRef<HTMLDivElement>(null)
   const listScroll = useRef(0)
+  const origin = useRef<string | undefined>(undefined)
 
   useLayoutEffect(() => {
-    if (body.current) body.current.scrollTop = detail.kind === 'question' ? 0 : listScroll.current
-    title.current?.focus({ preventScroll: true })
-  }, [detail.kind])
+    if (!active || !body.current) return
+    body.current.scrollTop = detail.kind === 'question' ? 0 : listScroll.current
+    const row = detail.kind !== 'question' && origin.current
+      ? Array.from(body.current.querySelectorAll<HTMLButtonElement>('[data-row]'))
+          .find(item => item.dataset.row === origin.current)
+      : undefined
+    if (row) {
+      row.focus({ preventScroll: true })
+      row.scrollIntoView?.({ block: 'nearest' })
+    } else title.current?.focus({ preventScroll: true })
+  }, [detail.kind, active])
 
-  function showQuestion(target: Detail) {
+  function showQuestion(target: Detail, rowKey?: string) {
+    origin.current = rowKey
     listScroll.current = body.current?.scrollTop ?? 0
     open(target)
   }
@@ -306,7 +320,7 @@ export function RecordDetail({ detail, progress, now, open, back, close, practic
   return <div className="rec rec-curtain" onClick={e => { if (e.target === e.currentTarget) close() }}>
     <section className="rec-sheet" role="dialog" aria-modal="true" aria-labelledby="record-title">
       <div className="rec-header">
-        {detail.kind === 'question' && <button aria-label="戻る" onClick={back}><Chevron /></button>}
+        {detail.kind === 'question' && <button onClick={back}><Chevron />一覧へ</button>}
         <h1 ref={title} id="record-title" tabIndex={-1}>{titles[detail.kind]}</h1>
         <button onClick={close}>閉じる</button>
       </div>

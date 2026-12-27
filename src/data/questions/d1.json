@@ -179,7 +179,7 @@
     "domainId": "D1",
     "questionType": "single-choice",
     "difficulty": "basic",
-    "question": "GitHub のアカウント・プランの種類として正しい組み合わせはどれですか？",
+    "question": "GitHub のアカウントの種類として正しい組み合わせはどれですか？",
     "choices": [
       { "id": "A", "text": "Personal（個人）・Organization（組織）・Enterprise（企業）" },
       { "id": "B", "text": "Free・Basic・Premium" },
@@ -187,17 +187,17 @@
       { "id": "D", "text": "Standard・Pro・Ultimate" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "GitHub のアカウントには Personal（個人ユーザーアカウント）・Organization（チームや企業が複数リポジトリを管理するアカウント）・Enterprise（複数の Organization を一元管理するアカウント）の3種類があります。それぞれ目的と管理範囲が異なります。",
+    "explanation": "個人で使うのが Personal、チームでリポジトリや権限を管理するのが Organization、複数の Organization のポリシーをまとめて管理するのが Enterprise です。Free や Pro は利用できる機能を決めるプランの名前です。",
     "references": [
       {
         "title": "GitHub アカウントの種類",
         "url": "https://docs.github.com/ja/get-started/learning-about-github/types-of-github-accounts",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["github", "account", "organization", "enterprise"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D1-008",
@@ -335,7 +335,7 @@
     "domainId": "D1",
     "questionType": "single-choice",
     "difficulty": "standard",
-    "question": "Markdownで見出しレベル2（H2）を記述する正しい構文はどれですか？",
+    "question": "Markdown の記号を使ってレベル2の見出し（H2）を書く構文はどれですか？",
     "choices": [
       { "id": "A", "text": "## 見出し" },
       { "id": "B", "text": "** 見出し **" },
@@ -343,17 +343,17 @@
       { "id": "D", "text": "<h2>見出し</h2>" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "GitHub Flavored Markdown (GFM) では、H2 見出しは ATX 形式の「## 見出し」で記述します。これが Markdown の見出し構文です。D の「<h2>見出し</h2>」は HTML 要素であり、GitHub 上でレンダリングされる場合はありますが、Markdown の見出し構文ではありません。B は太字の構文であり見出しではなく、C の「== 見出し ==」も GFM では見出し構文として認識されません。",
+    "explanation": "行頭の # の数が見出しのレベルを表します。レベル2なら ## の後に半角スペースを入れて「## 見出し」と書きます。B は ** の内側に空白があるため、太字にもなりません。太字にするなら「**見出し**」です。C のように = で前後を囲んでも見出しにはならず、D は HTML タグです。",
     "references": [
       {
         "title": "基本的な書き込みと書式設定の構文",
         "url": "https://docs.github.com/ja/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["markdown"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D1-014",
@@ -593,24 +593,24 @@
       { "id": "D", "text": "GitHubのプランをTeam以上に変更する必要がある" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "正解は「まず追跡を解除し、そのうえで無視ルールを追加する」です。既に追跡されているファイルは.gitignoreだけでは追跡解除されません。他の選択肢は、別のGit/GitHub機能や該当しない操作を述べているため誤りです。",
+    "explanation": "すでに追跡しているファイルには .gitignore のルールだけでは効きません。たとえば git rm --cached local.log で手元のファイルを残して追跡対象から外し、.gitignore に local.log を追加します。追跡の解除と .gitignore の変更をコミットすると、以後の変更が無視されます。過去のコミットにはファイルが残ります。",
     "references": [
       {
         "title": "ファイルを無視する",
         "url": "https://docs.github.com/ja/get-started/git-basics/ignoring-files",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["gitignore", "tracking"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D1-025",
     "domainId": "D1",
     "questionType": "multiple-choice",
     "difficulty": "exam",
-    "question": "git status で確認できる状態として正しいものをすべて選んでください。",
+    "question": "git status で、ステージ済みの変更、未ステージの編集、新規の未追跡ファイルに対応する用語を3つ選んでください。",
     "choices": [
       { "id": "A", "text": "uncommitted" },
       { "id": "B", "text": "committed" },
@@ -620,17 +620,17 @@
       { "id": "F", "text": "untracked" }
     ],
     "correctChoiceIds": ["C", "E", "F"],
-    "explanation": "git status では「staged（Changes to be committed）」「modified（Changes not staged for commit）」「untracked（Untracked files）」の3つが直接表示されます。uncommitted は Git の公式用語ではなく（A）、committed は git log で確認します（B）。tracked は概念として存在しますが status の出力ラベルとしては使われません（D）。",
+    "explanation": "git status では、次のコミットに含まれる変更（staged）、編集後にまだステージしていない変更（modified）、新しく作成した未追跡ファイル（untracked）を区別できます。tracked は追跡中のファイル全体を指し、変更のないファイルも含みます。uncommitted は未コミットの変更の総称で、committed はすでに履歴に記録された状態です。",
     "references": [
       {
         "title": "変更内容のリポジトリへの記録",
         "url": "https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E5%9F%BA%E6%9C%AC-%E5%A4%89%E6%9B%B4%E5%86%85%E5%AE%B9%E3%81%AE%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E3%81%B8%E3%81%AE%E8%A8%98%E9%8C%B2",
         "source": "Git Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["git", "status", "working-tree"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D1-026",
@@ -670,17 +670,17 @@
       { "id": "D", "text": "git push" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "正解は「git diff」です。git diffはバージョン間や作業中の変更点の比較に使います。他の選択肢は、別のGit/GitHub機能や該当しない操作を述べているため誤りです。",
+    "explanation": "git diff は作業ツリーとステージングエリアを比較します。git add した後に次のコミットに入る変更を確認するには、git diff --staged でステージングエリアと直近のコミットを比較します。",
     "references": [
       {
-        "title": "Git について",
-        "url": "https://docs.github.com/ja/get-started/using-git/about-git",
+        "title": "git-diff",
+        "url": "https://git-scm.com/docs/git-diff",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["git", "diff"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D1-028",
@@ -970,17 +970,17 @@
       { "id": "D", "text": "mainへのマージ後は必ず別のリリースブランチを切ってからデプロイする" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "正解は「マージ後の変更をユーザーが利用できる環境へ反映する段階である」です。GitHub Flowではレビューとマージ後に変更をデプロイして利用可能にします。他の選択肢は、別のGit/GitHub機能や該当しない操作を述べているため誤りです。",
+    "explanation": "GitHub Flow では作業ブランチで変更し、レビューやテストを経て main にマージします。main をいつでもデプロイできる状態に保つのがポイントです。リリースタグや別のリリースブランチは必須ではありません。実際にデプロイするタイミングや自動化の有無はチームの運用によります。",
     "references": [
       {
         "title": "GitHub フロー",
         "url": "https://docs.github.com/ja/get-started/using-github/github-flow",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["github-flow", "deployment"],
-    "updatedAt": "2026-06-02"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D1-041",

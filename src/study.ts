@@ -137,26 +137,49 @@ export function countsFor(progress: Progress, bank: Question[]): Record<State, n
   return counts
 }
 
-export function reviewQuestions(progress: Progress, now: number, pool: Question[] = questions): Question[] {
-  // Preserve bank order among items with the same priority.
+function orderedReview(
+  pool: Question[], answerFor: (id: string) => Answer | undefined, home?: { progress: Progress; now: number },
+): Question[] {
+  // Preserve the supplied order within each priority.
   const confidentErrors: Question[] = []
-  const uncertainCorrect: Question[] = []
   const otherErrors: Question[] = []
+  const uncertainCorrect: Question[] = []
   const due: Question[] = []
   for (const q of pool) {
-    const { state, next } = retention(progress, q.id)
-    if (state === 'needsReview') {
-      const attempts = progress.attempts[q.id]
-      const last = attempts?.[attempts.length - 1]
-      if (last?.confidence === 'sure') confidentErrors.push(q)
-      else if (last?.isCorrect) uncertainCorrect.push(q)
+    const answer = answerFor(q.id)
+    if (!answer) {
+      // Old records have neither a confidence rating nor a date.
+      const prior = home?.progress.legacy[q.id]
+      if (prior === false) otherErrors.push(q)
+      if (prior === true) due.push(q)
+    } else if (!answer.isCorrect) {
+      if (answer.confidence === 'sure') confidentErrors.push(q)
       else otherErrors.push(q)
-    } else if (state === 'learning' && (next === null || now >= next)) {
-      // Old records without a confidence rating need a fresh baseline.
-      due.push(q)
+    } else if (answer.confidence === 'unsure') {
+      uncertainCorrect.push(q)
+    } else if (home) {
+      const next = nextConfirmation(home.progress, q.id)
+      if (next !== null && home.now >= next) due.push(q)
     }
   }
-  return [...confidentErrors, ...uncertainCorrect, ...otherErrors, ...due]
+  return [...confidentErrors, ...otherErrors, ...uncertainCorrect, ...due]
+}
+
+export function reviewQuestions(progress: Progress, now: number, pool: Question[] = questions): Question[] {
+  return orderedReview(pool, id => {
+    const attempts = progress.attempts[id]
+    return attempts?.[attempts.length - 1]
+  }, { progress, now })
+}
+
+export type ReviewScope = 'mistakes' | 'all'
+
+// A paused exam may span several days and overlap with other exercises.
+export function sessionReview(session: Session, pool: Question[]) {
+  const answers = new Map(session.answers.map(a => [a.id, a]))
+  const review = orderedReview(pool, id => answers.get(id))
+  const mistakes = review.filter(q => !answers.get(q.id)!.isCorrect)
+  return { answers, review, mistakes }
 }
 
 // One observation per question for the all-time Web breakdown, as distinct

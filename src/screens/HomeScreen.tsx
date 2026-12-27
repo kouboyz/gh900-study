@@ -10,7 +10,7 @@ import './home.css'
 type Study = {
   progress: Progress
   now: number
-  start: (title: string, pool: Question[]) => void
+  start: (title: string, pool: Question[], mode?: 'review') => void
   open: (detail: Detail) => void
 }
 type HomeProps = Study & {
@@ -58,6 +58,9 @@ function Dashboard({ progress, now, start, open, select, resume, mockExam, exam 
           </span>
           <span className="action-label">回答履歴<Chevron /></span>
         </span>
+        {counts.learning > 0 && !counts.confirmedLater && (
+          <span className="secondary retention-hint">自信を持って正解し、24時間以上空けてもう一度自信を持って正解すると「定着を確認」になります。</span>
+        )}
       </button>
       <section className="exam-section" aria-labelledby="exam-heading">
         <h2 id="exam-heading">模擬試験</h2>
@@ -71,7 +74,7 @@ function Dashboard({ progress, now, start, open, select, resume, mockExam, exam 
         </button>
         <div className="study-links">
           {review.length > 0 && (
-            <button className="action-label" onClick={() => start('復習', review)}>
+            <button className="action-label" onClick={() => start('復習', review, 'review')}>
               {review.length}問を復習する<Chevron />
             </button>
           )}
@@ -126,7 +129,7 @@ function Domains({ progress, start }: HomeProps) {
           const counts = countsFor(progress, group)
           return (
             <button key={domain} onClick={() => start(domain, group)}
-              aria-label={`${domain}、${group.length}問、定着を確認${counts.confirmedLater}問、要復習${counts.needsReview}問`}>
+              aria-label={`${domainTitle(domain)}、${group.length}問、定着を確認${counts.confirmedLater}問、要復習${counts.needsReview}問`}>
               <span>{domainTitle(domain)}{counts.needsReview > 0 && <small>復習 {counts.needsReview}</small>}</span>
               <span className="secondary">{counts.confirmedLater} / {group.length}</span><Chevron />
             </button>

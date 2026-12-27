@@ -218,17 +218,17 @@
       { "id": "D", "text": "Fork したリポジトリは上流と自動同期されるため手動操作は不要" }
     ],
     "correctChoiceIds": ["B"],
-    "explanation": "GitHub の Web UI にある「Sync fork」ボタンをクリックするか、ローカルで上流リモートを追加して `git fetch upstream → git merge upstream/main` を実行することで Fork を上流と同期できます。OSS に継続貢献する際は定期的な同期が重要です。",
+    "explanation": "GitHub 上では「Sync fork」から上流の変更を取り込めます。Git を使う場合、上流を upstream、自分の Fork を origin とし、手元の main で git fetch upstream、git merge upstream/main の順に実行します。この時点で更新されたのは手元の main です。git push origin main で GitHub 上の自分の Fork にも反映します。",
     "references": [
       {
         "title": "フォークを同期する",
         "url": "https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["fork", "sync"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D7-011",
@@ -460,7 +460,7 @@
     "domainId": "D7",
     "questionType": "single-choice",
     "difficulty": "basic",
-    "question": "GitHub Education や GitHub Foundations の学習リソースの説明として最も適切なものはどれですか？",
+    "question": "GitHub Education と GitHub Foundations の学習リソースを含む、学習者向けの支援全体の目的を説明しているのはどれですか？",
     "choices": [
       { "id": "A", "text": "GitHub Skills はハンズオン形式で実際のリポジトリを操作しながら GitHub を学ぶ公式学習サービス" },
       { "id": "B", "text": "GitHub Docs は GitHub の機能・操作方法を解説する公式ドキュメント" },
@@ -468,13 +468,13 @@
       { "id": "D", "text": "学生や学習者が GitHub の機能を学び、開発者ツールや学習コンテンツにアクセスするための支援を提供する" }
     ],
     "correctChoiceIds": ["D"],
-    "explanation": "GitHub Education は学生・教育者向けに開発者ツールや学習コンテンツへのアクセス支援を提供します。GitHub Skills（A）・GitHub Docs（B）・Microsoft Learn（C）はいずれも正しい説明ですが、「GitHub Education や GitHub Foundations の学習リソース全体」の説明として最も包括的なのは D です。",
+    "explanation": "GitHub Education は学生の開発者ツールへのアクセスを支援します。GitHub Skills は実践練習、GitHub Docs は機能の調査、Microsoft Learn は体系的な学習に役立ちます。A〜C は個々のサービスの説明で、D がこれらの支援全体を説明しています。",
     "references": [
       {
         "title": "学生向け GitHub Education",
         "url": "https://docs.github.com/ja/education/explore-the-benefits-of-teaching-and-learning-with-github-education/github-education-for-students",
         "source": "GitHub Docs",
-        "checkedAt": "2026-05-31"
+        "checkedAt": "2026-12-27"
       },
       {
         "title": "GitHub 基礎 第1部・全2部",
@@ -484,7 +484,7 @@
       }
     ],
     "tags": ["education", "learning", "github-foundations"],
-    "updatedAt": "2026-05-31"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D7-021",
@@ -547,25 +547,25 @@
     "domainId": "D7",
     "questionType": "single-choice",
     "difficulty": "standard",
-    "question": "InnerSource プログラムの公開から 3 か月が経ちました。次のうち、プログラムがうまく機能し改善されていることを示すメトリクスはどれですか？",
+    "question": "InnerSource の導入から3か月後、リポジトリを担当するチーム以外にも社内の開発参加が広がったことを最も直接的に示す指標はどれですか？",
     "choices": [
-      { "id": "A", "text": "ソフトウェアのバグに対処するプルリクエストの大幅な増加" },
+      { "id": "A", "text": "社内のほかのチームから届いたバグ修正の Pull Request の増加" },
       { "id": "B", "text": "再現できないとしてすぐにクローズされるバグレポートの増加" },
       { "id": "C", "text": "新しいイシューの継続的な減少" },
       { "id": "D", "text": "イシューが open になっている平均時間の増加" }
     ],
     "correctChoiceIds": ["A"],
-    "explanation": "バグ修正のプルリクエストが増えることは、より多くのコントリビューターがプログラムに参加してソフトウェア品質の向上に貢献していることを示します。ただし単一のメトリクスだけで判断しないよう注意が必要です。",
+    "explanation": "InnerSource では、社内でオープンソースの開発手法を使い、担当チームの枠を越えて協力します。他チームからの修正提案が増えると、参加の広がりを確認できます。Issue の件数や対応時間だけでは、どのチームが参加したか分かりません。",
     "references": [
       {
-        "title": "InnerSource について",
-        "url": "https://docs.github.com/ja/get-started/exploring-projects-on-github/contributing-to-a-project",
+        "title": "リポジトリについて",
+        "url": "https://docs.github.com/ja/enterprise-cloud@latest/repositories/creating-and-managing-repositories/about-repositories",
         "source": "GitHub Docs",
-        "checkedAt": "2026-07-13"
+        "checkedAt": "2026-12-27"
       }
     ],
     "tags": ["innersource", "metrics"],
-    "updatedAt": "2026-07-13"
+    "updatedAt": "2026-12-27"
   },
   {
     "id": "D7-024",

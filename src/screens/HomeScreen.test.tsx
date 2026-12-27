@@ -50,7 +50,7 @@ describe('タブと演習の開始', () => {
     render(<HomeScreen {...p} progress={progress} now={day} />)
     expect(screen.getByRole('button', { name: '模擬試験を始める' })).toHaveClass('primary')
     fireEvent.click(screen.getByRole('button', { name: '3問を復習する' }))
-    expect(p.start).toHaveBeenCalledWith('復習', [c,b,a])
+    expect(p.start).toHaveBeenCalledWith('復習', [c,b,a], 'review')
   })
 
   it('ケースで学ぶからテーマを選んで3ケースを開始する', () => {
@@ -67,6 +67,9 @@ describe('タブと演習の開始', () => {
   it('分野別に模擬試験を重複表示せず、全問・選択分野を開始し、キーとスワイプでタブを切り替える', () => {
     const p = props()
     render(<HomeScreen {...p} tab={1} />)
+    for (const name of ['チームでの共同作業', 'セキュリティと管理']) {
+      expect(screen.getByRole('button', { name: new RegExp('^' + name) })).toHaveTextContent(name)
+    }
     fireEvent.click(screen.getByRole('button', { name: '全問演習' }))
     expect(p.start).toHaveBeenCalledWith('すべての問題', questions)
     fireEvent.click(screen.getByRole('button', { name: /GitとGitHubの基礎/ }))

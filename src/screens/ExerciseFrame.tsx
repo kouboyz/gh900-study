@@ -3,15 +3,21 @@ import './quiz.css'
 
 type Props = {
   title: string
+  focusTitle?: boolean
   closeLabel: string
   onClose: () => void
   children: ReactNode
   controls: ReactNode
 }
 
-export function ExerciseFrame({ title, closeLabel, onClose, children, controls }: Props) {
+export function ExerciseFrame({ title, focusTitle = true, closeLabel, onClose, children, controls }: Props) {
   const heading = useRef<HTMLHeadingElement>(null)
-  useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }) }, [title])
+  useLayoutEffect(() => {
+    if (!focusTitle) return
+    // In short landscape views the whole page scrolls, including the header.
+    if (window.scrollY) window.scrollTo(0, 0)
+    heading.current?.focus({ preventScroll: true })
+  }, [title, focusTitle])
 
   return (
     <main className="exercise">
