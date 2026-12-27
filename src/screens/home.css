@@ -2,6 +2,8 @@
   --inset: 24px;
   --header-height: calc(var(--safe-top) + 97px);
   --row-height: 44px;
+  display: flex;
+  flex-direction: column;
   max-width: 604px;
   min-height: 100svh;
   margin-inline: auto;
@@ -46,14 +48,21 @@
   transition: transform .22s ease-in-out;
 }
 .study-tabs button:focus-visible, #study-panel:focus-visible { outline-offset: -2px; }
-#study-panel { animation: study-in .18s ease-out; }
+#study-panel { flex: 1; display: flex; flex-direction: column; animation: study-in .18s ease-out; }
 @keyframes study-in { from { opacity: .5; } }
-.record-tab { margin-inline: var(--inset); padding-bottom: var(--safe-bottom); }
+.study-footer {
+  text-align: center;
+  font-size: .8125rem;
+  color: var(--muted);
+  padding-bottom: calc(6px + var(--safe-bottom));
+}
+.study-footer a { min-height: var(--row-height); color: var(--link-text); }
+.record-tab { margin-inline: var(--inset); }
 .dashboard {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 22px var(--inset) calc(20px + var(--safe-bottom));
-  min-height: min(calc(100svh - var(--header-height)), 850px);
+  padding: 22px var(--inset) 8px;
 }
 .retention-overview {
   display: flex;
@@ -113,7 +122,7 @@
 .last-result time { color: var(--muted); margin-left: 8px; font-size: .75rem; }
 .last-result > svg, .domain-list svg { color: var(--subtle); }
 .resume-study + .last-result { margin-top: 8px; border-top: 1px solid var(--line); }
-.domain-screen { padding: 16px var(--inset) calc(8px + var(--safe-bottom)); }
+.domain-screen { padding: 16px var(--inset) 8px; }
 .domain-connections { height: clamp(110px, calc((100svh - var(--header-height)) * .2), 150px); width: 100%; margin-bottom: 12px; }
 .domain-total, .domain-list button {
   display: flex;
@@ -151,13 +160,13 @@
   .study-heading h1 { font-size: 1.75rem; }
   .study-heading button { margin-right: -10px; }
   .study-tabs button { min-height: 52px; font-size: 1rem; }
+  #study-panel { display: block; }
   .dashboard, .domain-screen {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(56px, 9vw, 104px);
     padding: clamp(36px, 7vh, 80px) 0;
     align-items: start;
-    min-height: 0;
   }
   .retention-overview { grid-row: span 2; margin: 0; padding: 0; border: 0; gap: 24px; }
   .overview-metric { align-items: center; }
