@@ -44,4 +44,32 @@ describe('学習の定着を表す枝', () => {
     rerender(<DomainConnections progress={progress} />)
     expect(container.querySelector('.branch-leaf')).toBeNull()
   })
+
+  it.each([
+    ['ホーム', KnowledgeBranch],
+    ['分野別', DomainConnections],
+  ] as const)('%sでは全体の定着率が108/156を超えると定着した線だけに色味を残す', (_, Artwork) => {
+    const boundary = Math.floor(questions.length * 108 / 156)
+    const before = questions.slice(0, boundary).reduce(confirm, emptyProgress())
+    const { container, rerender } = render(<Artwork progress={before} />)
+    const tinted = 'path.confirmedLater[stroke^="url(#"]'
+    expect(container.querySelector('path.confirmedLater')).toBeInTheDocument()
+    expect(container.querySelector(tinted)).toBeNull()
+
+    const after = confirm(before, questions[boundary])
+    const [a, b] = questions.slice(boundary + 1)
+    const mixed = addAnswer(addAnswer(after, correct(a, 0)), { ...correct(b, 0), confidence: 'unsure' })
+    rerender(<Artwork progress={mixed} />)
+    expect(container.querySelector(tinted)).toBeInTheDocument()
+    expect(container.querySelector('path.learning')).toHaveAttribute('stroke', 'var(--learning)')
+    expect(container.querySelector('path.needsReview')).toHaveAttribute('stroke', 'var(--needsReview)')
+
+    const complete = questions.slice(boundary + 1).reduce(confirm, after)
+    rerender(<Artwork progress={complete} />)
+    expect(container.querySelector('.learning, .needsReview')).toBeNull()
+    const paths = container.querySelectorAll(tinted)
+    expect(paths.length).toBeGreaterThan(0)
+    const gradients = Array.from(container.querySelectorAll('linearGradient'), g => `url(#${g.id})`)
+    for (const path of paths) expect(gradients).toContain(path.getAttribute('stroke'))
+  })
 })
