@@ -47,7 +47,7 @@ it('requires a choice and confidence, then shows the case rationale and next cha
   expect(props.onNext).toHaveBeenCalledTimes(1)
 })
 
-it('解説を再開したときも正誤の見出しに移動し、正解の選択肢を一度だけ表示する', () => {
+it('解説を再開したときも正誤の見出しにフォーカスし、正解の選択肢を一度だけ表示する', () => {
   const answer = makeAnswer(single, [single.answer], 'sure', 1)
   render(<QuizScreen {...initialProps([single])} answers={[answer]} progress={addAnswer(progress, answer)} />)
   expect(screen.getByRole('heading', { name: /正解です/ })).toHaveFocus()
@@ -55,7 +55,7 @@ it('解説を再開したときも正誤の見出しに移動し、正解の選�
   expect(screen.getByText(single.explanation)).toBeVisible()
 })
 
-it('ページ全体をスクロールする横向き表示でも、次の問題を先頭から表示する', () => {
+it('ページ全体をスクロールする横向き表示でも、解説と次の問題を先頭から表示する', () => {
   const props = initialProps(cases)
   const answer = makeAnswer(first, [first.answer], 'sure', 1)
   const scrollTo = vi.fn()
@@ -63,7 +63,9 @@ it('ページ全体をスクロールする横向き表示でも、次の問題�
   vi.stubGlobal('scrollTo', scrollTo)
   try {
     const { rerender } = render(<QuizScreen {...props} answers={[answer]} />)
-    expect(scrollTo).not.toHaveBeenCalled()
+    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    expect(screen.getByRole('heading', { name: /正解です/ })).toHaveFocus()
+    scrollTo.mockClear()
     rerender(<QuizScreen {...props} key={1} index={1} answers={[answer]} />)
     expect(scrollTo).toHaveBeenCalledWith(0, 0)
     expect(screen.getByRole('heading', { name: 'ケース 2 / 3' })).toHaveFocus()
@@ -212,22 +214,36 @@ it('模試の目標正答率を示し、開いた復習項目に設問を重複�
 })
 
 it.each([
-  { top: -240, bottom: 300, scroll: true },
-  { top: 160, bottom: 1200, scroll: true },
-  { top: 160, bottom: 500, scroll: false },
-])('正誤と解説が見えるときだけ元のスクロール位置を保つ ($top, $bottom)', ({ top, bottom, scroll }) => {
+  { resume: false, bottom: 500 },
+  { resume: false, bottom: 1200 },
+  { resume: true, bottom: 500 },
+  { resume: true, bottom: 1200 },
+])('解説の長さにかかわらず問題文から表示する（再開=$resume、末尾=$bottom）', ({ resume, bottom }) => {
+  const props = initialProps([single])
+  const answer = makeAnswer(single, [single.answer], 'sure', 1)
   const rect = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
     if (this.matches('.exercise-scroll')) return new DOMRect(0, 0, 360, 600)
     if (this.matches('.quiz-insight')) return new DOMRect(0, bottom - 60, 360, 60)
-    return new DOMRect(0, top, 360, 40)
+    return new DOMRect(0, 160, 360, 40)
   })
   const original = HTMLElement.prototype.scrollIntoView
   const scrollIntoView = vi.fn()
   HTMLElement.prototype.scrollIntoView = scrollIntoView
   try {
-    const answer = makeAnswer(single, [single.answer], 'sure', 1)
-    render(<QuizScreen {...initialProps([single])} answers={[answer]} />)
-    expect(scrollIntoView).toHaveBeenCalledTimes(scroll ? 1 : 0)
+    const feedback = <QuizScreen {...props} answers={[answer]} />
+    if (resume) {
+      render(feedback)
+    } else {
+      const { rerender } = render(<QuizScreen {...props} />)
+      screen.getByRole('region', { name: '問題文と選択肢' }).scrollTop = 300
+      rerender(feedback)
+    }
+    const region = screen.getByRole('region', { name: '回答と解説' })
+    const verdict = within(region).getByRole('heading', { name: /正解です/ })
+    expect(within(region).getByText(single.prompt)).toAppearBefore(verdict)
+    expect(region.scrollTop).toBe(0)
+    expect(verdict).toHaveFocus()
+    expect(scrollIntoView).not.toHaveBeenCalled()
   } finally {
     rect.mockRestore()
     HTMLElement.prototype.scrollIntoView = original
