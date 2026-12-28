@@ -171,7 +171,7 @@ export function HomeScreen(props: HomeProps) {
     <div className="study" onTouchStart={touchStart} onTouchEnd={touchEnd} onTouchCancel={() => { start.current = null }}>
       <header className="study-header">
         <div className="study-heading">
-          <h1>学習</h1>
+          <h1>GH-900 <span>Study</span></h1>
           <button onClick={() => setAbout(true)} aria-label="このアプリについて" aria-haspopup="dialog">
             <svg viewBox="0 0 24 24" width="23" height="23" fill="none" aria-hidden="true">
               <circle cx="12" cy="12" r="9.6" stroke="currentColor" strokeWidth="1.8" />

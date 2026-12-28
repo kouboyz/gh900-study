@@ -12,6 +12,11 @@ describe('タブと演習の開始', () => {
     tab: 0, progress: emptyProgress(), now: 0, start: vi.fn(), open: vi.fn(), mockExam: vi.fn(), select: vi.fn(),
   })
 
+  it.each([0, 1, 2])('タブ %i の見出しにアプリ名を表示する', tab => {
+    render(<HomeScreen {...props()} tab={tab} />)
+    expect(screen.getByRole('heading', { level: 1, name: 'GH-900 Study' })).toBeVisible()
+  })
+
   it.each([0, 1, 2])('タブ %i のフッターに著作権を表示し、作者の個人サイトを別タブで開く', tab => {
     render(<HomeScreen {...props()} tab={tab} />)
     const footer = screen.getByRole('contentinfo')

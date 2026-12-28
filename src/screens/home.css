@@ -21,7 +21,24 @@
   align-items: center;
   justify-content: space-between;
 }
-.study-heading h1 { font-size: 1.375rem; font-weight: 700; }
+.study-heading h1 {
+  display: flex;
+  align-items: center;
+  gap: .24em;
+  color: var(--confirmedLater);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.study-heading h1::before {
+  content: "";
+  margin-right: .2em;
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 22%;
+  background: url('/icon-192.png') center / contain no-repeat;
+}
+.study-heading h1 span { color: var(--learning); font-weight: 500; }
 .study-heading button {
   display: grid;
   place-items: center;
