@@ -84,7 +84,7 @@ export function QuizScreen({ questions, index, answers, progress, warning, prese
       onClose={() => exitDialog.current?.showModal()}
       controls={controls}
     >
-      <div className={answer ? 'exercise-scroll feedback-scroll' : 'exercise-scroll'} role="region"
+      <div className="exercise-scroll" role="region"
         aria-label={answer ? '回答と解説' : '問題文と選択肢'} tabIndex={0} key={answer ? 'feedback' : 'question'}>
         <div className="quiz-body">
           {!answer && warning && <p role="alert" className="storage-warning">{warning}</p>}
@@ -187,18 +187,7 @@ function Feedback({ q, answer, progress, change, warning, endRef }: {
 }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useLayoutEffect(() => {
-    const verdict = heading.current
-    if (!verdict) return
-    verdict.focus({ preventScroll: true })
-    // Small landscape screens scroll the whole page. On larger screens,
-    // keep the prompt visible when the entire explanation already fits.
-    const end = verdict.closest('.quiz-feedback')?.lastElementChild
-    const region = verdict.closest('.exercise-scroll')?.getBoundingClientRect()
-    if (!end || !region) return
-    if (verdict.getBoundingClientRect().top < Math.max(region.top, 0)
-      || end.getBoundingClientRect().bottom > Math.min(region.bottom, window.innerHeight)) {
-      verdict.scrollIntoView?.({ block: 'start' })
-    }
+    heading.current?.focus({ preventScroll: true })
   }, [])
   const item = q.caseStudy
   const selected = answer.choices[0]
