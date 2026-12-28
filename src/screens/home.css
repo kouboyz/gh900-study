@@ -94,16 +94,31 @@
   letter-spacing: -.03em;
 }
 .knowledge-branch { width: min(40%, 130px); height: 144px; flex-shrink: 1; }
-.trace-art { color: var(--confirmedLater); }
+.trace-art {
+  color: var(--confirmedLater);
+  --twig-jade: #4b9380;
+  --twig-gold: #cda465;
+  --twig-leaf: #4c6a51;
+  --twig-green: color-mix(in srgb, var(--twig-jade) var(--twig-tint), var(--confirmedLater));
+  --twig-warm: color-mix(in srgb, var(--twig-gold) var(--twig-tint), var(--confirmedLater));
+}
 .trace-art path:is(.learning,.needsReview) { opacity: .4; }
 .trace-art circle:is(.learning,.needsReview) { opacity: .52; }
 .trace-art path.confirmedLater { stroke-width: 1.15; opacity: .78; }
 .trace-art circle.confirmedLater { opacity: .88; }
-.trace-art .branch-leaf { fill: #4c6a51; opacity: .92; }
+.trace-art .branch-leaf {
+  --finished-leaf: color-mix(in srgb, var(--confirmedLater) 55%, var(--twig-jade));
+  fill: color-mix(in srgb, var(--finished-leaf) var(--twig-tint), var(--twig-leaf));
+  opacity: .92;
+}
 @media (prefers-color-scheme: dark) {
+  .trace-art {
+    --twig-jade: #88d3bb;
+    --twig-gold: #dbbc80;
+    --twig-leaf: #b1d3a5;
+  }
   .trace-art path:is(.learning,.needsReview) { opacity: .58; }
   .trace-art circle:is(.learning,.needsReview) { opacity: .72; }
-  .trace-art .branch-leaf { fill: #b1d3a5; }
 }
 .overview-details { font-size: .75rem; align-items: flex-end; flex-wrap: wrap; line-height: 1.25; }
 .retention-hint { font-size: .8125rem; line-height: 1.5; }
