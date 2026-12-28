@@ -196,7 +196,7 @@ export function HomeScreen(props: HomeProps) {
         © 2026{' '}
         <a className="action-label" href="https://kouboyz.github.io/" target="_blank" rel="noopener noreferrer"
           aria-label="kouboyz の個人サイト（新しいタブで開く）">
-          kouboyz <span aria-hidden="true">↗</span>
+          kouboyz
         </a>
       </footer>
       {about && <About progress={progress} close={() => setAbout(false)} />}

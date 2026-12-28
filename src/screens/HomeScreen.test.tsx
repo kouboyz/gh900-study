@@ -15,7 +15,7 @@ describe('タブと演習の開始', () => {
   it.each([0, 1, 2])('タブ %i のフッターに著作権を表示し、作者の個人サイトを別タブで開く', tab => {
     render(<HomeScreen {...props()} tab={tab} />)
     const footer = screen.getByRole('contentinfo')
-    expect(footer).toHaveTextContent('© 2026 kouboyz')
+    expect(footer).toHaveTextContent(/^© 2026 kouboyz$/)
     const link = within(footer).getByRole('link', { name: /kouboyz/ })
     expect(link).toHaveAttribute('href', 'https://kouboyz.github.io/')
     expect(link).toHaveAttribute('target', '_blank')
