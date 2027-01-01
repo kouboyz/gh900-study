@@ -38,6 +38,23 @@ describe('タブと演習の開始', () => {
     expect(p.open).toHaveBeenCalledWith({ kind: 'retention' })
   })
 
+  it('ホームで学習のヒントを切り替え、演習を開始せずに分野を選びに行ける', () => {
+    const p = props()
+    render(<HomeScreen {...p} />)
+    const next = screen.getByRole('button', { name: '次のヒント' })
+    expect(screen.getByText(/24時間以上/)).toBeVisible()
+    fireEvent.click(next)
+    expect(screen.getByText(/状況に合わせて/)).toBeVisible()
+    fireEvent.click(next)
+    expect(screen.getByText(/「迷った」/)).toBeVisible()
+    fireEvent.click(next)
+    expect(screen.getByText(/24時間以上/)).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '分野別演習' }))
+    expect(p.select).toHaveBeenCalledWith(1)
+    expect(p.start).not.toHaveBeenCalled()
+    expect(p.mockExam).not.toHaveBeenCalled()
+  })
+
   it('中断中の模擬試験はメインボタンから再開し、通常演習の続きと区別する', () => {
     const p = props()
     const resume = { title: 'ケース', count: 2, total: 3, action: vi.fn() }

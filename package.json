@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/build-offline.mjs",
+    "build": "tsc -b && vite build && node scripts/build-offline.mjs && node scripts/verify-dist.mjs",
     "preview": "vite preview",
     "validate": "node scripts/validate-questions.mjs",
     "test": "vitest run",

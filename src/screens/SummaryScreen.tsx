@@ -1,3 +1,4 @@
+import { PixelArt } from '../components/PixelArt'
 import { QuestionSource } from './QuestionSource'
 import { domains, insightLabel, insightLabels, sessionReview, type Answer, type Question, type ReviewScope, type Session } from '../study'
 import { ExerciseFrame } from './ExerciseFrame'
@@ -57,7 +58,7 @@ function ReviewItem({ q, answer }: { q: Question; answer: Answer }) {
       const row = event.currentTarget
       if (row.open) row.scrollIntoView?.({ block: 'start' })
     }}>
-      <summary>
+      <summary className="question-toggle">
         <span>
           <span className="review">{insightLabel(answer)}</span>
           <span className="summary-prompt">{q.caseStudy?.situation ?? q.prompt}</span>
@@ -104,6 +105,7 @@ export function SummaryScreen({
   const total = session.answers.length
   const correct = session.answers.filter(a => a.isCorrect).length
   const accuracy = Math.round(correct / Math.max(total, 1) * 100)
+  const reachedGoal = isMockExam ? accuracy >= 70 : correct === total
   const hasReview = review.length > 0
   const hesitant = review.length - mistakes.length
   const mixed = mistakes.length > 0 && hesitant > 0
@@ -130,9 +132,12 @@ export function SummaryScreen({
           {warning && <p role="alert" className="storage-warning">{warning}</p>}
           <div className="summary-score">
             <p className="exercise-caption">{session.title}</p>
-            <p className="summary-total">{correct} / {total}問正解</p>
+            <p className="summary-total">
+              {reachedGoal && <PixelArt name="trophy" />}
+              {correct} / {total}問正解
+            </p>
             <p>正答率 {accuracy}%</p>
-            {isMockExam && <p>{accuracy >= 70 ? '目標正答率70%を達成しました。' : '目標正答率70%まであと' + (70 - accuracy) + 'ポイントです。'}</p>}
+            {isMockExam && <p>{reachedGoal ? '目標正答率70%を達成しました。' : '目標正答率70%まであと' + (70 - accuracy) + 'ポイントです。'}</p>}
           </div>
           <section className="summary-confidence">
             <h2 id="confidence-heading">自信と正誤</h2>
