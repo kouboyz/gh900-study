@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- Nine-slice border. Keep the center clear for the panel and artwork. -->
+  <path fill="#123857" fill-rule="evenodd" d="M8 0h16v3h5v5h3v16h-3v5h-5v3H8v-3H3v-5H0V8h3V3h5zM8 8h16v16H8z"/>
+  <path fill="#4d9bca" fill-rule="evenodd" d="M8 2h16v3h3v3h3v16h-3v3h-3v3H8v-3H5v-3H2V8h3V5h3zM8 8h16v16H8z"/>
+  <path fill="#e0fbff" d="M8 2h16v2H8zM5 5h3v3H5zM24 5h3v3h-3zM2 8h2v16H2z"/>
+  <path fill="#abe6ff" fill-rule="evenodd" d="M8 4h16v4h4v16h-4v4H8v-4H4V8h4zM8 8h16v16H8z"/>
+  <path fill="#438ab5" fill-rule="evenodd" d="M8 6h16v2h2v16h-2v2H8v-2H6V8h2zM8 8h16v16H8z"/>
+</svg>

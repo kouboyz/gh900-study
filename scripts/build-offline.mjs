@@ -7,7 +7,7 @@ const dist = new URL('../dist/', import.meta.url)
 const worker = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8')
 const files = readdirSync(dist, { recursive: true })
   .map(path => path.replaceAll('\\', '/'))
-  .filter(path => /\.(?:html|css|js|webmanifest|png)$/.test(path) && path !== 'sw.js' && path !== 'og.png')
+  .filter(path => /\.(?:html|css|js|webmanifest|png|webp|svg|woff2)$/.test(path) && path !== 'sw.js' && path !== 'og.png')
   .sort()
 
 const hash = createHash('sha256').update(worker)

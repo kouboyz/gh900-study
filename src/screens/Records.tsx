@@ -5,6 +5,7 @@ import {
 } from '../study'
 import { domainTitle, RetentionBar, Chevron, displayOrder as states, labels } from '../components/Shared'
 import { ShareButtons } from '../components/ShareButtons'
+import './sheets.css'
 import './records.css'
 
 export type Detail =
@@ -64,15 +65,13 @@ function activity(progress: Progress, now: number) {
   return { days, count, accuracy: count ? Math.round(correct * 100 / count) + '%' : '—' }
 }
 
-function Mark({ type }: { type: 'done' | 'correct' | 'incorrect' | 'retry' | 'circle' }) {
-  return <svg className="rec-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {type === 'retry'
-      ? <path d="M20 9A8.7 8.7 0 1 0 20.4 15M20 3v6h-6" />
-      : <circle cx="12" cy="12" r="9.7" fill={type === 'done' ? 'currentColor' : 'none'} />}
-    {(type === 'done' || type === 'correct') &&
-      <path d="m7.5 12 3.2 4.2 5.9-9" stroke={type === 'done' ? 'var(--bg)' : 'currentColor'} />}
-    {type === 'incorrect' && <path d="m8.5 8.5 7 7m0-7-7 7" />}
+function Mark({ type }: { type: 'correct' | 'incorrect' | 'retry' | 'circle' }) {
+  return <svg className="rec-mark" viewBox="0 0 12 12" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
+    {type === 'retry' && <path d="M2 1h6v1h1v1h1V1h2v5H7V4h1V3H3v1H2v4h1v1h5V8h2V7h2v2h-2v1H9v1H2v-1H1V9H0V3h1V2h1z" />}
+    {type === 'circle' && <path fillRule="evenodd" d="M3 0h6v1h2v2h1v6h-1v2H9v1H3v-1H1V9H0V3h1V1h2zM3 2v1H2v6h1v1h6V9h1V3H9V2z" />}
+    {type === 'correct' &&
+      <path d="M0 5h2v1h1v1h1v1h1V6h1V5h1V4h1V3h1V2h1V1h2v3h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H3v-1H2V9H1V8H0z" />}
+    {type === 'incorrect' && <path d="M1 1h2v1h1v1h1v1h2V3h1V2h1V1h2v2h-1v1H9v1H8v2h1v1h1v1h1v2H9v-1H8V9H7V8H5v1H4v1H3v1H1V9h1V8h1V7h1V5H3V4H2V3H1z" />}
   </svg>
 }
 
@@ -87,7 +86,7 @@ function SessionRow({ session, open }: { session: Session; open: RecordsProps['o
   const correct = session.answers.filter(a => a.isCorrect).length
   const review = session.answers.filter(a => !a.isCorrect || a.confidence === 'unsure').length
   return <button className="rec-row" onClick={() => open({ kind: 'session', session })}>
-    <Mark type="done" />
+    <Mark type="correct" />
     <span className="rec-row-text">
       <strong>{session.title}</strong>
       <span className="rec-caption">{session.answers.length}問中{correct}問正解</span>
@@ -110,16 +109,21 @@ export function Records({ progress, now, open }: RecordsProps) {
   }
   return <section className="rec rec-overview">
     <h2>この7日間</h2>
-    <div className="rec-metrics">
-      <div><strong>{count}</strong><span className="rec-caption">回答した問題</span></div>
-      <div><strong>{accuracy}</strong><span className="rec-caption">正答率</span></div>
-    </div>
-    <div className="rec-chart" role="group" aria-label="日ごとの回答数">
-      {days.map(day =>
-        <div key={day.date} role="img" aria-label={formatDate.format(day.date) + '、回答' + day.count + '問、正解' + day.correct + '問'}>
-          <span style={{ height: day.count ? Math.max(4, 44 * day.count / max) : 1, opacity: day.count ? 0.6 : 0.12 }} />
-          {weekday.format(day.date)}
-        </div>)}
+    <div className="rec-week">
+      <div className="rec-metrics">
+        <div><strong>{count}</strong><span className="rec-caption">回答した問題</span></div>
+        <div><strong>{accuracy}</strong><span className="rec-caption">正答率</span></div>
+      </div>
+      <div className="rec-chart" role="group" aria-label="日ごとの回答数">
+        {days.map(day =>
+          <div key={day.date} role="img" aria-label={formatDate.format(day.date) + '、回答' + day.count + '問、正解' + day.correct + '問'}>
+            <span className="rec-daily-count">{day.count}</span>
+            <span className="rec-track">
+              <span className="rec-bar" style={{ height: day.count ? Math.max(4, 100 * day.count / max) + '%' : 0 }} />
+            </span>
+            {weekday.format(day.date)}
+          </div>)}
+      </div>
     </div>
     <p className="rec-note">解き直し・途中で終了した回答も含みます。</p>
     {!groups.size && <div className="rec-empty">
@@ -318,8 +322,8 @@ export function RecordDetail({ active = true, detail, progress, now, open, back,
   }
 
   return <div className="rec rec-curtain" onClick={e => { if (e.target === e.currentTarget) close() }}>
-    <section className="rec-sheet" role="dialog" aria-modal="true" aria-labelledby="record-title">
-      <div className="rec-header">
+    <section className="rec-sheet pixel-frame" role="dialog" aria-modal="true" aria-labelledby="record-title">
+      <div className="sheet-header">
         {detail.kind === 'question' && <button onClick={back}><Chevron />一覧へ</button>}
         <h1 ref={title} id="record-title" tabIndex={-1}>{titles[detail.kind]}</h1>
         <button onClick={close}>閉じる</button>

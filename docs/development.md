@@ -20,7 +20,7 @@ npm run dev
 | `npm run validate` | 問題のスキーマ、IDの重複、選択肢と正答の対応、単一選択の解説冒頭にある「正解は『…』です」形式の引用、参照先の形式、ケース間のつながり |
 | `npm test` | Vitest で採点、定着判定、記録、再開、画面操作などを検証 |
 | `npm run test:watch` | 変更時に関連テストを再実行 |
-| `npm run build` | TypeScript の型チェック、Vite によるビルド、オフライン用ファイルの生成 |
+| `npm run build` | TypeScript の型チェック、Vite によるビルド、オフライン用ファイルの生成と[配信パス・キャッシュ内容の検証](../scripts/verify-dist.mjs) |
 | `npm run preview` | 直前にビルドした `dist/` をローカルで配信 |
 
 ### ブラウザでの確認
@@ -29,11 +29,12 @@ npm run dev
 2. 「ケースで学ぶ」で「迷った」を選んで正解し、学習結果とホームの復習に反映されることを確認します。複数選択は正答の組み合わせが完全に一致したときだけ正解です。
 3. ケース学習で「迷った」を選んで正解した後、次の問題で間違えてみます。結果の一覧で正解が隠れていること、解説を開けること、誤答のみとまとめて復習の両方で件数と順番が合うことを確認します。
 4. スマホで選択肢や解説が画面に収まらないとき、下に続くことを知らせる案内が表示され、末尾までスクロールすると消えることを確認します。回答の確定時と解説の再開時は、縦向きでも横向きでも問題文から読めることを確認します。
-5. `npm run build` の後に `npm run preview` を実行します。localhost で一度オンラインのまま開き、サービスワーカーの有効化後にオフラインで再読み込みします。演習と記録が開けることを確認します。
+5. `npm run build` の後に `npm run preview` を実行します。localhost で一度オンラインのまま開き、サービスワーカーの有効化後にオフラインで再読み込みします。演習と記録が開けること、海の背景やバナー、分野別の砂浜と貝殻、浮き輪に前足をのせた猫のアイコン、フォントが表示されることを確認します。
+6. 学習記録のないスマホで初回だけ歓迎画面が開くことを確認します。「学習を始める」を選び、再読み込みしてホーム右上の「このアプリについて」から追加方法を確認します。PC、ホーム画面のアイコンからの起動時、旧版を含む学習記録や中断データがある場合には歓迎画面が出ないことを確認します。
 
 `npm run dev` ではサービスワーカーを登録しません。別端末から IP アドレスを指定して HTTP でアクセスする場合、オフライン動作は HTTPS 環境で別途確認してください。
 
-画面を変更した場合は、スマホとPCの両方でレイアウトを確認します。[READMEの画面例](screenshots/)は WebKit（402 × 815）と Chromium（1366 × 870）で撮影し、テスト用の学習記録を使っています。
+画面を変更した場合は、スマホとPCの両方でレイアウトを確認します。[READMEの画面例](screenshots/)は WebKit（幅402px）と Chromium（1366 × 940）で撮影し、テスト用の学習記録を使っています。
 
 ## 実装の見取り図
 
@@ -44,7 +45,8 @@ React 19、TypeScript 6、Tailwind CSS 4、Vite 8 を使用しています。
 | [src/App.tsx](../src/App.tsx) と [src/screens/](../src/screens/) | 画面の切り替え、ホーム、分野別、演習、結果、記録 |
 | [src/study.ts](../src/study.ts) | 問題形式の変換、採点、自信と回答間隔に基づく定着判定、復習順、学習履歴 |
 | [useQuiz.ts](../src/hooks/useQuiz.ts) と [useQuizSession.ts](../src/hooks/useQuizSession.ts) | 演習の進行、中断と再開 |
-| [Branches.tsx](../src/components/Branches.tsx) | 学習状態を表すSVGの線画 |
+| [ProgressArt.tsx](../src/components/ProgressArt.tsx) | ホームのヨットと波、7分野の貝殻と真珠を結ぶ線に学習状況を反映 |
+| [useInstall.ts](../src/hooks/useInstall.ts) と [Sheets.tsx](../src/screens/Sheets.tsx) | 端末に応じたホーム画面への追加案内とインストール確認 |
 | [public/sw.js](../public/sw.js) と [build-offline.mjs](../scripts/build-offline.mjs) | ビルドごとのキャッシュの生成と更新 |
 
 ### 問題の読み込みと模擬試験
@@ -82,6 +84,7 @@ npm run validate -- ../gh900-study-ios
 | `gh900-learning-v2` | 各問の回答、自信、日時、完了した演習の最新30件、旧版からの正誤 |
 | `gh900-quiz-session-v3` | 通常の演習の中断位置と回答 |
 | `gh900-exam-session-v3` | 模擬試験の中断位置と回答 |
+| `gh900-install-hint-v1` | スマホで初回の歓迎画面を表示した印。学習記録や再開位置とは別に保存します。 |
 
 旧版の `gh900-history-v1` からは各問の最後の正誤を引き継ぎます。自信や回答日時は推定せず、直近7日間の集計には日時がある回答を使います。中断データは `gh900-quiz-session-v1` と `gh900-quiz-session-v2` にも対応し、v1 は未回答分から再開します。履歴からの単問演習は中断データを上書きしません。
 

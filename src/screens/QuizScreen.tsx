@@ -102,7 +102,7 @@ export function QuizScreen({ questions, index, answers, progress, warning, prese
           )}
         </div>
       </div>
-      <dialog id="quiz-exit" ref={exitDialog} aria-labelledby="quiz-exit-title" aria-describedby="quiz-exit-text"
+      <dialog id="quiz-exit" className="pixel-frame" ref={exitDialog} aria-labelledby="quiz-exit-title" aria-describedby="quiz-exit-text"
         onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close() }}>
         <h2 id="quiz-exit-title">学習を終了しますか？</h2>
         <p id="quiz-exit-text">
@@ -139,13 +139,16 @@ function ChoiceList({ q, choices, onChoose, endRef }: {
           >
             <span className="quiz-letter">{letter(i)}</span>
             <span>{text}{missed && <span className="quiz-missed-label">選び忘れ</span>}</span>
-            <span className={isMultiple(q) ? 'quiz-square' : 'quiz-circle'} aria-hidden="true">
-              {isMultiple(q) && selected && (
-                <svg viewBox="0 0 16 16">
-                  <path d="M4 8l3 3.5L12 4" fill="none" stroke="var(--bg)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
-            </span>
+            {isMultiple(q) ? (
+              <svg viewBox="0 0 10 10" className="quiz-square" aria-hidden="true">
+                {selected && <path d="M1 5h2v1h1V5h1V4h1V3h1V2h2v2H8v1H7v1H6v1H5v1H3V7H2V6H1z" fill="white" />}
+              </svg>
+            ) : (
+              <svg viewBox="0 0 9 9" className="quiz-circle" aria-hidden="true" fill="currentColor">
+                <path d="M3 0h3v1h2v2h1v3H8v2H6v1H3V8H1V6H0V3h1V1h2z M3 1v1H2v1H1v3h1v1h1v1h3V7h1V6h1V3H7V2H6V1z" fillRule="evenodd" />
+                {selected && <rect x="3" y="3" width="3" height="3" />}
+              </svg>
+            )}
           </button>
         )
       })}
@@ -156,9 +159,11 @@ function ChoiceList({ q, choices, onChoose, endRef }: {
 
 function ResultMark({ correct }: { correct: boolean }) {
   return (
-    <svg viewBox="0 0 20 20" className="quiz-mark" aria-hidden="true">
-      <circle cx="10" cy="10" r="9.5" fill="currentColor" />
-      <path d={correct ? 'M6 10l3 3.5L14 6' : 'M7 7l6 6M13 7l-6 6'} stroke="var(--bg)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <svg viewBox="0 0 12 12" className="quiz-mark" aria-hidden="true">
+      <path d="M3 0h6v1h2v2h1v6h-1v2H9v1H3v-1H1V9H0V3h1V1h2z" fill="currentColor" />
+      <path d={correct
+        ? 'M2 6h2v1h1V6h1V5h1V4h1V3h2v2H9v1H8v1H7v1H6v1H4V8H3V7H2z'
+        : 'M2 2h2v1h1v1h2V3h1V2h2v2H9v1H8v2h1v1h1v2H8V9H7V8H5v1H4v1H2V8h1V7h1V5H3V4H2z'} fill="white" />
     </svg>
   )
 }
@@ -224,7 +229,7 @@ function Feedback({ q, answer, progress, change, warning, endRef }: {
       {isMultiple(q) && <ChoiceList q={q} choices={answer.choices} />}
       {item && (
         <details className="quiz-compare">
-          <summary>機能の使い分け</summary>
+          <summary className="question-toggle">機能の使い分け</summary>
           {[q.answer, answer.isCorrect ? item.contrastWith : selected].map(i => (
             <div key={i}>
               <strong>{q.choices[i]}</strong>

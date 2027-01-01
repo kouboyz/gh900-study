@@ -3,6 +3,7 @@ import type { OfficialLink } from '../data/officialLinks'
 export const APP_CONFIG = {
   appName: 'GH-900 Study',
   storageKey: 'gh900-learning-v2',
+  installHintKey: 'gh900-install-hint-v1',
   legacyStorageKey: 'gh900-history-v1',
 
   // シェアテキストのテンプレート

@@ -29,8 +29,8 @@ export function domainTitle(domain: string) {
 
 export function Chevron() {
   return (
-    <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true" fill="none">
-      <path d="M1.5 1.5 6.1 6l-4.6 4.5" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="10" height="14" viewBox="0 0 5 7" aria-hidden="true" fill="currentColor" shapeRendering="crispEdges">
+      <path d="M0 0h2v1h1v1h1v1h1v1H4v1H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z" />
     </svg>
   )
 }

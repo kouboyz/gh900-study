@@ -19,11 +19,11 @@ export function ExerciseFrame({ title, focusTitle = true, closeLabel, onClose, c
   }, [title, focusTitle])
 
   return (
-    <main className="exercise">
+    <main className="exercise pixel-frame">
       <header className="exercise-header">
         <button className="exercise-close" aria-label={closeLabel} onClick={onClose}>
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+          <svg width="18" height="18" viewBox="0 0 9 9" aria-hidden="true" fill="currentColor">
+            <path d="M0 0h2v1h1v1h1v1h1V2h1V1h1V0h2v2H8v1H7v1H6v1h1v1h1v1h1v2H7V8H6V7H5V6H4v1H3v1H2v1H0V7h1V6h1V5h1V4H2V3H1V2H0z" />
           </svg>
         </button>
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
